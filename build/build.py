@@ -208,7 +208,7 @@ def page(ep):
 
 <section>
   <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 16비트 RPG 픽셀아트(요청문: IMG_PROMPTS.md · cover_ep{n:02d})</p>
+    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep{n:02d})</p>
   </div>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>

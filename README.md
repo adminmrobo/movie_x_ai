@@ -39,7 +39,8 @@ tools/wan/              로컬 Wan 2.2 제작 도구 (wan_local.py, 첫 시험 j
 build/                  페이지 빌드 (build.py, ep00~ep08.py 본문)
 assets/                 공통 스타일·스크립트, 캐릭터 그림
 notebooks/              Colab 노트북 (준비 중)
-IMG_PROMPTS.md          표지 그림 요청문 (16비트 RPG 픽셀아트)
+IMG_PROMPTS.md          표지 그림 요청문 (치비 화풍)
+specs/gpt_jobs_covers.jsonl  표지 10장 GPT 작업 목록
 ```
 
 ## 로컬에서 보기
