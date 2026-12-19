@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8회차 · 노이즈에서 영상으로 — 영상을 보는 기계, 영상을 만드는 기계</title>
+<meta name="description" content="DDPM의 잡음 일정, 잠재 영상(VAE 압축), 분류기 없는 안내(CFG), 첫 그림 방식(I2V)을 직접 계산하고 로컬 Wan 2.2 제작 설정을 정합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="8회차 · 노이즈에서 영상으로">
+<meta property="og:description" content="DDPM의 잡음 일정, 잠재 영상(VAE 압축), 분류기 없는 안내(CFG), 첫 그림 방식(I2V)을 직접 계산하고 로컬 Wan 2.2 제작 설정을 정합니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">영상을 보는 기계, 영상을 만드는 기계</a> · 8회차 · <a href="../07_neural_motion/index.html">← 7회차</a></div>
+  <h1>노이즈에서 영상으로</h1>
+  <p class="sub">5회차에서 섞은 잡음을 거꾸로 조금씩 지우며 영상을 만듭니다. 작게 줄인 공간에서 지우고, 글로 방향을 잡고, 첫 그림에서 시작합니다. 하루·시아·모아 영상은 로컬 Wan 2.2로 만들 예정입니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 자료: Ho et al. (2020) DDPM, Rombach et al. (2022) 잠재 확산, Ho & Salimans (2022) CFG, Ho et al. (2022) VDM, Peebles & Xie (2023) DiT, Wan Team (2025) Wan</p>
+  <p><span class="badge">8회차</span><span class="badge live">초안 공개</span><span class="badge plan">로컬 Wan 제작 예정</span></p>
+</header>
+
+<section>
+  <div class="box soft" style="text-align:center;padding:40px 20px">
+    <p class="note" style="margin:0">표지 그림 준비 중 — 16비트 RPG 픽셀아트(요청문: IMG_PROMPTS.md · cover_ep08)</p>
+  </div>
+  <div class="box key">
+    <h3>처음 오신 분께 — 세 줄 요약</h3>
+    <ol class="three"><li><b>무엇을:</b> 잡음을 1,000단계에 걸쳐 조금씩 지우는 확산 모델이 영상을 만드는 과정을 숫자로 따라갑니다.</li><li><b>왜 알아야 하나:</b> 지금의 영상 생성 도구(Veo, Wan 등)는 모두 이 방식입니다. 이 시리즈의 목표인 세 사람 영상도 이 방식으로 만듭니다.</li><li><b>어디에 쓰나:</b> 로컬 Wan 2.2의 설정(해상도, 장 수, 단계 수, cfg, 첫 그림)을 이해하고 고를 때 씁니다.</li></ol>
+    <details><summary>이 페이지에 나오는 낱말·약어 풀이</summary><p style="margin:0">DDPM(잡음을 조금씩 지우는 확산 모델) · β(베타, 한 단계에 더하는 잡음의 양) · ᾱ(원래 그림이 남은 비율) · VAE(그림·영상을 작게 줄였다 되살리는 신경망) · 잠재 영상(VAE로 줄인 영상) · CFG(글 방향을 얼마나 세게 따를지 정하는 값) · I2V(첫 그림에서 시작해 영상 만들기) · T2V(글만으로 영상 만들기)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="박사"><b>박사</b>해설. 단계마다 질문으로 열고 해석으로 닫습니다</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="조수 하루"><b>조수 하루</b>수식 상자에서 독자 대신 묻습니다. 영상의 첫 주인공</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><b>초파리 연구원</b>원리부터 의심하고 실험을 제안합니다</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><b>주판봇</b>결과부터 서두르다 자주 틀립니다</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="인턴 시아"><b>인턴 시아</b>차분하게 숫자를 읽어 줍니다</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="인턴 모아"><b>인턴 모아</b>느리지만 꼼꼼하게 결과를 확인합니다</div></div>
+</section>
+
+<section id="why">
+  <h2>오늘의 과제</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>드디어 마지막 회차입니다. 5회차에서 그림에 잡음을 섞는 규칙을 정했지요. 오늘은 그 규칙을 거꾸로 따라가 잡음에서 영상을 만듭니다.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>잡음에서 영상이 나온다니, 마술 아닙니까?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>마술이 아니라 '잡음을 조금 지우는 법'을 아주 많이 배운 거예요. 한 걸음은 작아도 1,000걸음이면 그림이 돼요.</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>그리고 오늘 시아랑 제 영상 계획도 세운대요!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>전체 흐름 — 오늘 쌓을 순서</h2>
+  <div class="box soft"><p style="margin:0">① 잡음을 1,000단계에 걸쳐 조금씩 지운다(DDPM) → ② 영상을 작게 줄인 공간에서 지운다(잠재 영상) → ③ 글로 지우는 방향을 잡는다(CFG) → ④ 첫 그림에서 시작해 인물을 지킨다(I2V) — 세 사람 영상의 로컬 Wan 제작 설정. 0회차의 확률, 4회차의 조각과 글 화살표, 5회차의 잡음이 모두 여기서 만납니다.</p></div>
+  <nav class="toc box soft" aria-label="단계 목차"><b>오늘의 단계</b><ol><li><a href="#s1">잡음을 1,000단계에 걸쳐 조금씩 지운다</a></li><li><a href="#s2">영상을 작게 줄인 공간에서 지운다</a></li><li><a href="#s3">글이 있을 때와 없을 때의 차이를 키우면 글을 더 잘 따른다</a></li><li><a href="#s4">첫 그림을 주면 인물이 지켜진다 — 세 사람 영상 제작 설정</a></li></ol>
+  <a href="#chars">→ 오늘의 영상 설계</a> · <a href="#code">→ 실행 코드</a> · <a href="#kg">→ 지식 색인</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">잡음 지우기</span>
+  <h2>잡음을 1,000단계에 걸쳐 조금씩 지운다</h2>
+  <p>박사가 1,000개의 작은 걸음을 그립니다. 한 걸음마다 잡음을 아주 조금 더하면, 1,000걸음 뒤에는 순수한 잡음이 됩니다. 신경망은 그 <b>반대 걸음</b>(잡음 조금 지우기)을 배웁니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 잡음에서 한 번에 그림을 만드는 것은 너무 어려운 문제입니다(7회차 GAN의 어려움).</p><p><b>그냥 하면 막히는 곳:</b> 잡음을 크게 몇 번만 지우면, 한 번에 지워야 할 양이 많아 결과가 흐릿해집니다.</p><p><b>쉽게 말하면:</b> 아주 작은 걸음으로 나눕니다. 걸음마다 '이 잡음 중 어디까지가 잡음인가'만 맞히면 되므로 배우기 쉽습니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">1,000걸음 뒤 원래 그림은 얼마나 남아요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 곱셈의 누적(곱의 반복)</p><div class="eq">ᾱ_t = (1 − β₁) × (1 − β₂) × … × (1 − β_t)</div><table><tr><td>β</td><td>걸음마다 더하는 잡음의 양. 0.0001에서 0.02까지 고르게 늘립니다.</td></tr><tr><td>ᾱ_t</td><td>t걸음 뒤 원래 그림이 남은 비율(5회차 단계 4).</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>100걸음: ᾱ ≈ 0.895 → 원래 그림 무게 √0.895 ≈ <b>0.946</b>. 아직 그림이 또렷합니다.</p><p>250걸음: ᾱ ≈ 0.521 → 무게 ≈ 0.722. 500걸음: ᾱ ≈ 0.078 → 무게 ≈ <b>0.279</b>. 윤곽만 남습니다.</p><p>1,000걸음: ᾱ ≈ 0.00004 → 무게 ≈ 0.006. 거의 순수한 잡음입니다. 만들 때는 이 끝에서 출발해 거꾸로 1,000걸음 갑니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">작은 걸음도 곱하고 곱하면 결국 그림이 사라지는군요. 거꾸로 가면 나타나고요!</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 유리창에 김이 조금씩 서리면 바깥 풍경이 서서히 사라지고, 조금씩 닦으면 서서히 나타나는 것과 같습니다.</div><div><b>영상 작업에서는</b> 로컬 Wan 5B는 20걸음, 14B는 가속 LoRA로 4걸음만 갑니다. 1,000걸음을 다 가지 않고 건너뛰는 방법(DDIM 등)을 씁니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>500걸음에서 원래 그림의 무게가 0.28이면, 무엇이 남아 있을까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>28%쯤 흐릿한 그림이겠죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>5회차에서 큰 모양이 오래 남는다고 했어요. 슬라이더로 직접 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="하루"><p><b>하루</b>500걸음이면 제 머리 모양 윤곽만 보이고, 눈이랑 머리끈은 잡음에 묻혔어요.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>실험 — 걸음 수에 따른 ᾱ와 그림</h4><canvas id="c1" width="640" height="236"></canvas><div class="ctl"><label>걸음 t <input type="range" id="st1" min="0" max="999" step="1" value="500"><output for="st1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">β를 0.0001에서 0.02까지 1,000단계로 고르게 늘린 일정(DDPM 원 논문의 값)입니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>앞쪽 걸음에서는 그림이 천천히, 가운데 걸음에서는 빠르게 사라집니다.</li><li>만들 때는 거꾸로, 큰 모양이 먼저 나타나고 작은 무늬(눈, 머리끈)는 마지막 걸음들에서 나타납니다.</li><li>그래서 걸음 수를 너무 줄이면 작은 무늬가 뭉개지기 쉽습니다.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep08_denoise.mp4" poster="../../video/ep08_denoise.jpg" controls muted loop playsinline preload="none"></video><div class="cap">잡음에서 하루가 나타나는 과정. 정답 그림을 아는 '이상적인 지우개'로 흉내 낸 코드 영상이며, 실제 신경망 결과가 아닙니다.</div></div></div>
+  
+  
+  <p class="limit"><b>주의할 점:</b> 이 영상은 정답을 알고 지운 흉내입니다. 실제 모델은 정답을 모른 채 '어디가 잡음인가'를 추측하므로, 매번 조금씩 다른 결과가 나옵니다.</p>
+  <div class="quiz" data-ok="√ᾱ = 0.5 → ᾱ = 0.25입니다." data-hint="양쪽을 제곱합니다."><div class="qq">확인 퀴즈 — 원래 그림 무게 √ᾱ가 0.5라면 ᾱ는?</div><div class="opts"><button data-ok="1">0.25</button><button data-ok="0">0.5</button><button data-ok="0">0.71</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">잠재 영상</span>
+  <h2>영상을 작게 줄인 공간에서 지운다</h2>
+  <p>1회차에서 8초 영상은 압축 전 531MB였지요. 이 숫자를 1,000걸음씩 지우면 너무 무겁습니다. 그래서 먼저 VAE로 영상을 <b>작게 줄인 공간(잠재 영상)</b>으로 옮기고, 거기서 지운 뒤 마지막에 되살립니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 픽셀 그대로 지우면 4회차의 조각 수와 어텐션 짝 수가 감당할 수 없이 커집니다.</p><p><b>그냥 하면 막히는 곳:</b> 해상도만 낮추면 결과도 저해상도가 됩니다.</p><p><b>쉽게 말하면:</b> 줄였다 되살리는 법을 따로 배운 VAE로, 눈에 보이는 정보는 살리고 크기만 줄입니다. 시간 방향으로 4배, 가로·세로로 16배씩 줄입니다(Wan 2.2 5B).</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">얼마나 작아져요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 나눗셈과 곱셈</p><div class="eq">잠재 위치 수 = (1 + (장 수 − 1) ÷ 4) × (세로 ÷ 16) × (가로 ÷ 16)</div><table><tr><td>÷ 4</td><td>시간 방향 압축. 첫 장은 따로 두고 나머지를 4장씩 묶습니다(그래서 장 수는 4의 배수 + 1).</td></tr><tr><td>÷ 16</td><td>가로·세로 압축(Wan 2.2 VAE).</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>121장, 704×1280 영상의 픽셀 위치 수: 121 × 704 × 1280 = <b>109,035,520</b>.</p><p>잠재 위치 수: (1 + 120 ÷ 4) × (704 ÷ 16) × (1280 ÷ 16) = 31 × 44 × 80 = <b>109,120</b>.</p><p>위치 수가 약 <b>999분의 1</b>입니다. 위치마다 담는 숫자 수(채널)는 늘어나므로 전체 숫자는 그보다 덜 줄어듭니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">그래서 장 수를 121, 81처럼 4의 배수 + 1로 맞추라고 했군요!</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 이사할 때 짐을 진공 압축 봉투에 넣어 옮기고, 새 집에서 다시 부풀리는 것과 같습니다.</div><div><b>영상 작업에서는</b> wan_local.py의 기본 길이 121장(5B)과 81장(14B)이 모두 4의 배수 + 1인 까닭입니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>가로·세로를 8배만 줄이는 VAE(Wan 2.1)를 쓰면 위치 수는 몇 배가 될까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>16배에서 8배니까 두 배요.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>가로와 세로가 함께 바뀌어요. 압축 방식을 바꿔 확인해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>네 배가 돼요. 31 × 88 × 160 = 436,480이에요. 그만큼 계산이 무거워져요.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>실험 — 영상을 줄인 크기 계산하기</h4><div class="ctl"><label>장 수 <input type="range" id="nf2" min="33" max="193" step="4" value="121"><output for="nf2"></output></label><label>해상도 <select id="rs2"><option value="704x1280" selected>704×1280</option><option value="544x960">544×960</option><option value="480x832">480×832</option></select></label><label>VAE <select id="va2"><option value="16" selected>Wan 2.2 (4 × 16 × 16)</option><option value="8">Wan 2.1 (4 × 8 × 8)</option></select></label></div><canvas id="c2" width="640" height="120"></canvas><div class="out" id="o2"></div></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>가로·세로 압축은 제곱으로, 시간 압축은 그대로 위치 수를 줄입니다.</li><li>작게 줄일수록 4회차의 조각 수와 짝 수가 크게 줄어 로컬 컴퓨터에서도 돌릴 수 있습니다.</li><li>대신 너무 많이 줄이면 작은 무늬(눈동자, 머리끈)를 되살리기 어려워집니다.</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 채널 수와 VAE의 정확한 구조는 모델마다 다릅니다. 여기서는 위치 수만 비교했습니다.</p>
+  <div class="quiz" data-ok="1 + 80 ÷ 4 = 21, 544 ÷ 16 = 34, 960 ÷ 16 = 60입니다." data-hint="장 수는 1 + (81 − 1) ÷ 4."><div class="qq">확인 퀴즈 — 81장, 544×960, 4 × 16 × 16 압축이면 잠재 위치 수는?</div><div class="opts"><button data-ok="1">21 × 34 × 60 = 42,840</button><button data-ok="0">20 × 34 × 60 = 40,800</button><button data-ok="0">81 × 34 × 60 = 165,240</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">글로 방향 잡기</span>
+  <h2>글이 있을 때와 없을 때의 차이를 키우면 글을 더 잘 따른다</h2>
+  <p>이제 '웃는 하루'라는 글로 방향을 잡습니다. 신경망에게 <b>글이 있을 때</b>와 <b>없을 때</b> 각각 잡음을 어떻게 지울지 물어보고, 그 차이를 키워서 씁니다. 이 방법이 CFG입니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 글을 주어도 모델이 글을 약하게 따라, 엉뚱한 영상이 나오곤 합니다.</p><p><b>그냥 하면 막히는 곳:</b> 글 방향의 답만 쓰면, 글과 상관없는 일반적인 영상 쪽으로 끌려갑니다.</p><p><b>쉽게 말하면:</b> 글 없을 때의 답에서 글 있을 때의 답 쪽으로 w배만큼 더 나아갑니다. w가 크면 글을 세게 따릅니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">차이를 키운다는 게 숫자로 뭐예요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 일차식</p><div class="eq">쓸 답 = 글 없을 때 + w × (글 있을 때 − 글 없을 때)</div><table><tr><td>w</td><td>cfg 값. 1이면 글 있을 때의 답 그대로.</td></tr><tr><td>차이</td><td>글이 바꾸는 방향.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>어느 픽셀에서 글 없을 때의 답 0.2, 글 있을 때 0.5입니다(차이 0.3).</p><p>w = 1: 0.2 + 1 × 0.3 = <b>0.5</b>. w = 5: 0.2 + 5 × 0.3 = <b>1.7</b>.</p><p>Wan 5B는 cfg 5로 돌립니다. 14B는 4걸음 가속 LoRA를 쓸 때 cfg 1로 돌려, 글 없는 계산을 건너뛰고 시간을 아낍니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">w가 크면 글 방향으로 훨씬 멀리 가는 거네요. 너무 크면 지나치겠어요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 내비게이션 안내 음성을 크게 키우면 길을 덜 잃지만, 너무 크면 깜짝 놀라 핸들을 꺾게 됩니다.</div><div><b>영상 작업에서는</b> cfg가 너무 크면 색이 지나치게 진해지고 움직임이 딱딱해집니다. 너무 작으면 프롬프트를 무시합니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>w를 10으로 올리면 언제나 더 좋을까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>글을 열 배로 따르니 완벽하겠죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>답이 원래 범위를 크게 벗어날 거예요. w를 올리면서 화살표 끝을 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>w = 10이면 3.2까지 가요. 글 있을 때(0.5)보다 여섯 배 넘게 멀어요. 색이 타 버리겠어요.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>실험 — cfg 값 바꾸기</h4><canvas id="c3" width="640" height="190"></canvas><div class="ctl"><label>cfg w <input type="range" id="w3" min="0" max="10" step="0.5" value="5"><output for="w3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">두 숫자로 된 답(예시값): 글 없을 때 (0.2, 0.1), 글 있을 때 (0.5, 0.3).</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>w = 0이면 글을 무시하고, w = 1이면 글 있을 때의 답 그대로입니다.</li><li>w가 1보다 크면 글 방향을 일부러 과장합니다. 적당히 과장하면 프롬프트를 잘 따릅니다.</li><li>w가 너무 크면 답이 원래 범위를 벗어나 색이 타거나 움직임이 굳습니다.</li></ol>
+  
+  <div class="ai-judge"><h4>AI 결과, 그대로 써도 될까? — 프롬프트를 무시하는 영상</h4><p>로컬 Wan 5B로 만든 영상이 '손을 흔든다'는 글을 따르지 않았습니다. cfg를 10으로 올리면 될까요?</p><details><summary>답 보기</summary><p style="margin:0">먼저 5~7 정도로 조금만 올려 봅니다. 그래도 안 되면 프롬프트에서 동작을 앞쪽에 두고, 첫 그림의 자세가 동작과 너무 다르지 않은지 확인합니다. cfg를 크게 올리면 색이 타고 움직임이 딱딱해질 수 있습니다.</p></details></div>
+  
+  <p class="limit"><b>주의할 점:</b> 실제로는 모든 픽셀(잠재 위치)과 모든 걸음에서 이 계산을 합니다. 그래서 cfg가 1이 아니면 걸음마다 신경망을 두 번(글 있음·없음) 돌려 시간이 약 두 배 듭니다.</p>
+  <div class="quiz" data-ok="0.1 + 3 × 0.2 = 0.7입니다." data-hint="차이 0.2에 3을 곱해 0.1에 더합니다."><div class="qq">확인 퀴즈 — 글 없을 때 0.1, 글 있을 때 0.3, w = 3이면 쓸 답은?</div><div class="opts"><button data-ok="0">0.3</button><button data-ok="1">0.7</button><button data-ok="0">0.9</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">첫 그림에서 시작</span>
+  <h2>첫 그림을 주면 인물이 지켜진다 — 세 사람 영상 제작 설정</h2>
+  <p>3회차에서 하루·시아·모아는 세상에 없는 캐릭터라 예시가 적다고 했지요. 그래서 글만으로(T2V) 만들면 얼굴이 바뀝니다. <b>첫 그림을 주고(I2V)</b> 그 그림에서 출발하면 인물이 지켜집니다. 7회차의 '내용 = 첫 그림, 움직임 = 글'입니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 글만으로는 '분홍 머리, 가운데 남색 줄, 번 두 개'를 매번 똑같이 그리기 어렵습니다.</p><p><b>그냥 하면 막히는 곳:</b> 그림 생성처럼 참고 그림을 붙여도, 영상은 장면이 바뀌면서 얼굴이 조금씩 흘러갑니다.</p><p><b>쉽게 말하면:</b> 첫 장면을 그림으로 고정하고, 나머지 장면만 잡음에서 만듭니다. 첫 장면이 정답으로 주어지므로 뒤 장면들도 그 얼굴을 따라갑니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">8초를 만들려면 몇 번 돌려야 해요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 나눗셈과 올림</p><div class="eq">필요한 클립 수 = 올림((목표 장 수 − 1) ÷ (클립 장 수 − 1))</div><table><tr><td>목표 장 수</td><td>목표 초 × fps + 1.</td></tr><tr><td>− 1</td><td>앞 클립의 마지막 장면을 다음 클립의 첫 그림으로 다시 쓰므로 한 장이 겹칩니다.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>5B(24fps, 121장 = 약 5.04초)로 8초: 목표 8 × 24 + 1 = 193장 → (193 − 1) ÷ (121 − 1) = 1.6 → <b>2번</b>.</p><p>14B(16fps, 81장 = 약 5.06초)로 8초: 목표 8 × 16 + 1 = 129장 → (129 − 1) ÷ (81 − 1) = 1.6 → <b>2번</b>.</p><p>이어 붙인 자리에서 움직임이 끊기지 않게, 두 번째 클립의 프롬프트는 첫 클립의 동작을 이어서 씁니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">마지막 장면을 바통처럼 넘겨주며 이어 달리는 거네요!</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 이어 달리기에서 바통을 넘겨주는 자리만 잘 맞추면, 여러 주자가 한 사람처럼 이어 달립니다.</div><div><b>영상 작업에서는</b> 하루 트레이더 영상(Veo, 8초)의 시아·모아 버전은, 하루 영상 첫 장면을 Qwen 2.1로 시아·모아로 바꾼 그림을 첫 그림으로 넣어 만들 예정입니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>14B로 10초를 만들려면 몇 번 돌려야 할까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>5초짜리니까 2번이요.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>한 장씩 겹친다는 걸 잊으면 안 돼요. 계산기로 확인해요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>목표 161장, (161 − 1) ÷ 80 = 2.0이라 딱 2번이에요. 조금만 더 길면 3번이고요.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>실험 — 엔진과 길이로 클립 수 계산하기</h4><div class="ctl"><label>엔진 <select id="en4"><option value="5b" selected>Wan 2.2 5B (24fps, 121장)</option><option value="14b">Wan 2.2 14B (16fps, 81장)</option></select></label><label>목표 길이 <input type="range" id="tg4" min="2" max="20" step="1" value="8" data-unit="초"><output for="tg4"></output></label></div><canvas id="c4" width="640" height="100"></canvas><div class="out" id="o4"></div></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>클립 하나가 약 5초라서, 5초를 넘으면 마지막 장면을 넘겨주며 이어 붙입니다.</li><li>이어 붙일수록 얼굴이 조금씩 흘러갈 수 있어, 중간에 다시 고정 그림을 넣거나 클립 수를 줄입니다.</li><li>실제 시간과 얼굴 유지 정도는 첫 시험 결과로 확인한 뒤 이 설정을 고칠 예정입니다.</li></ol>
+  
+  
+  <div class="box plan"><span class="badge plan">로컬 Wan 제작 예정</span><p style="margin:6px 0 0">세 사람 영상은 아래 '오늘의 영상 설계' 표의 순서로 로컬 Wan 2.2에서 만듭니다. 결과가 나오면 이 자리에 실제 영상과 걸린 시간, 2회차 움직임 크기 기준·3회차 동작 확률로 검수한 결과를 더합니다.</p></div>
+  <p class="limit"><b>주의할 점:</b> 첫 그림이 동작과 너무 다른 자세(예: 앉은 그림으로 점프)이면 모델이 몸을 뭉개기 쉽습니다. 첫 그림의 자세를 동작의 시작 자세에 맞춥니다.</p>
+  <div class="quiz" data-ok="목표 361장, (361 − 1) ÷ 120 = 3.0이라 3번입니다." data-hint="15 × 24 + 1 = 361."><div class="qq">확인 퀴즈 — 5B(121장, 24fps)로 15초를 만들려면 몇 번 돌려야 하나요?</div><div class="opts"><button data-ok="1">3번</button><button data-ok="0">4번</button><button data-ok="0">2번</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+<section id="chars">
+  <h2>오늘의 영상 설계 — 하루·시아·모아</h2>
+  <p>오늘 정한 것은 세 사람 영상의 <b>로컬 Wan 2.2 제작 설정</b>입니다. 지금까지 정한 값을 한곳에 모았습니다.</p>
+<div class="scroll"><table class="t"><tr><th>항목</th><th>값</th><th>어디서 정했나</th></tr>
+<tr><td>규격</td><td>544×960 세로, 5B 24fps 121장 / 14B 16fps 81장 → 보간 32fps</td><td>1·5회차</td></tr>
+<tr><td>설정</td><td>5B 20걸음 cfg 5 · 14B 4걸음(가속 LoRA) cfg 1</td><td>8회차 단계 1·3</td></tr>
+<tr><td>프롬프트 앞부분</td><td>세 사람 고정값 문장</td><td>4회차</td></tr>
+<tr><td>움직임 낱말</td><td>하루 bouncy · 시아 precise · 모아 slow and gentle</td><td>6회차</td></tr>
+<tr><td>검수</td><td>움직임 픽셀 비율(2회차), 동작 확률(3회차), 가장자리 깜빡임 2% 이하</td><td>2·3회차</td></tr></table></div>
+<h3>트레이더 7장면 제작표</h3>
+<div class="scroll"><table class="t"><tr><th>장면</th><th>하루</th><th>시아</th><th>모아</th></tr>
+<tr><td>보합(회색 차트, 졸림)</td><td>Veo 완료</td><td colspan="2" rowspan="7" style="vertical-align:middle;text-align:center"><span class="badge plan">로컬 Wan 제작 예정</span><br><span class="note">하루 영상 첫 장면 → Qwen 2.1로 인물만 바꾼 첫 그림 → Wan 14B I2V<br>화면 글자는 빼고 편집에서 자막으로</span></td></tr>
+<tr><td>폭락(비명)</td><td>Veo 완료</td></tr><tr><td>폭락 후 울먹임</td><td>Veo 완료</td></tr><tr><td>급등(환호)</td><td>Veo 완료</td></tr>
+<tr><td>파란 화면 앞 울기</td><td>Veo 완료</td></tr><tr><td>폭락 와이드샷</td><td>Veo 완료</td></tr><tr><td>초록 차트 기쁨</td><td>Veo 완료</td></tr></table></div>
+<p class="note">모아는 큰 헤드셋 대신 작은 이어폰(머리띠·왼쪽 귀 리본이 보이도록), 시아·모아는 각자 평소 옷. 기록: characters/motion_design.json의 wan.</p>
+</section>
+<section id="code">
+  <h2>실행 코드 — 이 페이지를 직접 돌려 보기</h2>
+  <p>로컬 ComfyUI(Wan 2.2)로 영상을 만드는 실행 파일입니다. 실행은 회원님 서버(RTX 5060 Ti)에서 합니다. 잡음 일정 계산은 make_videos.py의 ep08_denoise에 있습니다.</p>
+  <pre><code># 설치 후 첫 시험 (Anaconda Prompt)
+python wan_local.py first_test_jobs.jsonl --dry-run
+python wan_local.py first_test_jobs.jsonl --limit 1 --fast
+python wan_local.py first_test_jobs.jsonl            # 5B: 24fps 121장, 20걸음, cfg 5
+python wan_local.py first_test_jobs.jsonl --engine 14b   # 14B: 16fps 81장, 4걸음, cfg 1
+
+# 잡음 일정(단계 1)
+betas = np.linspace(1e-4, 0.02, 1000); abar = np.cumprod(1 - betas)</code></pre>
+  <p class="note">전체 코드: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/wan/wan_local.py">tools/wan/wan_local.py</a> · Colab 노트북은 준비 중입니다(notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>용어 정리</h2>
+  <div class="scroll"><table class="t"><tr><th>낱말</th><th>뜻</th></tr><tr><td><b>확산 모델</b></td><td>잡음을 조금씩 지우는 법을 배워, 잡음에서 결과를 만드는 생성 모델.</td></tr><tr><td><b>β 일정</b></td><td>걸음마다 더하는 잡음의 양을 정한 표.</td></tr><tr><td><b>VAE</b></td><td>그림·영상을 작게 줄였다 되살리는 신경망.</td></tr><tr><td><b>잠재 영상</b></td><td>VAE로 줄인 영상. 확산 모델은 여기서 잡음을 지웁니다.</td></tr><tr><td><b>CFG</b></td><td>글 있을 때와 없을 때의 답 차이를 w배로 키워 글을 더 잘 따르게 하는 방법.</td></tr><tr><td><b>I2V / T2V</b></td><td>첫 그림에서 시작하기 / 글만으로 만들기.</td></tr><tr><td><b>DiT</b></td><td>확산 모델의 몸통을 트랜스포머(4회차)로 만든 구조. Wan도 이 계열입니다.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+  <div class="scroll"><table class="t"><tr><th>비유</th><th>여기서 틀립니다</th></tr><tr><td>유리창의 김</td><td>김은 고르게 서리지만, 확산 모델은 큰 모양이 오래 남고 작은 무늬가 먼저 사라지는 순서가 중요합니다.</td></tr><tr><td>진공 압축 봉투</td><td>봉투는 내용물을 그대로 되살리지만, VAE는 작은 무늬를 조금 잃을 수 있습니다.</td></tr><tr><td>이어 달리기의 바통</td><td>사람은 바통을 넘겨도 그대로지만, 영상은 이어 붙일수록 얼굴이 조금씩 흘러갈 수 있습니다.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>정리 — 다음 회차로</h2>
+  <div class="scroll"><table class="t"><tr><th>단계</th><th>한 줄</th><th>식·규칙</th></tr><tr><td>1</td><td>잡음을 조금씩 지운다</td><td>ᾱ_t = Π(1 − β)</td></tr><tr><td>2</td><td>줄인 공간에서 지운다</td><td>(1 + (F − 1) ÷ 4)(H ÷ 16)(W ÷ 16)</td></tr><tr><td>3</td><td>글로 방향을 잡는다</td><td>없음 + w(있음 − 없음)</td></tr><tr><td>4</td><td>첫 그림에서 시작해 이어 붙인다</td><td>올림((목표 − 1) ÷ (클립 − 1))</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>여기까지가 영상을 알아보는 원리에서 만드는 원리까지의 여정입니다. 이제 로컬 Wan으로 세 사람 영상을 실제로 만들어, 이 페이지에 결과를 더할 차례입니다.</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>시아, 모아! 우리 셋이 같이 움직이는 날이 와요!</p></div>
+</div>
+  <p><a href="../../index.html">시리즈 첫 화면으로 →</a></p>
+</section>
+<section id="refs">
+  <h2>저자 소개와 레퍼런스</h2>
+  <p>안상선 — 경제학 박사, (주)M-Robo 대표. 인공지능 분야 논문을 쓰고 대학원에서 강의합니다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+  <ol><li>Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.</li><li>Rombach, R. et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.</li><li>Ho, J., & Salimans, T. (2022). Classifier-free diffusion guidance. arXiv:2207.12598 — <a href="https://arxiv.org/abs/2207.12598">링크</a></li><li>Ho, J. et al. (2022). Video diffusion models. NeurIPS.</li><li>Peebles, W., & Xie, S. (2023). Scalable diffusion models with transformers (DiT). ICCV.</li><li>Wan Team (2025). Wan: Open and advanced large-scale video generative models. — <a href="https://github.com/Wan-Video/Wan2.2">링크</a></li></ol>
+  <p class="note">이 페이지의 숫자는 이해를 돕는 <b>예시값</b>입니다. 영상은 모두 tools/make_videos.py가 코드로 만든 것이며, 사람이나 다른 작품의 영상을 쓰지 않았습니다.</p>
+</section>
+<section id="tip">
+  <h2>교육자를 위한 TIP</h2>
+  <h3>운영안</h3><ol><li>30분: 단계 1·4만. 영상과 클립 수 계산기.</li><li>60분: 네 단계 + 판단 상자 토론.</li><li>90분: 실제 로컬 Wan(또는 Veo) 결과 하나를 2·3회차 기준으로 검수해 봅니다.</li></ol>
+  <h3>흔한 오해</h3>
+  <div class="scroll"><table class="t"><tr><th>오해</th><th>실제로는</th></tr><tr><td>잡음에서 한 번에 그림이 나온다</td><td>아주 작은 걸음을 여러 번 거꾸로 갑니다.</td></tr><tr><td>cfg는 클수록 좋다</td><td>너무 크면 색이 타고 움직임이 굳습니다.</td></tr><tr><td>프롬프트만 잘 쓰면 인물이 지켜진다</td><td>세상에 없는 캐릭터는 첫 그림(I2V)을 주는 편이 훨씬 확실합니다.</td></tr></table></div>
+  <h3>확인 문제 (해설은 눌러서 펼치기)</h3><details><summary>ᾱ = 0.64일 때 원래 그림 무게와 잡음 무게는?</summary><p style='margin:0'>√0.64 = 0.8, √0.36 = 0.6.</p></details><details><summary>49장, 480×832, 4 × 16 × 16 압축의 잠재 위치 수는?</summary><p style='margin:0'>(1 + 48 ÷ 4) × (480 ÷ 16) × (832 ÷ 16) = 13 × 30 × 52 = 20,280.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+  <p class="note">개념(Concept) · 방법(Method) · 쓰임(Application) · 비유(Analogy) · 열린 질문(OpenQuestion)으로 나눴습니다.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> DDPM 잡음 일정</li><li><span class="badge tag">Method</span> 잠재 확산(VAE 압축)</li><li><span class="badge tag">Method</span> 분류기 없는 안내(CFG)</li><li><span class="badge tag">Method</span> 첫 그림 방식(I2V)</li><li><span class="badge tag">Application</span> 로컬 Wan 2.2 제작 설정</li><li><span class="badge tag">Analogy</span> 이어 달리기의 바통</li><li><span class="badge tag">OpenQuestion</span> 이어 붙일수록 흐르는 얼굴을 어떻게 지킬까</li></ul>
+</section>
+<section id="export">
+  <h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+  <p>이 페이지의 개념과 참고 문헌을 기계가 읽는 형식으로 내려받습니다.</p>
+  <p><button id="dl-json">JSON-LD 내려받기</button> <button id="dl-bib">BibTeX 내려받기</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep08", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "노이즈에서 영상으로", "isPartOf": {"@type": "CreativeWorkSeries", "name": "영상을 보는 기계, 영상을 만드는 기계"}, "author": {"@type": "Person", "name": "안상선"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "DDPM 잡음 일정", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "잠재 확산(VAE 압축)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "분류기 없는 안내(CFG)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "첫 그림 방식(I2V)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "로컬 Wan 2.2 제작 설정", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "이어 달리기의 바통", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "이어 붙일수록 흐르는 얼굴을 어떻게 지킬까", "additionalType": "OpenQuestion"}], "citation": ["Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.", "Rombach, R. et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.", "Ho, J., & Salimans, T. (2022). Classifier-free diffusion guidance. arXiv:2207.12598", "Ho, J. et al. (2022). Video diffusion models. NeurIPS.", "Peebles, W., & Xie, S. (2023). Scalable diffusion models with transformers (DiT). ICCV.", "Wan Team (2025). Wan: Open and advanced large-scale video generative models."]}, "bib": "@misc{ref1,\n  note = {Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.}\n}\n@misc{ref2,\n  note = {Rombach, R. et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.}\n}\n@misc{ref3,\n  note = {Ho, J., & Salimans, T. (2022). Classifier-free diffusion guidance. arXiv:2207.12598},\n  url = {https://arxiv.org/abs/2207.12598}\n}\n@misc{ref4,\n  note = {Ho, J. et al. (2022). Video diffusion models. NeurIPS.}\n}\n@misc{ref5,\n  note = {Peebles, W., & Xie, S. (2023). Scalable diffusion models with transformers (DiT). ICCV.}\n}\n@misc{ref6,\n  note = {Wan Team (2025). Wan: Open and advanced large-scale video generative models.},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<footer>
+  <p>영상을 보는 기계, 영상을 만드는 기계 · 8회차 · v0.1(2026-12-19) · 글 · 안상선 ((주)M-Robo 대표)</p>
+  <p>출처: Ho et al. (2020) DDPM, Rombach et al. (2022) 잠재 확산, Ho & Salimans (2022) CFG, Ho et al. (2022) VDM, Peebles & Xie (2023) DiT, Wan Team (2025) Wan. 숫자는 예시값이며 tools/ 스크립트로 다시 계산할 수 있습니다. 연구실 캐릭터 그림 © 안상선.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep08.js"></script>
+</body>
+</html>

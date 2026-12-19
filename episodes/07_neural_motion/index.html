@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7회차 · 신경망으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계</title>
+<meta name="description" content="GAN의 생성기·판별기 손실, MoCoGAN의 내용·움직임 분리, 잠재 공간 보간을 직접 움직이고, 로컬 Wan 영상 제작 계획을 세웁니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7회차 · 신경망으로 움직이기">
+<meta property="og:description" content="GAN의 생성기·판별기 손실, MoCoGAN의 내용·움직임 분리, 잠재 공간 보간을 직접 움직이고, 로컬 Wan 영상 제작 계획을 세웁니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">영상을 보는 기계, 영상을 만드는 기계</a> · 7회차 · <a href="../06_rule_based_motion/index.html">← 6회차</a> · <a href="../08_diffusion_video/index.html">8회차 →</a></div>
+  <h1>신경망으로 움직이기</h1>
+  <p class="sub">만드는 쪽과 가려내는 쪽이 겨루는 GAN, 생김새와 움직임을 나눠 다루는 MoCoGAN, 숫자 화살표를 따라 걸으며 얼굴이 바뀌는 잠재 공간. 실제 영상 생성은 로컬 Wan으로 만들 예정입니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 자료: Goodfellow et al. (2014) GAN, Vondrick et al. (2016) VideoGAN, Tulyakov et al. (2018) MoCoGAN</p>
+  <p><span class="badge">7회차</span><span class="badge live">초안 공개</span><span class="badge plan">로컬 Wan 제작 예정</span></p>
+</header>
+
+<section>
+  <div class="box soft" style="text-align:center;padding:40px 20px">
+    <p class="note" style="margin:0">표지 그림 준비 중 — 16비트 RPG 픽셀아트(요청문: IMG_PROMPTS.md · cover_ep07)</p>
+  </div>
+  <div class="box key">
+    <h3>처음 오신 분께 — 세 줄 요약</h3>
+    <ol class="three"><li><b>무엇을:</b> 6회차처럼 사람이 키프레임을 정하지 않고, 예시 영상을 보고 신경망이 스스로 움직임을 만드는 방법(GAN)을 봅니다.</li><li><b>왜 알아야 하나:</b> '생김새는 그대로, 움직임만 바꾼다'는 생각이 여기서 나오고, 8회차의 첫 그림 방식(I2V)으로 이어집니다.</li><li><b>어디에 쓰나:</b> 하루·시아·모아에게 같은 동작을 시키거나, 한 사람에게 여러 동작을 시킬 때 그 원리로 씁니다.</li></ol>
+    <details><summary>이 페이지에 나오는 낱말·약어 풀이</summary><p style="margin:0">GAN(생성기와 판별기가 겨루며 배우는 방법) · 생성기(가짜를 만드는 쪽) · 판별기(진짜와 가짜를 가려내는 쪽) · 손실(얼마나 틀렸는지 나타내는 숫자) · 잠재 공간(생성기에 넣는 숫자 화살표들이 사는 곳) · MoCoGAN(내용과 움직임을 나눈 영상 GAN)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="박사"><b>박사</b>해설. 단계마다 질문으로 열고 해석으로 닫습니다</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="조수 하루"><b>조수 하루</b>수식 상자에서 독자 대신 묻습니다. 영상의 첫 주인공</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><b>초파리 연구원</b>원리부터 의심하고 실험을 제안합니다</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><b>주판봇</b>결과부터 서두르다 자주 틀립니다</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="인턴 시아"><b>인턴 시아</b>차분하게 숫자를 읽어 줍니다</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="인턴 모아"><b>인턴 모아</b>느리지만 꼼꼼하게 결과를 확인합니다</div></div>
+</section>
+
+<section id="why">
+  <h2>오늘의 과제</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>6회차에서는 동작마다 키프레임과 각도를 사람이 정했습니다. 오늘은 예시 영상을 잔뜩 보여 주고, 신경망이 '그럴듯한 움직임'을 스스로 만들게 합니다.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>그럼 제가 판별기를 맡겠습니다. 가짜는 다 잡아낼 수 있어요!</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>판별기가 너무 잘하면 생성기가 배울 게 없어져요. 둘이 비슷하게 겨뤄야 해요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>실제 영상 생성은 로컬 Wan으로 만들 예정이라, 오늘은 원리를 먼저 실험해요.</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>전체 흐름 — 오늘 쌓을 순서</h2>
+  <div class="box soft"><p style="margin:0">① 만드는 쪽(생성기)과 가려내는 쪽(판별기)이 겨룬다(GAN) → ② 생김새(내용)와 움직임을 나눠 다룬다(MoCoGAN) → ③ 숫자 화살표를 조금씩 옮기면 결과도 조금씩 바뀐다(잠재 공간 걷기) → ④ GAN 영상의 한계와 로컬 Wan 제작 계획. ④의 한계가 8회차의 확산 모델로 이어집니다.</p></div>
+  <nav class="toc box soft" aria-label="단계 목차"><b>오늘의 단계</b><ol><li><a href="#s1">만드는 쪽과 가려내는 쪽이 겨루며 함께 늘어난다</a></li><li><a href="#s2">생김새와 움직임을 나누면 같은 사람에게 다른 동작을 시킬 수 있다</a></li><li><a href="#s3">숫자 화살표를 조금씩 옮기면 결과도 조금씩 바뀐다</a></li><li><a href="#s4">GAN 영상은 짧고 흔들린다 — 그래서 확산 모델로, 로컬 Wan으로</a></li></ol>
+  <a href="#chars">→ 오늘의 영상 설계</a> · <a href="#code">→ 실행 코드</a> · <a href="#kg">→ 지식 색인</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">GAN</span>
+  <h2>만드는 쪽과 가려내는 쪽이 겨루며 함께 늘어난다</h2>
+  <p>박사가 두 역할을 나눕니다. 생성기는 가짜 영상을 만들고, 판별기는 진짜와 가짜를 가려냅니다. 판별기에게 들키지 않으려고 생성기가 늘고, 생성기를 잡으려고 판별기가 늡니다. 이것이 <b>GAN</b>입니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> '그럴듯한 영상'이 무엇인지 규칙으로 적기는 불가능에 가깝습니다.</p><p><b>그냥 하면 막히는 곳:</b> 만든 영상과 진짜 영상의 픽셀 차이만 줄이면, 여러 가능성의 평균이 되어 흐릿한 영상이 나옵니다.</p><p><b>쉽게 말하면:</b> 그럴듯함을 재는 일 자체를 또 하나의 신경망(판별기)에게 맡기고, 둘을 겨루게 합니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">생성기가 얼마나 못했는지는 어떻게 재요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 로그</p><div class="eq">생성기 손실 = −log D(가짜)</div><table><tr><td>D(가짜)</td><td>판별기가 가짜를 '진짜'라고 볼 확률(0~1).</td></tr><tr><td>−log</td><td>확률이 1에 가까우면 0, 0에 가까우면 아주 큰 값.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>판별기가 진짜를 0.9로 봅니다. 진짜 쪽 손실 −log 0.9 ≈ 0.105로 작습니다.</p><p>판별기가 가짜를 0.3으로 봅니다(잘 들킴). 생성기 손실 −log 0.3 ≈ <b>1.204</b>.</p><p>생성기가 늘어 가짜를 0.6으로 보게 만들면 −log 0.6 ≈ <b>0.511</b>. 손실이 절반 아래로 줄었습니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">판별기를 속일수록 생성기 손실이 줄어드는 거네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 위조지폐범과 감별사가 서로 실력을 키우는 이야기와 같습니다. 감별사가 날카로워질수록 위조 기술도 늡니다.</div><div><b>영상 작업에서는</b> VideoGAN(2016)은 이 방법으로 짧은 영상을 처음 만들어 보였지만, 해상도가 낮고 1초 남짓이었습니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>생성기가 진짜와 똑같은 분포를 만들면 판별기는 어떤 값을 낼까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>제가 판별기라면 그래도 가짜를 골라내죠!</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>구별할 단서가 없으면 반반일 거예요. 생성기 평균을 진짜 평균에 맞춰 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>생성기 평균을 4에 맞추니 D(가짜)가 0.50, 손실이 0.69예요. 판별기가 반반으로 찍고 있어요.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>실험 — 생성기 평균을 옮겨 판별기 속이기</h4><canvas id="c1" width="640" height="230"></canvas><div class="ctl"><label>생성기가 만드는 값의 평균 <input type="range" id="gm1" min="-2" max="8" step="0.1" value="1"><output for="gm1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">회색: 진짜 데이터(평균 4), 주황: 생성기가 만든 가짜. 남색 선: 가장 잘 가려내는 판별기 D(x). 한 줄 숫자로 원리만 보인 예시입니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>가짜가 진짜에서 멀면 판별기가 쉽게 가려내고(D가 0에 가까움) 생성기 손실이 큽니다.</li><li>가짜가 진짜와 겹칠수록 D(가짜)가 0.5에 다가가고 손실은 log 2 ≈ 0.69로 내려갑니다.</li><li>실제 GAN은 둘이 번갈아 배우다가 한쪽이 너무 앞서면 학습이 무너지기 쉽습니다(단계 4).</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 여기서는 판별기를 '가장 잘 가려내는 경우'로 계산했습니다. 실제 판별기는 신경망이라 완벽하지 않고, 생성기와 함께 조금씩 배웁니다.</p>
+  <div class="quiz" data-ok="−log 0.5 = log 2 ≈ 0.69입니다." data-hint="log 2의 값을 떠올립니다."><div class="qq">확인 퀴즈 — D(가짜) = 0.5일 때 생성기 손실 −log 0.5는 약?</div><div class="opts"><button data-ok="0">0.10</button><button data-ok="1">0.69</button><button data-ok="0">1.20</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">내용과 움직임</span>
+  <h2>생김새와 움직임을 나누면 같은 사람에게 다른 동작을 시킬 수 있다</h2>
+  <p>주판봇이 묻습니다. "하루가 손 흔드는 영상에서 하루만 시아로 바꿀 수 있습니까?" 생성기에 넣는 숫자를 <b>내용(누구인가)</b>과 <b>움직임(무엇을 하나)</b>으로 나누면 됩니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 영상 하나를 숫자 화살표 하나로 만들면, 생김새와 움직임이 섞여 따로 바꿀 수 없습니다.</p><p><b>그냥 하면 막히는 곳:</b> 그러면 하루를 시아로 바꾸려다 동작까지 바뀌거나, 동작을 바꾸려다 얼굴이 바뀝니다.</p><p><b>쉽게 말하면:</b> 영상 전체에 하나뿐인 내용 숫자와, 장면마다 조금씩 바뀌는 움직임 숫자를 따로 넣습니다(MoCoGAN).</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">숫자를 어떻게 나눠 넣어요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 벡터 이어 붙이기</p><div class="eq">장면 k의 입력 = [내용 z (모든 장면 같음),  움직임 m(k) (장면마다 다름)]</div><table><tr><td>z</td><td>누구인가. 영상 전체에서 한 번만 정합니다.</td></tr><tr><td>m(k)</td><td>k번째 장면의 자세. 앞 장면의 m에서 조금씩 이어집니다.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>내용 z는 '하루', 움직임 m은 '손 흔들기' 16장 분량입니다.</p><p>z만 '시아'로 바꾸고 m은 그대로 두면 → 시아가 같은 손 흔들기를 합니다.</p><p>z는 그대로 두고 m을 '걷기'로 바꾸면 → 하루가 걷습니다. 세 사람 × 세 동작 = <b>9가지</b>를 숫자 6개(내용 3, 움직임 3)로 만듭니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">누구와 무엇을 따로 고르니까 조합이 곱셈으로 늘어나네요!</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 인형극에서 인형(누구)과 인형을 움직이는 손짓(무엇)이 따로라서, 같은 손짓으로 다른 인형을 움직일 수 있는 것과 같습니다.</div><div><b>영상 작업에서는</b> 8회차의 첫 그림 방식(I2V)도 같은 생각입니다. 첫 그림이 내용(누구)을, 프롬프트가 움직임(무엇)을 맡습니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>모아에게 하루의 점프를 시키면 어떻게 보일까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>같은 점프니까 똑같이 높이 뛰겠죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>내용과 움직임이 완전히 나뉘면 그렇겠죠. 그런데 6회차의 움직임 성격은요? 조합해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>제 얼굴로 하루처럼 높이 뛰니까 어색해요. 움직임 쪽에도 성격 값을 넣어야겠어요.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>실험 — 누구 × 무엇 고르기</h4><div class="ctl" id="who2"><span>내용(누구)</span><button data-v="haru" class="on">하루</button><button data-v="sia">시아</button><button data-v="moa">모아</button></div><div class="ctl" id="act2"><span>움직임(무엇)</span><button data-v="wave" class="on">손 흔들기</button><button data-v="walk">걷기</button><button data-v="jump">점프</button></div><canvas id="c2" width="640" height="230"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">막대 인형 몸(움직임)에 캐릭터 얼굴(내용)을 얹어 원리만 보였습니다. 실제 MoCoGAN은 둘을 숫자 화살표로 다룹니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>내용과 움직임을 따로 고르면 조합 수는 곱셈으로 늘어납니다.</li><li>하지만 실제로는 둘이 완전히 나뉘지 않습니다. 사람마다 어울리는 움직임(성격)이 있기 때문입니다.</li><li>그래서 세 사람의 영상을 만들 때 동작 낱말에 움직임 성격(6회차)을 함께 적습니다.</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 실제 GAN에서 내용과 움직임이 깔끔하게 나뉘는지는 학습이 잘 되었는지에 달려 있고, 섞여서 나오는 경우가 많습니다.</p>
+  <div class="quiz" data-ok="4 × 5 = 20가지입니다." data-hint="누구와 무엇을 곱합니다."><div class="qq">확인 퀴즈 — 사람 4명, 동작 5가지를 내용·움직임으로 나누면 만들 수 있는 조합은?</div><div class="opts"><button data-ok="0">9가지</button><button data-ok="1">20가지</button><button data-ok="0">45가지</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">잠재 공간 걷기</span>
+  <h2>숫자 화살표를 조금씩 옮기면 결과도 조금씩 바뀐다</h2>
+  <p>생성기에 넣는 숫자 화살표가 사는 곳을 <b>잠재 공간</b>이라고 부릅니다. 잘 배운 생성기라면, 화살표를 조금씩 옮길 때 결과도 조금씩, 매끄럽게 바뀝니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 두 얼굴 사이의 얼굴, 두 동작 사이의 동작을 만들고 싶습니다.</p><p><b>그냥 하면 막히는 곳:</b> 결과 그림 두 장을 섞으면 5회차의 유령이 생깁니다.</p><p><b>쉽게 말하면:</b> 결과가 아니라 입력 화살표를 섞습니다. 생성기가 그 사이 화살표를 받아 '사이 얼굴'을 새로 그립니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">화살표 사이는 어떻게 구해요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 벡터의 내분</p><div class="eq">z(a) = (1 − a) × z₁ + a × z₂</div><table><tr><td>z₁, z₂</td><td>두 결과를 만든 입력 화살표.</td></tr><tr><td>a</td><td>0이면 z₁, 1이면 z₂.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>z₁ = (1, 0), z₂ = (0, 1), a = 0.5.</p><p>z(0.5) = 0.5 × (1, 0) + 0.5 × (0, 1) = <b>(0.5, 0.5)</b>.</p><p>길이는 √(0.25 + 0.25) ≈ <b>0.707</b>로 양 끝(1)보다 짧아집니다. 그래서 원을 따라 걷는 보간(구면 보간)을 쓰기도 합니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">직선으로 가면 가운데가 움푹 꺼지니까 원을 따라 걷는 거군요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 색 고르기 창에서 색상 바퀴를 따라 손가락을 옮기면 색이 매끄럽게 바뀌는 것과 같습니다.</div><div><b>영상 작업에서는</b> 영상 생성에서 '같은 사람, 조금 다른 표정'을 만들 때 입력 숫자(시드, 잠재)를 조금만 바꾸는 것이 이 원리입니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>화살표를 원을 따라 한 바퀴 돌리면 얼굴은 어떻게 될까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>돌다 보면 아무 얼굴이나 나오겠죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>한 바퀴 돌면 출발점으로 돌아와요. 얼굴도 처음으로 돌아올 거예요. 슬라이더로 돌려 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="하루"><p><b>하루</b>머리색, 눈 크기, 입 모양이 매끄럽게 바뀌다가 360°에서 처음 얼굴로 돌아와요!</p></div>
+</div>
+  <div class="panel" id="p3"><h4>실험 — 잠재 공간에서 원을 따라 걷기</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>화살표 각도 <input type="range" id="an3" min="0" max="360" step="1" value="0" data-unit="°"><output for="an3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">두 숫자(z₁: 머리색·눈 크기, z₂: 얼굴 폭·입 모양)로 얼굴을 그리는 '생성기 흉내' 코드입니다. 실제 신경망이 아닙니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>입력이 조금 바뀌면 결과도 조금 바뀝니다. 이 매끄러움이 잘 배운 생성기의 특징입니다.</li><li>영상은 '장면마다 화살표가 조금씩 움직이는 길'로 볼 수 있습니다. MoCoGAN의 움직임 숫자가 바로 이 길입니다.</li><li>길이 울퉁불퉁하면 영상이 깜빡이고, 너무 매끄러우면 움직임이 밋밋해집니다.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep07_latent.mp4" poster="../../video/ep07_latent.jpg" controls muted loop playsinline preload="none"></video><div class="cap">왼쪽 작은 원 위의 점(입력 화살표)이 돌아가면 오른쪽 얼굴이 매끄럽게 바뀝니다. 코드로 만든 생성기 흉내입니다.</div></div></div>
+  
+  
+  <p class="limit"><b>주의할 점:</b> 실제 잠재 공간은 수백 개의 숫자로 되어 있고, 어느 방향이 '머리색'인지 처음부터 정해져 있지 않습니다. 여기서는 사람이 방향을 정한 흉내 코드입니다.</p>
+  <div class="quiz" data-ok="0.75 × (2, 0) + 0.25 × (0, 2) = (1.5, 0.5)입니다." data-hint="1 − a = 0.75를 z₁에 곱합니다."><div class="qq">확인 퀴즈 — z₁ = (2, 0), z₂ = (0, 2), a = 0.25이면 z(a)는?</div><div class="opts"><button data-ok="1">(1.5, 0.5)</button><button data-ok="0">(0.5, 1.5)</button><button data-ok="0">(1, 1)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">한계와 계획</span>
+  <h2>GAN 영상은 짧고 흔들린다 — 그래서 확산 모델로, 로컬 Wan으로</h2>
+  <p>초파리 연구원이 정리합니다. "GAN 영상은 짧고, 해상도가 낮고, 학습이 자주 무너졌어요." 지금 영상 생성의 주류는 8회차의 <b>확산 모델</b>입니다. 이 시리즈의 실제 영상은 로컬 Wan 2.2로 만들 예정입니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> GAN은 한 번에 결과를 만들어야 해서, 길고 큰 영상을 안정적으로 배우기 어렵습니다.</p><p><b>그냥 하면 막히는 곳:</b> 판별기와 생성기 중 한쪽이 앞서면 같은 결과만 반복하거나(모드 붕괴) 학습이 멈춥니다.</p><p><b>쉽게 말하면:</b> 잡음을 조금씩 지우는 여러 단계로 나눠 만드는 확산 모델(8회차)로 넘어갑니다. 실제 제작은 로컬 Wan 2.2로 합니다.</p></div><div class="why" style="background:var(--soft)"><h4>이 단계는 수식 없이</h4><p>이 단계는 계산 대신 제작 계획을 세웁니다. 실험에 로컬 컴퓨터에서 실제로 잰 '영상 하나당 걸린 시간'을 넣으면 전체 제작 시간이 나옵니다. 지금은 아직 재지 않았으므로 예시값으로 시작합니다.</p></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 한 번에 완성 그림을 그리는 대신, 연필 밑그림 → 색 → 마무리로 나눠 그리면 실수가 적은 것과 같습니다(8회차).</div><div><b>영상 작업에서는</b> 첫 시험 꾸러미(tools/wan/first_test_jobs.jsonl)는 5B 3개, 14B 2개로 시작합니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>트레이더 7장면을 시아·모아 둘에게, 장면마다 후보 3개씩 만들면 영상이 몇 개일까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>7 + 2 + 3 = 12개요.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>곱해야 해요. 7 × 2 × 3이요. 그리고 하나에 몇 분 걸리는지도 넣어 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>42개예요. 하나에 10분이면 420분, 7시간이에요. 밤새 한 번 돌리면 되겠어요.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>실험 — 로컬 Wan 제작 시간 계획</h4><div class="ctl"><label>장면 수 <input type="range" id="sc4" min="1" max="14" step="1" value="7"><output for="sc4"></output></label><label>인물 수 <input type="range" id="pe4" min="1" max="3" step="1" value="2"><output for="pe4"></output></label><label>장면당 후보 <input type="range" id="va4" min="1" max="5" step="1" value="3"><output for="va4"></output></label><label>영상 하나 걸린 시간 <input type="range" id="mi4" min="1" max="40" step="1" value="10" data-unit="분"><output for="mi4"></output></label></div><canvas id="c4" width="640" height="90"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">'영상 하나 걸린 시간'은 첫 시험의 log_5b.csv·log_14b.csv에서 실제 값을 읽어 넣을 예정입니다(지금은 예시값 10분).</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>제작 시간은 장면 × 인물 × 후보 × 하나당 시간의 곱이라 금방 커집니다.</li><li>그래서 후보는 작은 크기·짧은 길이(--fast)로 먼저 고르고, 고른 것만 크게 다시 만듭니다.</li><li>실제 시간이 나오면 이 표를 고쳐 8회차의 제작 계획에 반영합니다.</li></ol>
+  
+  <div class="ai-judge"><h4>AI 결과, 그대로 써도 될까? — GAN과 확산 모델</h4><p>"GAN은 이제 쓸모없다"는 말, 맞을까요?</p><details><summary>답 보기</summary><p style="margin:0">그렇지 않습니다. 판별기로 그럴듯함을 재는 생각은 확산 모델을 빠르게 만드는 기법(적은 단계로 줄이기)에 다시 쓰입니다. 로컬 Wan 14B에 붙이는 4단계 가속 LoRA도 이런 '단계 줄이기' 계열의 결과물입니다.</p></details></div>
+  <div class="box plan"><span class="badge plan">로컬 Wan 제작 예정</span><p style="margin:6px 0 0">tools/wan/wan_local.py로 Wan 2.2(5B·14B)를 로컬 ComfyUI에서 돌립니다. 첫 시험 결과(걸린 시간, 얼굴 유지 정도)가 나오면 이 회차에 '실제로 만든 영상'으로 더합니다.</p></div>
+  <p class="limit"><b>주의할 점:</b> 제작 시간은 해상도·길이·단계 수·그래픽 메모리 상태에 따라 크게 달라집니다. 이 표는 계획용 예시입니다.</p>
+  <div class="quiz" data-ok="7 × 3 × 2 = 42개입니다." data-hint="모두 곱합니다."><div class="qq">확인 퀴즈 — 장면 7개 × 인물 3명 × 후보 2개면 영상은 몇 개?</div><div class="opts"><button data-ok="0">12개</button><button data-ok="1">42개</button><button data-ok="0">21개</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+<section id="chars">
+  <h2>오늘의 영상 설계 — 하루·시아·모아</h2>
+  <p>오늘 정한 것은 세 사람 영상의 <b>제작 계획</b>입니다. 이 회차부터 생성 결과가 필요하므로, 로컬 Wan 제작 예정 항목을 모았습니다.</p>
+<div class="scroll"><table class="t"><tr><th>항목</th><th>내용</th><th>상태</th></tr>
+<tr><td>첫 시험</td><td>하루 5B 3개(프롬프트만 1, 첫 그림 2) + 14B 2개</td><td><span class="badge plan">로컬 Wan 제작 예정</span></td></tr>
+<tr><td>트레이더 7장면</td><td>하루(Veo로 이미 만듦) → 시아·모아 버전 14개</td><td><span class="badge plan">로컬 Wan 제작 예정</span></td></tr>
+<tr><td>기본 동작 모음</td><td>세 사람 × 손 흔들기·걷기·점프(3회차 이름표, 6회차 성격)</td><td><span class="badge plan">로컬 Wan 제작 예정</span></td></tr></table></div>
+<p class="note">작업 도구: tools/wan/wan_local.py, tools/wan/first_test_jobs.jsonl. 설치 안내: 프로젝트 문서 'Wan2.2 영상환경 설치 인수인계'.</p>
+</section>
+<section id="code">
+  <h2>실행 코드 — 이 페이지를 직접 돌려 보기</h2>
+  <p>잠재 공간 걷기(ep07_latent)는 두 숫자로 얼굴을 그리는 '생성기 흉내'입니다. 실제 생성은 tools/wan/wan_local.py로 할 예정입니다.</p>
+  <pre><code>for i in range(96):
+    t = i / 96 * 2 * math.pi
+    z = (math.cos(t), math.sin(t))       # 원을 따라 걷는 입력 화살표
+    face(frame, 300, 140, z)             # z[0]: 머리색·눈 크기, z[1]: 얼굴 폭·입 모양
+
+# 생성기 손실(단계 1)
+g_loss = -math.log(D_fake)               # D_fake = 0.3 → 1.204, 0.6 → 0.511</code></pre>
+  <p class="note">전체 코드: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 노트북은 준비 중입니다(notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>용어 정리</h2>
+  <div class="scroll"><table class="t"><tr><th>낱말</th><th>뜻</th></tr><tr><td><b>GAN</b></td><td>생성기와 판별기가 겨루며 함께 배우는 방법(2014).</td></tr><tr><td><b>생성기</b></td><td>가짜(새 결과)를 만드는 신경망.</td></tr><tr><td><b>판별기</b></td><td>진짜와 가짜를 가려내는 신경망.</td></tr><tr><td><b>모드 붕괴</b></td><td>생성기가 판별기를 속이는 결과 몇 개만 반복해 만드는 실패.</td></tr><tr><td><b>잠재 공간</b></td><td>생성기에 넣는 입력 숫자 화살표들이 사는 공간.</td></tr><tr><td><b>MoCoGAN</b></td><td>내용(누구)과 움직임(무엇)을 나눠 넣는 영상 GAN(2018).</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+  <div class="scroll"><table class="t"><tr><th>비유</th><th>여기서 틀립니다</th></tr><tr><td>위조지폐범과 감별사</td><td>실제로는 둘 다 처음엔 서툴고, 둘의 실력이 비슷하게 늘어야 학습이 됩니다.</td></tr><tr><td>인형과 손짓</td><td>실제 신경망에서는 인형(내용)과 손짓(움직임)이 완전히 떨어지지 않고 섞이곤 합니다.</td></tr><tr><td>색상 바퀴 돌리기</td><td>실제 잠재 공간은 방향마다 무엇이 바뀌는지 정해져 있지 않습니다.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>정리 — 다음 회차로</h2>
+  <div class="scroll"><table class="t"><tr><th>단계</th><th>한 줄</th><th>식·규칙</th></tr><tr><td>1</td><td>생성기와 판별기가 겨룬다</td><td>생성기 손실 = −log D(가짜)</td></tr><tr><td>2</td><td>누구와 무엇을 나눈다</td><td>입력 = [z, m(k)]</td></tr><tr><td>3</td><td>화살표를 조금씩 옮긴다</td><td>z(a) = (1 − a)z₁ + a z₂</td></tr><tr><td>4</td><td>짧고 흔들리는 한계 → 확산 모델, 로컬 Wan</td><td>제작 시간 = 장면 × 인물 × 후보 × 하나당 시간</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>마지막 회차입니다. 5회차에서 섞은 잡음을 거꾸로 지워 가며 영상을 만드는 확산 모델, 그리고 세 사람 영상의 제작 설정입니다.</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>드디어 시아랑 모아도 움직이는 거죠?</p></div>
+</div>
+  <p><a href="../08_diffusion_video/index.html">8회차 · 노이즈에서 영상으로 →</a></p>
+</section>
+<section id="refs">
+  <h2>저자 소개와 레퍼런스</h2>
+  <p>안상선 — 경제학 박사, (주)M-Robo 대표. 인공지능 분야 논문을 쓰고 대학원에서 강의합니다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+  <ol><li>Goodfellow, I. et al. (2014). Generative adversarial nets. NeurIPS.</li><li>Vondrick, C., Pirsiavash, H., & Torralba, A. (2016). Generating videos with scene dynamics. NeurIPS.</li><li>Tulyakov, S., Liu, M.-Y., Yang, X., & Kautz, J. (2018). MoCoGAN: Decomposing motion and content for video generation. CVPR.</li><li>Wan 2.2 공개 저장소 — <a href="https://github.com/Wan-Video/Wan2.2">링크</a></li></ol>
+  <p class="note">이 페이지의 숫자는 이해를 돕는 <b>예시값</b>입니다. 영상은 모두 tools/make_videos.py가 코드로 만든 것이며, 사람이나 다른 작품의 영상을 쓰지 않았습니다.</p>
+</section>
+<section id="tip">
+  <h2>교육자를 위한 TIP</h2>
+  <h3>운영안</h3><ol><li>30분: 단계 1·2. '누구 × 무엇' 실험으로 조합 수를 체감합니다.</li><li>60분: 네 단계. 단계 4로 학생 각자 제작 계획표를 만듭니다.</li><li>과제: 만들고 싶은 영상 하나를 '내용(누구)'과 '움직임(무엇)' 문장으로 나눠 씁니다.</li></ol>
+  <h3>흔한 오해</h3>
+  <div class="scroll"><table class="t"><tr><th>오해</th><th>실제로는</th></tr><tr><td>판별기가 강할수록 좋다</td><td>너무 강하면 생성기가 배울 실마리를 잃습니다.</td></tr><tr><td>입력을 바꾸면 결과는 무작위로 바뀐다</td><td>잘 배운 생성기는 입력을 조금 바꾸면 결과도 조금 바뀝니다.</td></tr><tr><td>GAN은 이제 안 쓴다</td><td>판별기 아이디어는 확산 모델의 단계를 줄이는 기법에 다시 쓰입니다.</td></tr></table></div>
+  <h3>확인 문제 (해설은 눌러서 펼치기)</h3><details><summary>D(가짜)가 0.1이면 생성기 손실은 약?</summary><p style='margin:0'>−log 0.1 = log 10 ≈ 2.30.</p></details><details><summary>z₁ = (1, 0), z₂ = (−1, 0)을 직선으로 반 섞으면?</summary><p style='margin:0'>(0, 0). 길이가 0이 되어 아무 정보 없는 화살표가 됩니다. 원을 따라 걷는 보간이 필요한 까닭입니다.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+  <p class="note">개념(Concept) · 방법(Method) · 쓰임(Application) · 비유(Analogy) · 열린 질문(OpenQuestion)으로 나눴습니다.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> GAN(생성기·판별기)</li><li><span class="badge tag">Method</span> MoCoGAN 내용·움직임 분리</li><li><span class="badge tag">Concept</span> 잠재 공간 보간</li><li><span class="badge tag">Concept</span> 모드 붕괴</li><li><span class="badge tag">Application</span> 로컬 Wan 제작 계획</li><li><span class="badge tag">Analogy</span> 위조지폐범과 감별사</li><li><span class="badge tag">OpenQuestion</span> 내용과 움직임을 완전히 나눌 수 있을까</li></ul>
+</section>
+<section id="export">
+  <h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+  <p>이 페이지의 개념과 참고 문헌을 기계가 읽는 형식으로 내려받습니다.</p>
+  <p><button id="dl-json">JSON-LD 내려받기</button> <button id="dl-bib">BibTeX 내려받기</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep07", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "신경망으로 움직이기", "isPartOf": {"@type": "CreativeWorkSeries", "name": "영상을 보는 기계, 영상을 만드는 기계"}, "author": {"@type": "Person", "name": "안상선"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "GAN(생성기·판별기)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "MoCoGAN 내용·움직임 분리", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "잠재 공간 보간", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "모드 붕괴", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "로컬 Wan 제작 계획", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "위조지폐범과 감별사", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "내용과 움직임을 완전히 나눌 수 있을까", "additionalType": "OpenQuestion"}], "citation": ["Goodfellow, I. et al. (2014). Generative adversarial nets. NeurIPS.", "Vondrick, C., Pirsiavash, H., & Torralba, A. (2016). Generating videos with scene dynamics. NeurIPS.", "Tulyakov, S., Liu, M.-Y., Yang, X., & Kautz, J. (2018). MoCoGAN: Decomposing motion and content for video generation. CVPR.", "Wan 2.2 공개 저장소"]}, "bib": "@misc{ref1,\n  note = {Goodfellow, I. et al. (2014). Generative adversarial nets. NeurIPS.}\n}\n@misc{ref2,\n  note = {Vondrick, C., Pirsiavash, H., & Torralba, A. (2016). Generating videos with scene dynamics. NeurIPS.}\n}\n@misc{ref3,\n  note = {Tulyakov, S., Liu, M.-Y., Yang, X., & Kautz, J. (2018). MoCoGAN: Decomposing motion and content for video generation. CVPR.}\n}\n@misc{ref4,\n  note = {Wan 2.2 공개 저장소},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<footer>
+  <p>영상을 보는 기계, 영상을 만드는 기계 · 7회차 · v0.1(2026-12-19) · 글 · 안상선 ((주)M-Robo 대표)</p>
+  <p>출처: Goodfellow et al. (2014) GAN, Vondrick et al. (2016) VideoGAN, Tulyakov et al. (2018) MoCoGAN. 숫자는 예시값이며 tools/ 스크립트로 다시 계산할 수 있습니다. 연구실 캐릭터 그림 © 안상선.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep07.js"></script>
+</body>
+</html>

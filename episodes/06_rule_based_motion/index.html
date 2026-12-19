@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계</title>
+<meta name="description" content="키프레임 트위닝, 이징 곡선, 순운동학(관절 각도 → 손끝 위치)을 직접 움직이고, 세 캐릭터의 움직임 성격을 이징 값으로 정합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6회차 · 규칙으로 움직이기">
+<meta property="og:description" content="키프레임 트위닝, 이징 곡선, 순운동학(관절 각도 → 손끝 위치)을 직접 움직이고, 세 캐릭터의 움직임 성격을 이징 값으로 정합니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">영상을 보는 기계, 영상을 만드는 기계</a> · 6회차 · <a href="../05_noise_inbetween/index.html">← 5회차</a> · <a href="../07_neural_motion/index.html">7회차 →</a></div>
+  <h1>규칙으로 움직이기</h1>
+  <p class="sub">키프레임 두 장과 그 사이를 채우는 규칙, 빨라졌다 느려지는 이징, 관절 각도로 손끝을 정하는 뼈대. 사람이 정한 규칙만으로 하루·시아·모아에게 서로 다른 움직임 성격을 줍니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 자료: Lasseter (1987) 애니메이션 원리, Penner (2002) 이징 함수, 순운동학(Forward Kinematics)</p>
+  <p><span class="badge">6회차</span><span class="badge live">초안 공개</span></p>
+</header>
+
+<section>
+  <div class="box soft" style="text-align:center;padding:40px 20px">
+    <p class="note" style="margin:0">표지 그림 준비 중 — 16비트 RPG 픽셀아트(요청문: IMG_PROMPTS.md · cover_ep06)</p>
+  </div>
+  <div class="box key">
+    <h3>처음 오신 분께 — 세 줄 요약</h3>
+    <ol class="three"><li><b>무엇을:</b> 만들기의 첫 단계로, 신경망 없이 사람이 정한 규칙(키프레임, 이징, 뼈대)으로 캐릭터를 움직여 봅니다.</li><li><b>왜 알아야 하나:</b> 규칙 애니메이션은 정확하고 가볍지만 손이 많이 듭니다. 그 수고가 7·8회차에서 신경망으로 넘어가는 까닭입니다.</li><li><b>어디에 쓰나:</b> 생성 영상의 프롬프트에 '천천히 돌아본다', '통통 튀며' 같은 움직임 성격을 적을 때, 그 말이 어떤 곡선인지 알고 씁니다.</li></ol>
+    <details><summary>이 페이지에 나오는 낱말·약어 풀이</summary><p style="margin:0">키프레임(중요한 순간의 장면) · 트위닝(키프레임 사이를 계산으로 채우기) · 이징(빨라졌다 느려지는 속도 곡선) · 순운동학(관절 각도로 손끝 위치를 계산) · 넘침(목표를 지나쳤다 돌아오는 움직임)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="박사"><b>박사</b>해설. 단계마다 질문으로 열고 해석으로 닫습니다</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="조수 하루"><b>조수 하루</b>수식 상자에서 독자 대신 묻습니다. 영상의 첫 주인공</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><b>초파리 연구원</b>원리부터 의심하고 실험을 제안합니다</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><b>주판봇</b>결과부터 서두르다 자주 틀립니다</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="인턴 시아"><b>인턴 시아</b>차분하게 숫자를 읽어 줍니다</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="인턴 모아"><b>인턴 모아</b>느리지만 꼼꼼하게 결과를 확인합니다</div></div>
+</section>
+
+<section id="why">
+  <h2>오늘의 과제</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>이제 만들 차례입니다. 가장 오래된 방법부터, 사람이 '여기서 저기까지 몇 초 동안'을 정해 주는 규칙 애니메이션입니다.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>시작점과 끝점만 주면 그 사이는 똑같은 빠르기로 가면 되겠죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>똑같은 빠르기는 기계처럼 보여요. 사람은 출발할 때 천천히, 도착할 때도 천천히 움직이죠.</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="모아"><p><b>모아</b>오늘은 우리 셋이 같은 길을 각자 다르게 걸어 볼 거예요!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>전체 흐름 — 오늘 쌓을 순서</h2>
+  <div class="box soft"><p style="margin:0">① 키프레임 두 장 사이를 일정하게 채운다(트위닝) → ② 빨라졌다 느려지게 바꾼다(이징) → ③ 관절 각도로 팔다리 끝을 정한다(뼈대) → ④ 세 사람에게 서로 다른 움직임 성격을 준다. 손이 많이 드는 ④가 7회차의 신경망으로 이어집니다.</p></div>
+  <nav class="toc box soft" aria-label="단계 목차"><b>오늘의 단계</b><ol><li><a href="#s1">두 장면만 정하면 사이는 계산으로 채운다</a></li><li><a href="#s2">출발과 도착에서 천천히 움직이면 살아 있어 보인다</a></li><li><a href="#s3">관절 각도 두 개로 손끝 위치가 정해진다</a></li><li><a href="#s4">같은 길도 세 사람은 다르게 간다</a></li></ol>
+  <a href="#chars">→ 오늘의 영상 설계</a> · <a href="#code">→ 실행 코드</a> · <a href="#kg">→ 지식 색인</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">키프레임</span>
+  <h2>두 장면만 정하면 사이는 계산으로 채운다</h2>
+  <p>박사가 말합니다. "하루가 40에서 400까지, 1.2초 동안 걸어갑니다." 시작과 끝, 두 <b>키프레임</b>만 정하고 사이 장면은 계산으로 채웁니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 24fps로 1.2초면 장면이 29장입니다. 한 장씩 손으로 그리면 오래 걸립니다.</p><p><b>그냥 하면 막히는 곳:</b> 중요한 순간만 그리고 사이를 비워 두면 영상이 끊깁니다.</p><p><b>쉽게 말하면:</b> 시각 t를 0~1로 바꾼 뒤, 시작과 끝 사이를 그 비율만큼 채웁니다(5회차의 '옮기기'와 같은 식).</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">사이 장면의 위치는 어떻게 구해요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 일차함수</p><div class="eq">위치(t) = 시작 + (끝 − 시작) × (t ÷ 걸리는 시간)</div><table><tr><td>t</td><td>지난 시간(초).</td></tr><tr><td>t ÷ 걸리는 시간</td><td>0에서 1까지 가는 비율.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>시작 40, 끝 400, 걸리는 시간 1.2초.</p><p>t = 0.3초: 비율 0.3 ÷ 1.2 = 0.25 → 40 + 360 × 0.25 = <b>130</b>.</p><p>24fps면 장면 수는 1.2 × 24 = 28.8 → 끝 장면까지 <b>29장</b>. 그중 2장만 사람이 정했습니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">29장 중 2장만 정하면 되다니, 훨씬 편하네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 내비게이션이 출발지와 도착지만 알면 그 사이 길을 알아서 그리는 것과 같습니다.</div><div><b>영상 작업에서는</b> 애니메이션 도구(블렌더 등)의 키프레임 기능, 그리고 Veo·Flow의 '첫 장면·끝 장면' 기능이 같은 생각입니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>걸리는 시간을 0.6초로 줄이면 장면 사이 간격은 어떻게 될까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>같은 거리를 반 시간에 가니까 간격이 두 배죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>맞을 것 같아요. 그런데 장면 수도 함께 확인해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="하루"><p><b>하루</b>0.6초면 장면이 15장, 장면 사이 간격은 12.5에서 25로 두 배가 돼요. 그만큼 빠르게 보여요.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>실험 — 키프레임 두 장으로 채우기</h4><canvas id="c1" width="640" height="150"></canvas><div class="ctl"><label>걸리는 시간 <input type="range" id="du1" min="0.4" max="3" step="0.1" value="1.2" data-unit="초"><output for="du1"></output></label><label>fps <select id="fp1"><option>12</option><option selected>24</option></select></label><label>시각 t <input type="range" id="tt1" min="0" max="1" step="0.01" value="0.25"><output for="tt1"></output>(비율)</label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">주황 사각형이 키프레임(사람이 정한 장면), 회색 점이 계산으로 채운 장면입니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>장면 사이 간격이 모두 같습니다. 그래서 출발과 도착이 딱딱하게 보입니다.</li><li>걸리는 시간이 짧을수록 장면 사이 간격이 커져 빠르게 보입니다.</li><li>간격을 시작과 끝에서 좁히는 것이 다음 단계의 이징입니다.</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 실제 움직임은 위치 하나가 아니라 팔다리 각도 여러 개가 함께 바뀝니다(단계 3).</p>
+  <div class="quiz" data-ok="비율 0.5 ÷ 2 = 0.25, 200 × 0.25 = 50입니다." data-hint="먼저 비율을 구합니다."><div class="qq">확인 퀴즈 — 시작 0, 끝 200, 걸리는 시간 2초일 때 t = 0.5초의 위치는?</div><div class="opts"><button data-ok="0">25</button><button data-ok="1">50</button><button data-ok="0">100</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">이징</span>
+  <h2>출발과 도착에서 천천히 움직이면 살아 있어 보인다</h2>
+  <p>초파리 연구원의 말대로 사람은 천천히 출발해 빨라졌다가 천천히 멈춥니다. 시간 비율에 <b>곡선</b>을 한 번 씌우면 됩니다. 이 곡선을 이징이라고 부릅니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 일정한 빠르기는 로봇처럼 보입니다.</p><p><b>그냥 하면 막히는 곳:</b> 장면마다 위치를 손으로 고치면 매끄러운 곡선을 만들기 어렵습니다.</p><p><b>쉽게 말하면:</b> 0~1의 시간 비율을 0~1의 진행 비율로 바꾸는 곡선을 고릅니다. 곡선 모양 하나로 움직임 성격이 바뀝니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">곡선을 씌운다는 게 뭐예요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 3차 함수</p><div class="eq">진행 = 4t³ (t < 0.5일 때),  1 − (−2t + 2)³ ÷ 2 (t ≥ 0.5일 때)</div><table><tr><td>t</td><td>시간 비율(0~1).</td></tr><tr><td>진행</td><td>실제로 간 거리의 비율(0~1).</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>일정한 빠르기라면 t = 0.25에서 진행도 0.25(25%)입니다.</p><p>3차 이징: 4 × 0.25³ = 4 × 0.015625 = <b>0.0625(6.25%)</b>. 아직 천천히 출발하는 중입니다.</p><p>t = 0.5에서는 4 × 0.125 = <b>0.5</b>. 가운데에서는 따라잡고, 그 뒤 천천히 멈춥니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">시간의 4분의 1이 지났는데 6%밖에 안 갔다니, 그래서 부드럽게 출발하는구나.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 엘리베이터는 출발과 멈춤에서 천천히 움직여 타는 사람이 덜 놀랍니다.</div><div><b>영상 작업에서는</b> '넘침(back)' 곡선은 목표를 살짝 지나쳤다 돌아와 통통 튀는 느낌을 줍니다. 하루의 움직임 성격에 씁니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>넘침 곡선은 목표를 얼마나 지나칠까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>목표가 1이니까 1을 넘을 수는 없죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>그래프를 그려 보면 알 수 있어요. 넘침 곡선을 골라 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>최고 1.10까지 올라갔다가 1로 돌아와요. 목표를 10% 지나쳐요.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>실험 — 이징 곡선 고르기</h4><div class="ctl" id="ez2"><span>곡선</span><button data-v="linear">일정</button><button data-v="sine">사인</button><button data-v="cubic" class="on">3차</button><button data-v="back">넘침</button></div><canvas id="c2" width="640" height="220"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">왼쪽은 시간 비율(가로)과 진행 비율(세로)의 곡선, 오른쪽은 그 곡선대로 움직이는 점입니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>곡선의 기울기가 그 순간의 빠르기입니다. 처음과 끝이 눕혀져 있으면 천천히 출발하고 멈춥니다.</li><li>넘침 곡선은 1을 지나쳐 돌아오므로 경쾌하고 탄력 있게 보입니다.</li><li>생성 모델 프롬프트의 '부드럽게', '통통 튀며'라는 말은 결국 이런 곡선을 바라는 것입니다.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_easing.mp4" poster="../../video/ep06_easing.jpg" controls muted loop playsinline preload="none"></video><div class="cap">위에서부터 하루(넘침, 1.2초), 시아(3차, 1.6초), 모아(사인, 2.4초). 같은 거리를 서로 다른 곡선으로 갑니다.</div></div></div>
+  
+  
+  <p class="limit"><b>주의할 점:</b> 이징은 출발과 도착의 느낌만 바꿉니다. 걷는 동안 다리를 어떻게 움직일지는 따로 정해야 합니다(단계 3).</p>
+  <div class="quiz" data-ok="4 × 0.5³ = 4 × 0.125 = 0.5입니다." data-hint="4t³에 0.5를 넣습니다."><div class="qq">확인 퀴즈 — 3차 이징에서 t = 0.5일 때 진행 비율은?</div><div class="opts"><button data-ok="0">0.0625</button><button data-ok="1">0.5</button><button data-ok="0">0.875</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">뼈대</span>
+  <h2>관절 각도 두 개로 손끝 위치가 정해진다</h2>
+  <p>이번에는 팔입니다. 손끝 위치를 직접 옮기면 팔 길이가 늘었다 줄었다 합니다. 대신 <b>어깨와 팔꿈치의 각도</b>를 정하면, 길이는 그대로인 채 손끝이 따라옵니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 손끝 위치만 옮기면 팔이 고무처럼 늘어나는 이상한 그림이 됩니다.</p><p><b>그냥 하면 막히는 곳:</b> 장면마다 팔 모양을 손으로 고치면 길이가 조금씩 달라집니다.</p><p><b>쉽게 말하면:</b> 뼈 길이는 고정하고 관절 각도만 바꿉니다. 각도에서 손끝 위치를 계산하는 것을 순운동학이라고 합니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">각도 두 개로 손끝을 어떻게 찾아요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 삼각함수</p><div class="eq">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),   y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</div><table><tr><td>L₁, L₂</td><td>윗팔과 아랫팔 길이. 여기서는 30과 25.</td></tr><tr><td>θ₁</td><td>어깨 각도.</td></tr><tr><td>θ₂</td><td>팔꿈치를 굽힌 각도(윗팔 기준).</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>θ₁ = 30°, θ₂ = 60° → θ₁ + θ₂ = 90°.</p><p>x = 30 × cos 30° + 25 × cos 90° = 30 × 0.866 + 0 ≈ <b>25.98</b>.</p><p>y = 30 × sin 30° + 25 × sin 90° = 15 + 25 = <b>40</b>. 손끝은 (25.98, 40)입니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">각도만 바꾸니까 팔 길이는 절대 안 변하네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 책상 스탠드의 관절 두 개를 꺾으면 전등 끝이 어디로 갈지 정해지는 것과 같습니다.</div><div><b>영상 작업에서는</b> 동작 AI 시리즈의 막대 인형(관절 13점)과 생성 영상의 자세 조절(포즈 참고)이 이 뼈대를 씁니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>팔꿈치를 0°로 펴면 손끝은 어깨에서 얼마나 멀까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>30 + 25 = 55. 쉽네요.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>맞을 거예요. 그럼 180°로 완전히 접으면요? 직접 해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>0°면 55, 180°면 30 − 25 = 5예요. 손끝은 어깨에서 5에서 55 사이에만 있을 수 있어요.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>실험 — 관절 각도로 팔 움직이기</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>어깨 θ₁ <input type="range" id="ta3" min="-180" max="180" step="1" value="30" data-unit="°"><output for="ta3"></output></label><label>팔꿈치 θ₂ <input type="range" id="tb3" min="0" max="170" step="1" value="60" data-unit="°"><output for="tb3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">윗팔 30, 아랫팔 25(그림에서는 1.9배로 그림). 회색 원은 손끝이 갈 수 있는 범위입니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>각도를 어떻게 바꿔도 뼈 길이는 그대로입니다.</li><li>손끝이 갈 수 있는 곳은 두 원 사이(5~55)로 정해집니다. 이 범위를 벗어난 자세는 그릴 수 없습니다.</li><li>생성 모델이 팔을 이상하게 늘이거나 꺾는 실수는, 이 뼈대 규칙을 모르기 때문에 생깁니다.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_rig.mp4" poster="../../video/ep06_rig.jpg" controls muted loop playsinline preload="none"></video><div class="cap">관절 두 개짜리 팔이 흔들립니다. 회색 선은 손끝이 지나간 길입니다.</div></div></div>
+  
+  
+  <p class="limit"><b>주의할 점:</b> 실제 몸은 관절이 3차원으로 돌고, 관절마다 움직일 수 있는 각도 범위가 정해져 있습니다. 여기서는 2차원 팔 하나만 다뤘습니다.</p>
+  <div class="quiz" data-ok="두 뼈가 모두 오른쪽으로 펴져 30 + 25 = 55입니다." data-hint="cos 0° = 1, sin 0° = 0."><div class="qq">확인 퀴즈 — L₁ = 30, L₂ = 25, θ₁ = 0°, θ₂ = 0°일 때 손끝은?</div><div class="opts"><button data-ok="1">(55, 0)</button><button data-ok="0">(30, 25)</button><button data-ok="0">(5, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">움직임 성격</span>
+  <h2>같은 길도 세 사람은 다르게 간다</h2>
+  <p>이제 0회차에서 정한 움직임 성격을 숫자로 바꿉니다. 하루는 <b>넘침 곡선으로 빠르게</b>, 시아는 <b>3차 곡선으로 정확하게</b>, 모아는 <b>사인 곡선으로 천천히</b> 갑니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 세 사람이 똑같이 움직이면 누가 누군지 움직임만으로는 알 수 없습니다.</p><p><b>그냥 하면 막히는 곳:</b> 장면마다 손으로 다르게 그리면, 같은 사람이라도 영상마다 성격이 들쭉날쭉해집니다.</p><p><b>쉽게 말하면:</b> 사람마다 이징 곡선과 걸리는 시간을 정해 두고, 어떤 동작이든 그 값으로 채웁니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">걸리는 시간이 다르면 얼마나 차이 나요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 비율</p><div class="eq">같은 시각의 진행 = 이징(지난 시간 ÷ 걸리는 시간)</div><table><tr><td>하루</td><td>넘침, 1.2초.</td></tr><tr><td>시아</td><td>3차, 1.6초.</td></tr><tr><td>모아</td><td>사인, 2.4초.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>출발 후 0.6초가 지났습니다.</p><p>하루: 0.6 ÷ 1.2 = 0.5 → 넘침 곡선 약 <b>1.09</b>(벌써 목표를 9% 지나침). 시아: 0.6 ÷ 1.6 = 0.375 → 4 × 0.375³ ≈ <b>0.21</b>.</p><p>모아: 0.6 ÷ 2.4 = 0.25 → 사인 곡선 (1 − cos 45°) ÷ 2 ≈ <b>0.15</b>. 같은 순간, 하루는 목표를 지나쳐 돌아오는 중이고 모아는 막 출발했습니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">같은 0.6초인데 이렇게 다르다니, 움직임만 봐도 누군지 알겠어요!</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 같은 계단도 아이는 뛰어 오르고, 어른은 일정하게, 어르신은 천천히 오릅니다. 걸음만 봐도 누군지 압니다.</div><div><b>영상 작업에서는</b> 생성 영상 프롬프트에 사람마다 다른 움직임 낱말(bouncy / precise / slow and gentle)을 넣는 근거가 이 표입니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>세 사람에게 모두 같은 곡선을 주면 어떻게 보일까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>같은 곡선이어도 생김새가 다르니 괜찮지 않을까요?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>'모두 같게' 버튼으로 바로 비교해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="하루"><p><b>하루</b>모두 같게 하니까 셋이 로봇 군단 같아요. 성격대로 해야 제가 저 같아요!</p></div>
+</div>
+  <div class="panel" id="p4"><h4>실험 — 세 사람의 움직임 성격</h4><div class="ctl" id="mo4"><button data-v="own" class="on">성격대로</button><button data-v="same">모두 같게(3차, 1.6초)</button></div><canvas id="c4" width="640" height="250"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">움직임 성격 값(예시값): 하루 넘침 1.2초, 시아 3차 1.6초, 모아 사인 2.4초. 4초마다 다시 출발합니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>걸리는 시간과 곡선만 바꿔도 세 사람이 다른 사람처럼 움직입니다.</li><li>이 값을 정해 두면 어떤 동작에도 같은 성격을 줄 수 있습니다.</li><li>하지만 동작마다 키프레임과 관절 각도를 사람이 정해야 하므로 손이 많이 듭니다. 이 수고를 예시로 배우게 하는 것이 7회차입니다.</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 움직임 성격은 속도 곡선만으로 다 표현되지 않습니다. 자세, 몸의 흔들림, 표정도 함께 바뀌어야 합니다.</p>
+  <div class="quiz" data-ok="1.2 ÷ 2.4 = 0.5, 사인 곡선은 가운데에서 0.5입니다." data-hint="시간 비율 0.5를 사인 곡선에 넣습니다."><div class="qq">확인 퀴즈 — 모아(사인 곡선, 2.4초)가 출발 후 1.2초에 간 비율은?</div><div class="opts"><button data-ok="0">0.25</button><button data-ok="1">0.5</button><button data-ok="0">0.91</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+<section id="chars">
+  <h2>오늘의 영상 설계 — 하루·시아·모아</h2>
+  <p>오늘 0회차의 움직임 성격 가안을 <b>이징 값</b>으로 확정했습니다(motion_design.json v1).</p>
+<div class="voice-cards">
+<div class="vc" style="border-color:var(--haru)"><img src="../../assets/chars/asst_smile.webp" alt="하루"><b>하루</b>넘침(back) · 1.2초<br><span class="note">목표를 10% 지나쳤다 돌아옴 · 프롬프트: bouncy, energetic</span></div>
+<div class="vc" style="border-color:var(--sia)"><img src="../../assets/chars/sia_smile.webp" alt="시아"><b>시아</b>3차(cubic) · 1.6초<br><span class="note">넘침 없이 정확히 멈춤 · 프롬프트: precise, composed</span></div>
+<div class="vc" style="border-color:var(--moa)"><img src="../../assets/chars/moa_smile.webp" alt="모아"><b>모아</b>사인(sine) · 2.4초<br><span class="note">시작과 끝이 가장 부드러움 · 프롬프트: slow and gentle</span></div>
+</div>
+<p class="note">속도 배율(0회차): 하루 1.3, 시아 1.0, 모아 0.7 → 걸리는 시간은 시아 1.6초를 기준으로 하루 1.2초(약 1.3배 빠름), 모아 2.4초(약 0.67배)로 맞췄습니다.</p>
+</section>
+<section id="code">
+  <h2>실행 코드 — 이 페이지를 직접 돌려 보기</h2>
+  <p>세 사람의 이징(ep06_easing)과 관절 두 개짜리 팔(ep06_rig)을 만드는 핵심입니다.</p>
+  <pre><code>def ease(kind, t):
+    if kind == &quot;back&quot;:  c1 = 1.70158; c3 = c1 + 1; return 1 + c3*(t-1)**3 + c1*(t-1)**2
+    if kind == &quot;cubic&quot;: return 4*t**3 if t &lt; 0.5 else 1 - (-2*t + 2)**3 / 2
+    if kind == &quot;sine&quot;:  return -(math.cos(math.pi * t) - 1) / 2
+x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # 하루
+# 순운동학: 손끝 = 어깨 + L1(cos θ1, sin θ1) + L2(cos(θ1+θ2), sin(θ1+θ2))</code></pre>
+  <p class="note">전체 코드: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 노트북은 준비 중입니다(notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>용어 정리</h2>
+  <div class="scroll"><table class="t"><tr><th>낱말</th><th>뜻</th></tr><tr><td><b>키프레임</b></td><td>사람이 정한 중요한 순간의 장면.</td></tr><tr><td><b>트위닝</b></td><td>키프레임 사이를 계산으로 채우는 일.</td></tr><tr><td><b>이징</b></td><td>시간 비율을 진행 비율로 바꾸는 속도 곡선.</td></tr><tr><td><b>넘침(back)</b></td><td>목표를 살짝 지나쳤다 돌아오는 이징.</td></tr><tr><td><b>순운동학</b></td><td>관절 각도에서 팔다리 끝 위치를 계산하는 방법.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+  <div class="scroll"><table class="t"><tr><th>비유</th><th>여기서 틀립니다</th></tr><tr><td>키프레임은 내비게이션의 출발·도착</td><td>내비게이션은 길을 따라가지만, 단순 트위닝은 직선으로만 채웁니다.</td></tr><tr><td>이징은 엘리베이터</td><td>엘리베이터는 넘치지 않지만, 넘침 이징은 일부러 지나칩니다.</td></tr><tr><td>뼈대는 책상 스탠드</td><td>사람 관절은 각도 범위가 있어 스탠드처럼 아무 쪽으로나 꺾이지 않습니다.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>정리 — 다음 회차로</h2>
+  <div class="scroll"><table class="t"><tr><th>단계</th><th>한 줄</th><th>식·규칙</th></tr><tr><td>1</td><td>키프레임 사이를 채운다</td><td>시작 + (끝 − 시작) × t ÷ T</td></tr><tr><td>2</td><td>출발·도착은 천천히</td><td>4t³ 등 이징 곡선</td></tr><tr><td>3</td><td>관절 각도로 손끝을 정한다</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>사람마다 곡선과 시간을 정한다</td><td>하루 back 1.2 · 시아 cubic 1.6 · 모아 sine 2.4</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>동작마다 키프레임과 각도를 정하는 건 손이 많이 듭니다. 다음 회차에서는 예시를 보고 움직임을 만드는 신경망으로 갑니다.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>이번엔 정말 알아서 만들어 주는 거죠?</p></div>
+</div>
+  <p><a href="../07_neural_motion/index.html">7회차 · 신경망으로 움직이기 →</a></p>
+</section>
+<section id="refs">
+  <h2>저자 소개와 레퍼런스</h2>
+  <p>안상선 — 경제학 박사, (주)M-Robo 대표. 인공지능 분야 논문을 쓰고 대학원에서 강의합니다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+  <ol><li>Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.</li><li>Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.</li><li>motion_ai_series 6-1 동작 창고(정방향 운동학, 키 포즈) — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">링크</a></li></ol>
+  <p class="note">이 페이지의 숫자는 이해를 돕는 <b>예시값</b>입니다. 영상은 모두 tools/make_videos.py가 코드로 만든 것이며, 사람이나 다른 작품의 영상을 쓰지 않았습니다.</p>
+</section>
+<section id="tip">
+  <h2>교육자를 위한 TIP</h2>
+  <h3>운영안</h3><ol><li>30분: 단계 2·4만 다루고 영상을 봅니다.</li><li>60분: 네 단계.</li><li>과제: 친구 세 명의 걸음을 찍어 출발·도착 빠르기를 비교하고 어떤 곡선에 가까운지 고릅니다.</li></ol>
+  <h3>흔한 오해</h3>
+  <div class="scroll"><table class="t"><tr><th>오해</th><th>실제로는</th></tr><tr><td>일정한 빠르기가 가장 자연스럽다</td><td>사람은 출발과 멈춤에서 천천히 움직입니다.</td></tr><tr><td>손끝만 옮기면 팔도 따라온다</td><td>길이가 변하지 않게 하려면 관절 각도를 정해야 합니다.</td></tr><tr><td>생김새만 다르면 다른 사람처럼 보인다</td><td>움직임 성격이 같으면 같은 사람처럼, 혹은 로봇처럼 보입니다.</td></tr></table></div>
+  <h3>확인 문제 (해설은 눌러서 펼치기)</h3><details><summary>사인 이징에서 t = 0.25일 때 진행은?</summary><p style='margin:0'>(1 − cos 45°) ÷ 2 = (1 − 0.707) ÷ 2 ≈ 0.146.</p></details><details><summary>L₁ = 30, L₂ = 25, θ₁ = 90°, θ₂ = 0°의 손끝은?</summary><p style='margin:0'>(0, 55). 둘 다 위로 펴졌습니다.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+  <p class="note">개념(Concept) · 방법(Method) · 쓰임(Application) · 비유(Analogy) · 열린 질문(OpenQuestion)으로 나눴습니다.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> 키프레임 트위닝</li><li><span class="badge tag">Method</span> 이징 곡선</li><li><span class="badge tag">Method</span> 순운동학</li><li><span class="badge tag">Concept</span> 움직임 성격</li><li><span class="badge tag">Application</span> 프롬프트 움직임 낱말</li><li><span class="badge tag">Analogy</span> 엘리베이터의 출발과 멈춤</li><li><span class="badge tag">OpenQuestion</span> 움직임 성격을 속도 곡선 밖으로 넓히려면</li></ul>
+</section>
+<section id="export">
+  <h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+  <p>이 페이지의 개념과 참고 문헌을 기계가 읽는 형식으로 내려받습니다.</p>
+  <p><button id="dl-json">JSON-LD 내려받기</button> <button id="dl-bib">BibTeX 내려받기</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep06", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "규칙으로 움직이기", "isPartOf": {"@type": "CreativeWorkSeries", "name": "영상을 보는 기계, 영상을 만드는 기계"}, "author": {"@type": "Person", "name": "안상선"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "키프레임 트위닝", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "이징 곡선", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "순운동학", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "움직임 성격", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "프롬프트 움직임 낱말", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "엘리베이터의 출발과 멈춤", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "움직임 성격을 속도 곡선 밖으로 넓히려면", "additionalType": "OpenQuestion"}], "citation": ["Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.", "Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.", "motion_ai_series 6-1 동작 창고(정방향 운동학, 키 포즈)"]}, "bib": "@misc{ref1,\n  note = {Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.}\n}\n@misc{ref2,\n  note = {Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-1 동작 창고(정방향 운동학, 키 포즈)},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html}\n}"}</script>
+</section>
+<footer>
+  <p>영상을 보는 기계, 영상을 만드는 기계 · 6회차 · v0.1(2026-12-19) · 글 · 안상선 ((주)M-Robo 대표)</p>
+  <p>출처: Lasseter (1987) 애니메이션 원리, Penner (2002) 이징 함수, 순운동학(Forward Kinematics). 숫자는 예시값이며 tools/ 스크립트로 다시 계산할 수 있습니다. 연구실 캐릭터 그림 © 안상선.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep06.js"></script>
+</body>
+</html>

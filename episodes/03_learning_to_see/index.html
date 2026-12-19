@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3회차 · 데이터로 보기 — 영상을 보는 기계, 영상을 만드는 기계</title>
+<meta name="description" content="2D·3D 합성곱과 softmax로 손 흔들기·걷기·점프를 가르는 동작 인식의 원리를 직접 계산하고, 데이터의 양이 왜 중요한지 봅니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3회차 · 데이터로 보기">
+<meta property="og:description" content="2D·3D 합성곱과 softmax로 손 흔들기·걷기·점프를 가르는 동작 인식의 원리를 직접 계산하고, 데이터의 양이 왜 중요한지 봅니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">영상을 보는 기계, 영상을 만드는 기계</a> · 3회차 · <a href="../02_rule_based_seeing/index.html">← 2회차</a> · <a href="../04_video_transformer/index.html">4회차 →</a></div>
+  <h1>데이터로 보기</h1>
+  <p class="sub">작은 창으로 그림을 훑는 합성곱, 시간까지 함께 훑는 3D 합성곱, 점수를 확률로 바꾸는 softmax. 규칙 대신 예시로 배우는 동작 인식기를 직접 만져 봅니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 자료: LeCun et al. (1998), Tran et al. (2015) C3D, Carreira & Zisserman (2017) I3D·Kinetics</p>
+  <p><span class="badge">3회차</span><span class="badge live">초안 공개</span></p>
+</header>
+
+<section>
+  <div class="box soft" style="text-align:center;padding:40px 20px">
+    <p class="note" style="margin:0">표지 그림 준비 중 — 16비트 RPG 픽셀아트(요청문: IMG_PROMPTS.md · cover_ep03)</p>
+  </div>
+  <div class="box key">
+    <h3>처음 오신 분께 — 세 줄 요약</h3>
+    <ol class="three"><li><b>무엇을:</b> 사람이 규칙을 정하는 대신, 예시를 보고 스스로 '무엇을 볼지'를 배우는 합성곱 신경망의 기본 계산을 해 봅니다.</li><li><b>왜 알아야 하나:</b> 조명이 바뀌어도 '걷는 모양'은 그대로입니다. 모양을 배우면 2회차의 규칙이 무너진 곳을 넘을 수 있습니다.</li><li><b>어디에 쓰나:</b> 동작 인식, 생성 영상의 동작 검수(손 흔들기를 시켰는데 정말 흔드는가), 8회차 생성 모델의 뼈대에 씁니다.</li></ol>
+    <details><summary>이 페이지에 나오는 낱말·약어 풀이</summary><p style="margin:0">합성곱(작은 숫자 창을 그림 위로 밀며 곱해 더하기) · 필터·커널(그 작은 숫자 창) · 3D 합성곱(가로·세로·시간을 함께 훑는 합성곱) · softmax(점수를 합이 1인 확률로 바꾸는 계산) · C3D·I3D(영상용 3D 합성곱 신경망 이름) · Kinetics(사람 동작 영상 데이터 모음)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="박사"><b>박사</b>해설. 단계마다 질문으로 열고 해석으로 닫습니다</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="조수 하루"><b>조수 하루</b>수식 상자에서 독자 대신 묻습니다. 영상의 첫 주인공</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><b>초파리 연구원</b>원리부터 의심하고 실험을 제안합니다</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><b>주판봇</b>결과부터 서두르다 자주 틀립니다</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="인턴 시아"><b>인턴 시아</b>차분하게 숫자를 읽어 줍니다</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="인턴 모아"><b>인턴 모아</b>느리지만 꼼꼼하게 결과를 확인합니다</div></div>
+</section>
+
+<section id="why">
+  <h2>오늘의 과제</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>2회차에서 조명이 조금만 바뀌어도 규칙이 무너졌지요. 오늘은 규칙을 사람이 짜지 않고, 예시를 많이 보여 주어 기계가 배우게 합니다.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>예시만 주면 알아서 배운다니, 그럼 규칙 짤 필요가 전혀 없겠네요!</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>무엇을 배우는지는 알아야죠. 배우는 건 결국 작은 숫자 창이에요. 그 창이 어떻게 생겼는지부터 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="하루"><p><b>하루</b>오늘은 제가 손 흔들고, 걷고, 점프하는 예시가 되어 볼게요!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>전체 흐름 — 오늘 쌓을 순서</h2>
+  <div class="box soft"><p style="margin:0">① 작은 숫자 창으로 그림을 훑는다(합성곱) → ② 시간까지 함께 훑어 움직임을 잡는다(3D 합성곱) → ③ 특징을 점수로, 점수를 확률로 바꿔 동작을 고른다(softmax) → ④ 예시가 많아야 처음 보는 영상에도 맞는다. ③의 확률이 7·8회차에서 '그럴듯한 영상'을 재는 잣대가 됩니다.</p></div>
+  <nav class="toc box soft" aria-label="단계 목차"><b>오늘의 단계</b><ol><li><a href="#s1">작은 숫자 창을 밀며 곱해 더하면 모양이 드러난다</a></li><li><a href="#s2">시간까지 함께 훑으면 움직임의 방향이 잡힌다</a></li><li><a href="#s3">점수를 확률로 바꿔 가장 그럴듯한 동작을 고른다</a></li><li><a href="#s4">예시가 많아야 처음 보는 영상에도 맞는다</a></li></ol>
+  <a href="#chars">→ 오늘의 영상 설계</a> · <a href="#code">→ 실행 코드</a> · <a href="#kg">→ 지식 색인</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">합성곱</span>
+  <h2>작은 숫자 창을 밀며 곱해 더하면 모양이 드러난다</h2>
+  <p>박사가 3×3 크기의 숫자 창을 보여 줍니다. "이 창을 그림 위에 놓고 곱해 더하면, 세로선이 있는 곳에서만 큰 값이 나옵니다." 이 계산이 <b>합성곱</b>입니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 2회차의 규칙은 '밝기 차이'만 봐서 조명에 약했습니다.</p><p><b>그냥 하면 막히는 곳:</b> '세로선', '모서리', '둥근 부분' 같은 모양 규칙을 사람이 일일이 짜기는 너무 어렵습니다.</p><p><b>쉽게 말하면:</b> 작은 숫자 창(필터)을 그림 전체에 밀며 곱해 더합니다. 어떤 창을 쓸지는 예시를 보고 기계가 스스로 고칩니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">곱해 더한다는 게 정확히 뭐예요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 곱셈과 덧셈(같은 자리끼리)</p><div class="eq">출력 = Σ (창의 숫자 × 그 자리 그림 숫자)</div><table><tr><td>창</td><td>세로선 찾기: 세 줄 모두 [−1, 2, −1].</td></tr><tr><td>Σ</td><td>9자리를 모두 더합니다.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>그림 조각이 가운데 줄만 1인 세로선 [0, 1, 0]이 세 줄입니다.</p><p>한 줄: (−1 × 0) + (2 × 1) + (−1 × 0) = 2. 세 줄이므로 2 × 3 = <b>6</b>.</p><p>그림 조각이 모두 1(고른 면)이면 한 줄: −1 + 2 − 1 = 0, 세 줄 모두 <b>0</b>. 고른 면에서는 반응하지 않습니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">창이 찾는 모양과 같을 때만 크게 나오는 거네요!</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 돋보기를 그림 위로 천천히 밀면서 '여기 세로선 있다' 하고 표시하는 것과 같습니다.</div><div><b>영상 작업에서는</b> 그림 생성 모델의 첫 단계도 합성곱입니다. 경계선·질감을 이 작은 창들이 먼저 잡습니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>세로선 창을 가로선 그림에 대면 어떻게 될까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>선이니까 비슷하게 크게 나오겠죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>창의 모양과 그림의 모양이 다르면 서로 지워질 거예요. 직접 그려 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="하루"><p><b>하루</b>가로선 위에서는 세로선 창이 0이나 음수만 나와요. 가로선 창으로 바꿔야 6이 나와요.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>실험 — 그림을 그리고 창을 골라 훑어 보기</h4><div class="ctl" id="k1"><span>창</span><button data-v="v" class="on">세로선 찾기</button><button data-v="h">가로선 찾기</button><button data-v="b">흐리게</button></div><canvas id="c1" width="640" height="250"></canvas><div class="ctl"><button id="clr1">그림 지우기</button></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">왼쪽 7×7 그림의 점을 눌러 켜고 끌 수 있습니다. 오른쪽은 5×5 출력(진한 주황일수록 큰 값).</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>창의 모양과 같은 곳에서만 출력이 커집니다. 창은 '이런 모양을 찾아라'는 질문입니다.</li><li>신경망은 이런 창을 수십~수백 개 두고, 예시를 보며 숫자를 조금씩 고쳐 쓸모 있는 모양을 찾습니다.</li><li>밝기 전체가 조금 올라도 [−1, 2, −1] 창의 출력은 그대로입니다(합이 0이라서). 2회차가 무너진 조명 변화에 강한 까닭입니다.</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 여기서는 창을 사람이 정해 주었습니다. 실제 신경망은 처음에 아무렇게나 시작해 예시로 고쳐 가며, 배운 창이 사람 눈에 늘 깔끔한 선 모양은 아닙니다.</p>
+  <div class="quiz" data-ok="한 줄 −5 + 10 − 5 = 0, 세 줄 모두 0입니다. 고른 면에는 반응하지 않습니다." data-hint="창 숫자의 합이 0입니다."><div class="qq">확인 퀴즈 — 세로선 창 [−1, 2, −1](세 줄)을 모두 5인 조각에 대면 출력은?</div><div class="opts"><button data-ok="1">0</button><button data-ok="0">15</button><button data-ok="0">30</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">3D 합성곱</span>
+  <h2>시간까지 함께 훑으면 움직임의 방향이 잡힌다</h2>
+  <p>주판봇이 묻습니다. "사진 한 장으로는 걷는지 서 있는지 모르잖아요?" 맞습니다. 그래서 창을 <b>시간 쪽으로도 늘려</b> 앞뒤 장면을 함께 봅니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 한 장면만 보면 '오른쪽으로 걷기'와 '왼쪽으로 걷기'가 같은 자세일 수 있습니다.</p><p><b>그냥 하면 막히는 곳:</b> 장면마다 따로 훑고 나중에 합치면, 장면 사이의 변화(방향, 빠르기)를 놓치기 쉽습니다.</p><p><b>쉽게 말하면:</b> 가로 × 세로 × 시간 크기의 창(3×3×3)으로 영상을 덩어리째 훑습니다. 대각선으로 놓인 창은 그 방향으로 움직이는 점에만 크게 반응합니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">창이 커지면 배울 숫자는 얼마나 늘어요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 곱셈</p><div class="eq">숫자 수 = (3 × 3 × 3) × 들어오는 색 수 × 창 개수 + 창 개수</div><table><tr><td>3 × 3 × 3</td><td>가로 3, 세로 3, 시간 3 = 27자리.</td></tr><tr><td>+ 창 개수</td><td>창마다 더하는 숫자(편향) 하나씩.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>2D 창 하나는 3 × 3 = 9자리, 3D 창 하나는 27자리입니다.</p><p>색 3개(RGB)가 들어오고 창 64개를 쓰면: 27 × 3 × 64 = 5,184, 편향 64를 더해 <b>5,248개</b>.</p><p>같은 조건의 2D는 9 × 3 × 64 + 64 = 1,792개. 시간을 보는 대가로 약 <b>2.9배</b>가 됩니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">시간을 보는 만큼 배울 숫자도 세 배 가까이 늘어나네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 사진 한 장으로는 문이 열리는 중인지 닫히는 중인지 모르지만, 세 장을 이어 보면 압니다.</div><div><b>영상 작업에서는</b> C3D(2015)는 이 3×3×3 창을 겹겹이 쌓은 신경망이고, I3D(2017)는 2D 그림 인식 신경망의 창을 시간 쪽으로 부풀려 출발했습니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>오른쪽 움직임 창에 왼쪽으로 가는 점을 보여 주면 어떻게 될까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>움직이긴 하니까 반응하겠죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>대각선 방향이 반대예요. 방향을 바꿔 가며 두 창의 점수를 비교해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>오른쪽 창은 오른쪽 움직임에 3점, 왼쪽 움직임에 1점이에요. 서 있으면 둘 다 1점이고요.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>실험 — 세 장면을 함께 훑는 창</h4><div class="ctl" id="dir2"><span>점의 움직임</span><button data-v="-1">왼쪽으로</button><button data-v="0">제자리</button><button data-v="1" class="on">오른쪽으로</button></div><canvas id="c2" width="640" height="190"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">위에서부터 앞 장면, 지금 장면, 다음 장면(가로 7자리). 오른쪽 창은 ↘ 대각선 세 자리, 왼쪽 창은 ↙ 대각선 세 자리를 더합니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>대각선 방향이 움직임 방향과 맞을 때만 세 자리가 모두 켜져 3점이 됩니다.</li><li>이렇게 시간 방향의 모양을 배우면 '걷기'와 '서 있기'를 사진 한 장보다 잘 가릅니다.</li><li>하지만 숫자가 늘어 학습에 더 많은 예시와 계산이 듭니다(단계 4).</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 실제 3D 합성곱은 색·가로·세로·시간을 동시에 다루고, 여러 층을 쌓아 긴 움직임을 봅니다. 여기서는 한 줄짜리 점으로 원리만 보였습니다.</p>
+  <div class="quiz" data-ok="27 × 1 × 32 = 864, 편향 32를 더해 896입니다." data-hint="27 × 색 수 × 창 수 + 창 수."><div class="qq">확인 퀴즈 — 3×3×3 창 32개, 색 1개(흑백)이면 배울 숫자는? (편향 포함)</div><div class="opts"><button data-ok="1">896</button><button data-ok="0">864</button><button data-ok="0">2,624</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">동작 분류</span>
+  <h2>점수를 확률로 바꿔 가장 그럴듯한 동작을 고른다</h2>
+  <p>이제 하루의 영상에서 세 가지 특징을 뽑았다고 합시다. 손이 얼마나 오르내렸나, 골반이 얼마나 옆으로 갔나, 몸 전체가 얼마나 떴나. 이 숫자로 <b>손 흔들기·걷기·점프</b> 중 하나를 고릅니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 신경망의 마지막에는 동작마다 점수가 나옵니다. 그런데 점수는 크기가 제멋대로라 비교하기 어렵습니다.</p><p><b>그냥 하면 막히는 곳:</b> 가장 큰 점수만 고르면, 2.0과 1.9처럼 아슬아슬한 경우와 2.0과 0.1처럼 확실한 경우를 구별하지 못합니다.</p><p><b>쉽게 말하면:</b> 점수를 합이 1인 확률로 바꿉니다(softmax). 그러면 '얼마나 확신하는가'까지 알 수 있습니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">점수를 어떻게 확률로 바꿔요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 지수 함수와 비율</p><div class="eq">확률ᵢ = e^(점수ᵢ) ÷ (e^(점수₁) + e^(점수₂) + e^(점수₃))</div><table><tr><td>e</td><td>약 2.718. e의 거듭제곱은 언제나 양수라서 확률로 쓸 수 있습니다.</td></tr><tr><td>÷ 합</td><td>모두 더하면 1이 되게 나눕니다.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>점수: 손 흔들기 2.0, 걷기 0.5, 점프 0.1.</p><p>e²·⁰ ≈ 7.39, e⁰·⁵ ≈ 1.65, e⁰·¹ ≈ 1.11. 합 ≈ 10.14.</p><p>확률: 7.39 ÷ 10.14 ≈ <b>0.73</b>, 1.65 ÷ 10.14 ≈ 0.16, 1.11 ÷ 10.14 ≈ 0.11. 손 흔들기를 73% 확신합니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">점수 차이가 크면 확률은 더 한쪽으로 쏠리는 거네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 시험 점수를 '반에서 몇 % 쪽에 있나'로 바꾸면, 과목마다 점수 크기가 달라도 비교할 수 있습니다.</div><div><b>영상 작업에서는</b> 생성 영상을 검수할 때 '손 흔들기'를 시켰는데 인식기 확률이 0.3이라면, 동작이 애매하게 만들어진 것입니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>손이 크게 움직이면서 몸도 크게 뜨면, 인식기는 무엇이라고 할까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>손이 움직였으니 무조건 손 흔들기죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>점프 점수도 같이 오를 거예요. 두 특징을 함께 올려 확률을 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>손 0.9, 뜬 정도 0.9로 하면 손 흔들기 약 0.4, 점프 약 0.5로 나뉘어요. 확신이 낮아졌어요.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>실험 — 특징 세 개로 동작 확률 내기</h4><div class="ctl"><label>손 오르내림 <input type="range" id="hand3" min="0" max="1" step="0.05" value="0.9"><output for="hand3"></output></label><label>골반 옆 이동 <input type="range" id="hip3" min="0" max="1" step="0.05" value="0.2"><output for="hip3"></output></label><label>몸이 뜬 정도 <input type="range" id="up3" min="0" max="1" step="0.05" value="0.1"><output for="up3"></output></label></div><canvas id="c3" width="640" height="170"></canvas><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">점수 = 특징에 무게를 곱해 더한 값(무게는 예시값). 손 흔들기 = 2.4×손 − 0.6×골반 − 0.2×뜬 정도, 걷기 = 2.4×골반 − 0.3×손, 점프 = 2.4×뜬 정도 − 0.3×골반.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>한 특징만 크면 확률이 한쪽으로 쏠리고, 두 특징이 함께 크면 확률이 나뉩니다.</li><li>실제 신경망은 이 무게들을 예시를 보며 스스로 정합니다. 여기서는 사람이 정해 원리만 보였습니다.</li><li>확률이 낮게 나온 영상은 '동작이 애매하다'는 신호이므로, 생성 결과를 고를 때 걸러 낼 수 있습니다.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep03_actions.mp4" poster="../../video/ep03_actions.jpg" controls muted loop playsinline preload="none"></video><div class="cap">왼쪽부터 손 흔들기(청록), 걷기(남색), 점프(주황). 인식기가 배울 예시 동작을 코드로 만들었습니다.</div></div></div>
+  
+  
+  <p class="limit"><b>주의할 점:</b> 실제 동작 인식기는 특징 세 개가 아니라 수천 개의 숫자를 합성곱으로 스스로 뽑습니다. 무게와 특징은 예시값입니다.</p>
+  <div class="quiz" data-ok="e¹이 셋이라 각각 1/3입니다." data-hint="같은 값끼리 나누면 똑같이 나뉩니다."><div class="qq">확인 퀴즈 — 점수가 [1, 1, 1]로 모두 같으면 각 동작의 확률은?</div><div class="opts"><button data-ok="0">모두 1</button><button data-ok="1">모두 약 0.33</button><button data-ok="0">첫 번째만 1</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">데이터의 양</span>
+  <h2>예시가 많아야 처음 보는 영상에도 맞는다</h2>
+  <p>초파리 연구원이 묻습니다. "예시 열 개로 배운 인식기가 처음 보는 모아의 걷기도 맞힐까요?" 배운 예시는 잘 맞혀도 <b>처음 보는 영상</b>에서 틀리는 일이 흔합니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 배울 숫자(5,248개 등)는 많은데 예시가 적으면, 기계는 예시를 통째로 외워 버립니다.</p><p><b>그냥 하면 막히는 곳:</b> 외운 예시에서는 100점이지만 옷·조명·사람이 바뀐 새 영상에서는 틀립니다.</p><p><b>쉽게 말하면:</b> 예시를 아주 많이(수십만 개) 모으거나, 이미 큰 데이터로 배운 신경망에서 출발해 조금만 더 배웁니다.</p></div><div class="why" style="background:var(--soft)"><h4>이 단계는 수식 없이</h4><p>수식 대신 실험의 예시 곡선으로 봅니다. 배운 예시에서의 정답률과 처음 보는 영상에서의 정답률이 예시 수에 따라 어떻게 가까워지는지가 핵심입니다. 곡선은 이해를 돕기 위한 예시값입니다.</p></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 문제집 한 권만 외운 학생은 같은 문제는 다 맞혀도 처음 보는 문제에서 막힙니다.</div><div><b>영상 작업에서는</b> Kinetics-400 데이터는 400가지 사람 동작에 걸쳐 약 30만 개의 영상을 모았습니다. 이런 큰 데이터가 영상 인식의 출발점이 되었습니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>배운 예시에서 100점이면 충분할까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>100점이면 완벽하죠!</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>처음 보는 영상 점수를 같이 봐야 해요. 예시 수를 줄였다 늘렸다 해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>예시 100개일 때 배운 쪽 98%, 처음 보는 쪽 60%쯤이에요. 차이가 38%나 나요.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>실험 — 예시 수와 두 정답률</h4><div class="ctl"><label>예시 수 10의 <input type="range" id="ex4" min="1" max="5" step="0.1" value="2"><output for="ex4"></output>제곱</label></div><canvas id="c4" width="640" height="210"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">회색: 배운 예시에서의 정답률, 청록: 처음 보는 영상에서의 정답률(예시 곡선).</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>예시가 적으면 두 정답률의 차이(외운 정도)가 큽니다.</li><li>예시가 늘수록 처음 보는 영상의 정답률이 배운 쪽을 따라 올라옵니다.</li><li>생성 모델도 마찬가지입니다. 하루·시아·모아처럼 세상에 없는 캐릭터는 예시가 적어서, 첫 그림(참고 그림)을 함께 주는 방식(8회차 I2V)이 필요합니다.</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> 실제 곡선의 모양은 신경망 크기, 데이터의 다양성, 학습 방법에 따라 크게 달라집니다. 여기 숫자는 예시 곡선입니다.</p>
+  <div class="quiz" data-ok="두 정답률의 차이가 크면 예시를 외운 상태입니다." data-hint="두 정답률의 차이를 봅니다."><div class="qq">확인 퀴즈 — 배운 예시 99%, 처음 보는 영상 55%라면 어떤 상태인가요?</div><div class="opts"><button data-ok="0">잘 배웠다</button><button data-ok="1">예시를 외웠다</button><button data-ok="0">예시가 너무 많다</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+<section id="chars">
+  <h2>오늘의 영상 설계 — 하루·시아·모아</h2>
+  <p>오늘 정한 것은 세 사람 영상의 <b>동작 이름표</b>입니다. 8회차에서 영상을 만든 뒤, 단계 3의 방식으로 '시킨 동작이 정말 나왔는가'를 확인합니다.</p>
+<div class="scroll"><table class="t"><tr><th>동작</th><th>하루</th><th>시아</th><th>모아</th><th>확인할 특징</th></tr>
+<tr><td>손 흔들기</td><td>두 손, 크게</td><td>한 손, 어깨 높이</td><td>한 손, 가슴 높이로 작게</td><td>손 오르내림</td></tr>
+<tr><td>걷기</td><td>통통 튀며</td><td>곧게</td><td>천천히</td><td>골반 옆 이동</td></tr>
+<tr><td>점프</td><td>높이, 두 팔 위로</td><td>짧게</td><td>살짝(발끝만)</td><td>몸이 뜬 정도</td></tr></table></div>
+<p class="note">기록: characters/motion_design.json의 actions. 동작 표현은 6회차의 움직임 성격(하루 크게·시아 정확·모아 작게)과 맞췄습니다.</p>
+</section>
+<section id="code">
+  <h2>실행 코드 — 이 페이지를 직접 돌려 보기</h2>
+  <p>예시 동작(막대 인형)을 관절 각도로 그리는 부분과, 합성곱·softmax의 핵심 계산입니다.</p>
+  <pre><code>import numpy as np
+K = np.array([[-1, 2, -1]] * 3)                 # 세로선 찾기 창
+out = [[(K * img[y:y+3, x:x+3]).sum()            # 단계 1: 곱해 더하기
+        for x in range(5)] for y in range(5)]
+
+score = np.array([2.0, 0.5, 0.1])               # 단계 3: 동작 점수
+prob = np.exp(score) / np.exp(score).sum()      # softmax → [0.73, 0.16, 0.11]</code></pre>
+  <p class="note">전체 코드: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 노트북은 준비 중입니다(notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>용어 정리</h2>
+  <div class="scroll"><table class="t"><tr><th>낱말</th><th>뜻</th></tr><tr><td><b>합성곱</b></td><td>작은 숫자 창을 그림 위로 밀며 같은 자리끼리 곱해 더하는 계산.</td></tr><tr><td><b>필터(커널)</b></td><td>합성곱에 쓰는 작은 숫자 창.</td></tr><tr><td><b>3D 합성곱</b></td><td>가로·세로·시간을 함께 훑는 합성곱.</td></tr><tr><td><b>편향</b></td><td>창마다 마지막에 더하는 숫자 하나.</td></tr><tr><td><b>softmax</b></td><td>점수를 합이 1인 확률로 바꾸는 계산.</td></tr><tr><td><b>외우기(과적합)</b></td><td>배운 예시만 잘 맞히고 처음 보는 데이터에서 틀리는 상태.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+  <div class="scroll"><table class="t"><tr><th>비유</th><th>여기서 틀립니다</th></tr><tr><td>합성곱은 돋보기로 훑기</td><td>돋보기는 크게 보여 줄 뿐이지만, 합성곱 창은 특정 모양에만 반응하는 질문입니다.</td></tr><tr><td>softmax는 반 등수 백분율</td><td>등수는 순서만 남기지만, softmax는 점수 차이의 크기까지 확률에 담습니다.</td></tr><tr><td>외우기는 문제집 암기</td><td>신경망은 문제와 답을 그대로 저장하지 않고, 무게 숫자에 흩어 기억합니다.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>정리 — 다음 회차로</h2>
+  <div class="scroll"><table class="t"><tr><th>단계</th><th>한 줄</th><th>식·규칙</th></tr><tr><td>1</td><td>작은 창이 모양을 찾는다</td><td>출력 = Σ 창 × 그림</td></tr><tr><td>2</td><td>시간까지 훑으면 방향이 잡힌다</td><td>27 × 색 × 창 + 창</td></tr><tr><td>3</td><td>점수를 확률로</td><td>eᶻ ÷ Σ eᶻ</td></tr><tr><td>4</td><td>예시가 많아야 새 영상에도 맞는다</td><td>두 정답률의 차이</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>작은 창은 가까운 곳만 봅니다. 다음 회차에서는 영상 전체를 조각내어 먼 곳끼리도 한 번에 비교합니다.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>그리고 글과 영상을 같은 자리에 놓는 방법도요. 프롬프트가 왜 통하는지 거기서 나와요.</p></div>
+</div>
+  <p><a href="../04_video_transformer/index.html">4회차 · 어떤 영상도 알아보는 기계 →</a></p>
+</section>
+<section id="refs">
+  <h2>저자 소개와 레퍼런스</h2>
+  <p>안상선 — 경제학 박사, (주)M-Robo 대표. 인공지능 분야 논문을 쓰고 대학원에서 강의합니다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+  <ol><li>LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. Proc. IEEE.</li><li>Tran, D., Bourdev, L., Fergus, R., Torresani, L., & Paluri, M. (2015). Learning spatiotemporal features with 3D convolutional networks. ICCV.</li><li>Carreira, J., & Zisserman, A. (2017). Quo vadis, action recognition? A new model and the Kinetics dataset. CVPR.</li><li>Kay, W. et al. (2017). The Kinetics human action video dataset. arXiv:1705.06950 — <a href="https://arxiv.org/abs/1705.06950">링크</a></li></ol>
+  <p class="note">이 페이지의 숫자는 이해를 돕는 <b>예시값</b>입니다. 영상은 모두 tools/make_videos.py가 코드로 만든 것이며, 사람이나 다른 작품의 영상을 쓰지 않았습니다.</p>
+</section>
+<section id="tip">
+  <h2>교육자를 위한 TIP</h2>
+  <h3>운영안</h3><ol><li>30분: 단계 1의 그림 그리기 실험을 학생이 직접 해 봅니다.</li><li>60분: 네 단계 + 영상.</li><li>과제: 자기 동작 세 가지를 찍어, 특징 세 개(손·골반·몸)를 눈대중으로 0~1로 적고 확률을 계산합니다.</li></ol>
+  <h3>흔한 오해</h3>
+  <div class="scroll"><table class="t"><tr><th>오해</th><th>실제로는</th></tr><tr><td>신경망은 아무 규칙 없이 배운다</td><td>작은 창으로 훑는다는 구조 자체가 사람이 넣은 규칙입니다.</td></tr><tr><td>배운 예시에서 100점이면 완성</td><td>처음 보는 영상의 점수를 따로 재야 합니다.</td></tr><tr><td>점수가 가장 큰 것만 보면 된다</td><td>확률로 바꾸면 얼마나 확신하는지도 알 수 있습니다.</td></tr></table></div>
+  <h3>확인 문제 (해설은 눌러서 펼치기)</h3><details><summary>점수 [0, 0, 2]의 softmax에서 세 번째 확률은 약?</summary><p style='margin:0'>e² ≈ 7.39, 합 ≈ 1 + 1 + 7.39 = 9.39 → 약 0.79.</p></details><details><summary>3×3×3 창 16개, 색 3개면 배울 숫자는?</summary><p style='margin:0'>27 × 3 × 16 + 16 = 1,296 + 16 = 1,312개.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+  <p class="note">개념(Concept) · 방법(Method) · 쓰임(Application) · 비유(Analogy) · 열린 질문(OpenQuestion)으로 나눴습니다.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> 2D 합성곱</li><li><span class="badge tag">Method</span> 3D 합성곱(C3D·I3D)</li><li><span class="badge tag">Method</span> softmax</li><li><span class="badge tag">Concept</span> 외우기와 일반화</li><li><span class="badge tag">Application</span> 생성 영상 동작 검수</li><li><span class="badge tag">Analogy</span> 돋보기로 훑기</li><li><span class="badge tag">OpenQuestion</span> 세상에 없는 캐릭터의 동작을 어떻게 배울까</li></ul>
+</section>
+<section id="export">
+  <h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+  <p>이 페이지의 개념과 참고 문헌을 기계가 읽는 형식으로 내려받습니다.</p>
+  <p><button id="dl-json">JSON-LD 내려받기</button> <button id="dl-bib">BibTeX 내려받기</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep03", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "데이터로 보기", "isPartOf": {"@type": "CreativeWorkSeries", "name": "영상을 보는 기계, 영상을 만드는 기계"}, "author": {"@type": "Person", "name": "안상선"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "2D 합성곱", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "3D 합성곱(C3D·I3D)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "softmax", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "외우기와 일반화", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "생성 영상 동작 검수", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "돋보기로 훑기", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "세상에 없는 캐릭터의 동작을 어떻게 배울까", "additionalType": "OpenQuestion"}], "citation": ["LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. Proc. IEEE.", "Tran, D., Bourdev, L., Fergus, R., Torresani, L., & Paluri, M. (2015). Learning spatiotemporal features with 3D convolutional networks. ICCV.", "Carreira, J., & Zisserman, A. (2017). Quo vadis, action recognition? A new model and the Kinetics dataset. CVPR.", "Kay, W. et al. (2017). The Kinetics human action video dataset. arXiv:1705.06950"]}, "bib": "@misc{ref1,\n  note = {LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. Proc. IEEE.}\n}\n@misc{ref2,\n  note = {Tran, D., Bourdev, L., Fergus, R., Torresani, L., & Paluri, M. (2015). Learning spatiotemporal features with 3D convolutional networks. ICCV.}\n}\n@misc{ref3,\n  note = {Carreira, J., & Zisserman, A. (2017). Quo vadis, action recognition? A new model and the Kinetics dataset. CVPR.}\n}\n@misc{ref4,\n  note = {Kay, W. et al. (2017). The Kinetics human action video dataset. arXiv:1705.06950},\n  url = {https://arxiv.org/abs/1705.06950}\n}"}</script>
+</section>
+<footer>
+  <p>영상을 보는 기계, 영상을 만드는 기계 · 3회차 · v0.1(2026-12-19) · 글 · 안상선 ((주)M-Robo 대표)</p>
+  <p>출처: LeCun et al. (1998), Tran et al. (2015) C3D, Carreira & Zisserman (2017) I3D·Kinetics. 숫자는 예시값이며 tools/ 스크립트로 다시 계산할 수 있습니다. 연구실 캐릭터 그림 © 안상선.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep03.js"></script>
+</body>
+</html>

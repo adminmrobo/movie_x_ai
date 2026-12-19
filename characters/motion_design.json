@@ -1,0 +1,124 @@
+{
+  "version": "v1 (2026-12-19)",
+  "note": "예시값. 로컬 Wan 첫 시험 결과를 보고 고칠 예정",
+  "personality": {
+    "haru": {
+      "desc": "빠르고 크게, 끝에서 살짝 튀어 넘침",
+      "speed": 1.3,
+      "ease": "back",
+      "duration_s": 1.2,
+      "prompt_words": "bouncy, energetic"
+    },
+    "sia": {
+      "desc": "정확하고 군더더기 없이",
+      "speed": 1.0,
+      "ease": "cubic",
+      "duration_s": 1.6,
+      "prompt_words": "precise, composed"
+    },
+    "moa": {
+      "desc": "느리고 부드럽게",
+      "speed": 0.7,
+      "ease": "sine",
+      "duration_s": 2.4,
+      "prompt_words": "slow and gentle"
+    }
+  },
+  "spec": {
+    "test_5b": {
+      "size": "544x960",
+      "fps": 24,
+      "frames": 121
+    },
+    "main_14b": {
+      "size": "544x960",
+      "fps": 16,
+      "frames": 81,
+      "interpolate_to_fps": 32,
+      "frames_after": 161
+    },
+    "haru_veo": {
+      "size": "1280x720",
+      "fps": 24,
+      "frames": 192,
+      "file_bytes": 2647444
+    }
+  },
+  "motion_size": {
+    "threshold": 25,
+    "haru": [
+      0.12,
+      0.18
+    ],
+    "sia": [
+      0.06,
+      0.1
+    ],
+    "moa": [
+      0.03,
+      0.06
+    ],
+    "border_flicker_max": 0.02
+  },
+  "actions": {
+    "wave": {
+      "feature": "손 오르내림",
+      "haru": "두 손, 크게",
+      "sia": "한 손, 어깨 높이",
+      "moa": "한 손, 가슴 높이로 작게"
+    },
+    "walk": {
+      "feature": "골반 옆 이동",
+      "haru": "통통 튀며",
+      "sia": "곧게",
+      "moa": "천천히"
+    },
+    "jump": {
+      "feature": "몸이 뜬 정도",
+      "haru": "높이, 두 팔 위로",
+      "sia": "짧게",
+      "moa": "살짝(발끝만)"
+    }
+  },
+  "prompts": {
+    "haru": "Haru, an adult woman in her twenties, long straight pink hair with navy streaks, exactly one thick navy streak down the center of her bangs, two round hair buns on top, bright blue eyes",
+    "sia": "Sia, an adult woman in her twenties, long jet-black hair, no hair accessories, gray eyes, small silver earrings",
+    "moa": "Moa, an adult woman in her twenties, long ash-beige hair, white frilled headband, one white ribbon over her left ear"
+  },
+  "interpolation": {
+    "5b": "24fps 그대로(필요하면 48fps, 241장)",
+    "14b": "16fps → 32fps, 161장",
+    "rule": "정수배로만 올린다"
+  },
+  "wan": {
+    "status": "로컬 Wan 제작 예정",
+    "5b": {
+      "steps": 20,
+      "cfg": 5.0,
+      "fps": 24,
+      "frames": 121
+    },
+    "14b": {
+      "steps": 4,
+      "cfg": 1.0,
+      "fps": 16,
+      "frames": 81,
+      "lora": "lightx2v 4steps"
+    },
+    "trader_scenes": [
+      "보합(회색 차트, 졸림)",
+      "폭락(비명)",
+      "폭락 후 울먹임",
+      "급등(환호)",
+      "파란 화면 앞 울기",
+      "폭락 와이드샷",
+      "초록 차트 기쁨"
+    ],
+    "trader_status": {
+      "haru": "Veo 완료(후보 20개)",
+      "sia": "로컬 Wan 제작 예정",
+      "moa": "로컬 Wan 제작 예정"
+    },
+    "trader_method": "하루 영상 첫 장면 → Qwen 2.1로 인물만 바꾼 첫 그림 → Wan 14B I2V, 화면 글자는 편집에서 자막으로, 모아는 작은 이어폰"
+  }
+}

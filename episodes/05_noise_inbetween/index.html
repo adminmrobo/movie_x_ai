@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계</title>
+<meta name="description" content="크로스페이드와 움직임 보간(RIFE), fps 올리기, 잡음의 크기(SNR), 확산 모델의 잡음 섞는 비율을 직접 계산합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5회차 · 잡음과 사이 프레임">
+<meta property="og:description" content="크로스페이드와 움직임 보간(RIFE), fps 올리기, 잡음의 크기(SNR), 확산 모델의 잡음 섞는 비율을 직접 계산합니다.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">영상을 보는 기계, 영상을 만드는 기계</a> · 5회차 · <a href="../04_video_transformer/index.html">← 4회차</a> · <a href="../06_rule_based_motion/index.html">6회차 →</a></div>
+  <h1>잡음과 사이 프레임</h1>
+  <p class="sub">두 장면 사이를 섞어서 채우면 유령이 생기고, 움직임을 따라 옮기면 자연스럽습니다. 그리고 잡음을 재고, 잡음을 일부러 섞는 비율을 정해 봅니다. 알아보기와 만들기를 잇는 다리입니다.</p>
+  <p class="by">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a>) · (주)M-Robo 대표 · v0.1(2026-12-19) · 기준 자료: Huang et al. (2022) RIFE, Ho et al. (2020) DDPM, 신호 대 잡음비(SNR)</p>
+  <p><span class="badge">5회차</span><span class="badge live">초안 공개</span></p>
+</header>
+
+<section>
+  <div class="box soft" style="text-align:center;padding:40px 20px">
+    <p class="note" style="margin:0">표지 그림 준비 중 — 16비트 RPG 픽셀아트(요청문: IMG_PROMPTS.md · cover_ep05)</p>
+  </div>
+  <div class="box key">
+    <h3>처음 오신 분께 — 세 줄 요약</h3>
+    <ol class="three"><li><b>무엇을:</b> 두 장면 사이를 채우는 두 가지 방법(섞기, 움직임 따라 옮기기)과, 잡음을 재고 섞는 방법을 봅니다.</li><li><b>왜 알아야 하나:</b> 로컬 Wan 14B는 16fps로 만들고 사이 프레임을 채워 32fps로 올릴 예정입니다. 그리고 8회차의 확산 모델은 잡음을 섞는 비율에서 시작합니다.</li><li><b>어디에 쓰나:</b> 생성 영상을 부드럽게 만들 때(보간), 잡음이 얼마나 섞였는지 판단할 때 씁니다.</li></ol>
+    <details><summary>이 페이지에 나오는 낱말·약어 풀이</summary><p style="margin:0">크로스페이드(두 장면을 겹쳐 섞기) · 보간(사이 값을 계산으로 채우기) · RIFE(사이 프레임의 움직임을 직접 구하는 신경망) · SNR(신호 대 잡음비, 신호가 잡음보다 얼마나 큰지) · dB(데시벨, 비율을 10배 단위로 적는 눈금) · ᾱ(알파 바, 원래 그림이 남은 비율)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="박사"><b>박사</b>해설. 단계마다 질문으로 열고 해석으로 닫습니다</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="조수 하루"><b>조수 하루</b>수식 상자에서 독자 대신 묻습니다. 영상의 첫 주인공</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><b>초파리 연구원</b>원리부터 의심하고 실험을 제안합니다</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><b>주판봇</b>결과부터 서두르다 자주 틀립니다</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="인턴 시아"><b>인턴 시아</b>차분하게 숫자를 읽어 줍니다</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="인턴 모아"><b>인턴 모아</b>느리지만 꼼꼼하게 결과를 확인합니다</div></div>
+</section>
+
+<section id="why">
+  <h2>오늘의 과제</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>여기서부터 화살표를 뒤집습니다. 알아보기에서 쓴 광학 흐름과 잡음을, 이제는 영상을 만드는 데 씁니다.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>사이 장면이요? 앞뒤 장면을 반씩 섞으면 끝이죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>반씩 섞으면 하루가 두 명 겹쳐 보일 거예요. 유령처럼요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_shock.webp" alt="하루"><p><b>하루</b>제가 유령이 된다고요?</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>전체 흐름 — 오늘 쌓을 순서</h2>
+  <div class="box soft"><p style="margin:0">① 두 장면을 섞어서 채우면 유령이 생긴다 → ② 움직임(광학 흐름)을 따라 옮기면 자연스럽다, 그리고 fps를 올린다 → ③ 잡음의 크기를 SNR로 잰다 → ④ 원래 그림과 잡음을 정해진 비율로 섞는다. ④를 거꾸로 돌리는 것이 8회차의 확산 모델입니다.</p></div>
+  <nav class="toc box soft" aria-label="단계 목차"><b>오늘의 단계</b><ol><li><a href="#s1">두 장면을 섞으면 유령이 생긴다</a></li><li><a href="#s2">움직임을 따라 옮겨 채우고, fps를 올린다</a></li><li><a href="#s3">잡음이 얼마나 섞였는지 SNR로 잰다</a></li><li><a href="#s4">원래 그림과 잡음을 정해진 비율로 섞는다</a></li></ol>
+  <a href="#chars">→ 오늘의 영상 설계</a> · <a href="#code">→ 실행 코드</a> · <a href="#kg">→ 지식 색인</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">단계 1</span><span class="badge">섞어서 채우기</span>
+  <h2>두 장면을 섞으면 유령이 생긴다</h2>
+  <p>박사가 왼쪽에 선 하루(A)와 오른쪽에 선 하루(B) 두 장면을 보여 줍니다. "가운데 장면을 만들어 봅시다." 가장 쉬운 방법은 두 장면을 <b>섞는</b> 것입니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 16fps 영상을 32fps로 올리려면 장면 사이마다 새 장면을 하나씩 만들어야 합니다.</p><p><b>그냥 하면 막히는 곳:</b> 두 장면을 반씩 섞으면 하루가 왼쪽과 오른쪽에 반투명하게 두 번 나타납니다(유령).</p><p><b>쉽게 말하면:</b> 물체가 '어디서 어디로 갔는지'를 알고 그 길을 따라 옮겨야 합니다(단계 2).</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">섞는다는 건 숫자로 뭐예요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 가중 평균</p><div class="eq">사이 장면 = (1 − a) × A + a × B</div><table><tr><td>a</td><td>0이면 A, 1이면 B, 0.5면 가운데.</td></tr><tr><td>A, B</td><td>같은 자리의 밝기.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>A에서 하루가 있던 자리 밝기 200, 같은 자리 B에서는 빈 배경 20입니다.</p><p>a = 0.5: 0.5 × 200 + 0.5 × 20 = <b>110</b>. 하루가 반투명해졌습니다.</p><p>B에서 하루가 새로 온 자리도 0.5 × 20 + 0.5 × 200 = 110. 반투명한 하루가 두 군데 생깁니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">섞기는 하루를 옮기지 않고 두 곳에 반씩 두는 거네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 사진 두 장을 겹쳐 인화하면 사람이 두 번 찍힌 유령 사진이 됩니다.</div><div><b>영상 작업에서는</b> 영상 편집의 '디졸브' 전환이 이 섞기입니다. 장면 전환에는 좋지만 움직임을 채우는 데는 맞지 않습니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>a를 0.25로 하면 하루는 어디에 보일까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>4분의 1 지점에 하루 한 명이요.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>섞기는 위치를 옮기지 않아요. 진한 하루와 연한 하루가 보일 거예요. 확인해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="하루"><p><b>하루</b>왼쪽에 75% 진한 저, 오른쪽에 25% 연한 저. 둘 다 제자리예요.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>실험 — 섞기와 옮기기 비교</h4><canvas id="c1" width="640" height="230"></canvas><div class="ctl"><label>사이 위치 a <input type="range" id="a1" min="0" max="1" step="0.05" value="0.5"><output for="a1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">위: 섞기(크로스페이드). 아래: 움직임을 따라 옮기기.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>섞기에서는 하루가 움직이지 않고 진하기만 바뀝니다.</li><li>옮기기에서는 하루가 a에 따라 실제로 자리를 옮깁니다.</li><li>옮기려면 '얼마나, 어디로'를 알아야 하고, 그것이 2회차의 광학 흐름입니다.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_interp.mp4" poster="../../video/ep05_interp.jpg" controls muted loop playsinline preload="none"></video><div class="cap">위는 섞기(유령이 생김), 아래는 움직임을 따라 옮기기. 같은 두 장면에서 출발했습니다.</div></div></div>
+  
+  
+  <p class="limit"><b>주의할 점:</b> 움직임이 아주 작으면 섞기와 옮기기의 차이가 거의 없습니다. 차이는 움직임이 물체 크기보다 클 때 뚜렷합니다.</p>
+  <div class="quiz" data-ok="0.5 × 180 + 0.5 × 60 = 120입니다." data-hint="두 값의 평균입니다."><div class="qq">확인 퀴즈 — A의 밝기 180, B의 같은 자리 60일 때 a = 0.5로 섞으면?</div><div class="opts"><button data-ok="0">60</button><button data-ok="1">120</button><button data-ok="0">180</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">단계 2</span><span class="badge">움직임 따라 채우기</span>
+  <h2>움직임을 따라 옮겨 채우고, fps를 올린다</h2>
+  <p>이번에는 광학 흐름을 씁니다. 하루가 A에서 B로 340픽셀 갔다면, 사이 장면에서는 그 길의 <b>a 비율만큼</b> 옮겨 그립니다. RIFE 같은 신경망은 이 사이 위치의 움직임을 직접 구합니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 생성 모델은 fps를 낮게 만들어야 계산이 가볍습니다(1회차). 그런데 낮은 fps는 끊겨 보입니다.</p><p><b>그냥 하면 막히는 곳:</b> 섞기는 유령을 만들고, 단순히 같은 장면을 두 번 보여 주면 여전히 끊겨 보입니다.</p><p><b>쉽게 말하면:</b> 앞뒤 장면의 움직임을 구해 사이 위치로 옮겨 그립니다. 가려졌던 부분은 앞뒤 중 보이는 쪽에서 가져옵니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">fps를 두 배로 올리면 장면이 몇 장이 돼요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 곱셈</p><div class="eq">사이 위치 = A 위치 + a × 움직임,   새 장 수 = (원래 장 수 − 1) × 배수 + 1</div><table><tr><td>움직임</td><td>A에서 B까지 간 거리(광학 흐름).</td></tr><tr><td>배수</td><td>목표 fps ÷ 원래 fps.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>하루가 40에서 380으로, 340픽셀 갔습니다. a = 0.25 → 40 + 0.25 × 340 = <b>125</b>.</p><p>Wan 14B 영상: 16fps, 81장. 32fps로 올리면 (81 − 1) × 2 + 1 = <b>161장</b>.</p><p>장 사이 80곳마다 하나씩, 80장을 새로 만듭니다. 길이는 그대로 약 5초입니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">끝 장면은 그대로 두고 사이만 채우니까 '−1, +1'이 붙는 거네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 만화가가 원화(중요한 장면) 사이에 동화(사이 장면)를 그려 넣는 것과 같습니다.</div><div><b>영상 작업에서는</b> 로컬 Wan 14B 결과(16fps)를 32fps로 올리는 단계에 RIFE 같은 보간을 쓸 예정입니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>16fps를 24fps로 올리면 사이 장면을 어디에 넣어야 할까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>장 사이마다 하나씩 넣으면 되죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>그러면 32fps가 돼요. 24 ÷ 16 = 1.5배라 사이 위치가 고르지 않을 거예요. 계산해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>24fps의 새 장면은 원래 장면 기준 0, 0.67, 1.33, 2…의 시각에 놓여요. 원래 장면과 겹치지 않는 자리가 많아요.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>실험 — fps 올리기 계산</h4><div class="ctl"><label>원래 fps <select id="sf2"><option>8</option><option>12</option><option selected>16</option><option>24</option></select></label><label>목표 fps <select id="tf2"><option>24</option><option>30</option><option selected>32</option><option>48</option><option>60</option></select></label><label>원래 장 수 <input type="range" id="nf2" min="9" max="161" step="4" value="81"><output for="nf2"></output></label></div><canvas id="c2" width="640" height="120"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">회색 눈금은 원래 장면, 청록 눈금은 목표 fps의 장면 시각(앞 1초만).</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>목표 fps가 원래의 정수배이면 원래 장면은 그대로 두고 사이만 채웁니다.</li><li>정수배가 아니면 대부분의 장면을 새로 만들어야 해서 실수가 늘어납니다. 그래서 16fps는 32fps로, 24fps는 48fps로 올리는 편이 깔끔합니다.</li><li>사이 장면이 많아질수록 가려진 부분(팔 뒤의 몸 등)에서 뭉개짐이 생기기 쉽습니다.</li></ol>
+  
+  
+  
+  <p class="limit"><b>주의할 점:</b> RIFE(2022)는 사이 시각의 움직임을 신경망으로 바로 추정하지만, 빠르게 회전하거나 처음 나타나는 물체(문이 열리며 보이는 방)는 잘 채우지 못합니다.</p>
+  <div class="quiz" data-ok="(25 − 1) × 2 + 1 = 49장입니다." data-hint="(원래 − 1) × 배수 + 1."><div class="qq">확인 퀴즈 — 12fps 25장 영상을 24fps로 올리면 몇 장이 되나요?</div><div class="opts"><button data-ok="0">48장</button><button data-ok="1">49장</button><button data-ok="0">50장</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">단계 3</span><span class="badge">잡음 재기</span>
+  <h2>잡음이 얼마나 섞였는지 SNR로 잰다</h2>
+  <p>모아가 말합니다. "이 영상, 자글자글한데 얼마나 자글자글한지 숫자로 말할 수 있어요?" 신호(원래 그림)가 잡음보다 얼마나 큰지를 <b>SNR</b>로 잽니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 생성 모델은 잡음에서 출발하므로, '지금 잡음이 얼마나 남았나'를 숫자로 알아야 합니다.</p><p><b>그냥 하면 막히는 곳:</b> 잡음의 크기만 보면, 원래 그림이 밝은지 어두운지에 따라 같은 잡음도 다르게 느껴집니다.</p><p><b>쉽게 말하면:</b> 신호의 흔들림 크기와 잡음의 흔들림 크기의 비율을 봅니다. 비율이 너무 크게 변하므로 10배 단위 눈금(dB)으로 적습니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">dB는 어떻게 계산해요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 상용로그</p><div class="eq">SNR(dB) = 10 × log₁₀(신호 분산 ÷ 잡음 분산)</div><table><tr><td>분산</td><td>흔들림 크기(표준편차)의 제곱.</td></tr><tr><td>log₁₀</td><td>10을 몇 번 곱했는지. log₁₀ 100 = 2.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>신호의 흔들림 50, 잡음 5: 분산 2,500 ÷ 25 = 100 → 10 × log₁₀ 100 = <b>20dB</b>.</p><p>잡음 50: 2,500 ÷ 2,500 = 1 → 10 × log₁₀ 1 = <b>0dB</b>. 신호와 잡음이 같은 크기입니다.</p><p>잡음 100: 2,500 ÷ 10,000 = 0.25 → 10 × log₁₀ 0.25 ≈ <b>−6dB</b>. 잡음이 신호보다 큽니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">0dB 아래로 내려가면 잡음 속에 그림이 묻히는 거네요.</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 시끄러운 카페에서 친구 목소리가 들리는 정도를 숫자로 적는 것과 같습니다.</div><div><b>영상 작업에서는</b> 8회차의 확산 모델은 SNR이 아주 낮은 순수 잡음(−∞에 가까움)에서 시작해 SNR을 조금씩 올려 가며 영상을 만듭니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>잡음을 두 배로 키우면 SNR은 몇 dB 내려갈까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>두 배니까 절반이요.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>분산은 제곱이라 네 배가 돼요. dB로 바꾸면 얼마일지 슬라이더로 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>잡음 25 → 50으로 두 배가 되니 약 6dB 내려가요. 두 배마다 6dB씩이에요.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>실험 — 잡음 크기와 SNR</h4><canvas id="c3" width="640" height="236"></canvas><div class="ctl"><label>잡음 크기 σ <input type="range" id="ns3" min="0" max="120" step="5" value="25"><output for="ns3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">시아 그림에 잡음을 더했습니다. 신호의 흔들림은 그림에서 직접 잰 값입니다.</p></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>잡음이 두 배가 될 때마다 SNR은 약 6dB씩 내려갑니다.</li><li>0dB 근처에서도 사람은 모양을 알아보지만, 작은 무늬(머리끈, 눈동자)는 먼저 사라집니다.</li><li>확산 모델이 큰 모양을 먼저, 작은 무늬를 나중에 만드는 까닭이 여기 있습니다.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_noise.mp4" poster="../../video/ep05_noise.jpg" controls muted loop playsinline preload="none"></video><div class="cap">시아 그림에 잡음을 점점 더했다가 다시 줄였습니다. 작은 무늬부터 사라지고 큰 모양은 오래 남습니다.</div></div></div>
+  
+  
+  <p class="limit"><b>주의할 점:</b> 여기서는 픽셀마다 따로 더한 고른 잡음(가우스 잡음)을 썼습니다. 실제 카메라 잡음이나 압축 잡음은 모양이 다릅니다.</p>
+  <div class="quiz" data-ok="log₁₀ 1,000 = 3, 10 × 3 = 30dB입니다." data-hint="1,000은 10을 세 번 곱한 값입니다."><div class="qq">확인 퀴즈 — 신호 분산 ÷ 잡음 분산 = 1,000이면 SNR은?</div><div class="opts"><button data-ok="0">10dB</button><button data-ok="1">30dB</button><button data-ok="0">1,000dB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">단계 4</span><span class="badge">잡음 섞는 비율</span>
+  <h2>원래 그림과 잡음을 정해진 비율로 섞는다</h2>
+  <p>이제 화살표를 완전히 뒤집을 준비입니다. 원래 그림에 잡음을 <b>정해진 비율로</b> 섞는 규칙을 정해 두면, 나중에 그 규칙을 거꾸로 따라가며 잡음에서 그림을 만들 수 있습니다.</p>
+  <div class="pair"><div class="why"><h4>왜 이렇게 하나</h4><p><b>무엇이 문제인가:</b> 잡음을 아무렇게나 더하면, 거꾸로 되돌릴 때 '얼마나 더했는지'를 알 수 없습니다.</p><p><b>그냥 하면 막히는 곳:</b> 단계 3처럼 잡음만 더하면 전체 밝기가 점점 커져 숫자의 크기가 들쭉날쭉해집니다.</p><p><b>쉽게 말하면:</b> 원래 그림은 √ᾱ만큼 줄이고 잡음은 √(1−ᾱ)만큼 섞습니다. 두 무게의 제곱을 더하면 늘 1이라 전체 크기가 유지됩니다.</p></div><div class="mathq"><h4>수식이 어려운 조수가 대신 물어봅니다</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="하루"><p style="margin:0">왜 제곱근을 붙여요?</p></div><p class="note" style="margin:0">학교 수학으로 보면: 제곱근과 피타고라스</p><div class="eq">섞인 그림 = √ᾱ × 원래 그림 + √(1 − ᾱ) × 잡음</div><table><tr><td>ᾱ</td><td>원래 그림이 남은 비율(1이면 원래 그대로, 0이면 순수 잡음).</td></tr><tr><td>(√ᾱ)² + (√(1−ᾱ))²</td><td>ᾱ + (1 − ᾱ) = 1. 전체 흔들림 크기가 일정합니다.</td></tr></table><div class="calc"><p><b>숫자로 한 번 해 보기</b></p><p>ᾱ = 0.81: √0.81 = 0.9, √0.19 ≈ 0.436.</p><p>원래 픽셀 1.0, 잡음 −0.5: 0.9 × 1.0 + 0.436 × (−0.5) ≈ 0.9 − 0.218 = <b>0.682</b>.</p><p>ᾱ = 0이면 원래 그림은 0배, 잡음만 1배. 그림이 완전히 사라집니다.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="하루"><p style="margin:0">섞는 비율을 알면 거꾸로 빼낼 수도 있겠네요!</p></div></div></div>
+  <div class="daily"><div><b>일상으로 치면</b> 물감에 물을 정해진 비율로 섞어 두면, 나중에 그 비율을 거꾸로 계산해 원래 물감 양을 알 수 있습니다.</div><div><b>영상 작업에서는</b> 8회차의 DDPM은 이 ᾱ를 1,000단계에 걸쳐 1에서 0 가까이로 줄여 갑니다.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>ᾱ = 0.5면 원래 그림이 반 남을까요?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="주판봇"><p><b>주판봇</b>ᾱ가 0.5니까 그림도 반, 잡음도 반이죠.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="초파리 연구원"><p><b>초파리 연구원</b>무게는 제곱근이에요. √0.5를 계산해 봐요.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="시아"><p><b>시아</b>√0.5 ≈ 0.707이라 그림 무게도, 잡음 무게도 0.707이에요. 반이 아니라 약 71%씩이에요.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>실험 — ᾱ로 섞어 보기</h4><canvas id="c4" width="640" height="236"></canvas><div class="ctl"><label>ᾱ(원래 그림이 남은 비율) <input type="range" id="ab4" min="0" max="1" step="0.01" value="0.81"><output for="ab4"></output></label></div><div class="out" id="o4"></div></div>
+  <h3>실험에서 읽을 것</h3>
+  <ol class="three"><li>ᾱ가 1에서 0으로 가면 그림은 서서히 잡음에 묻힙니다. 큰 모양은 오래 남고 작은 무늬가 먼저 사라집니다.</li><li>무게의 제곱 합이 1이라 화면 전체의 흔들림 크기는 늘 같습니다.</li><li>이 과정을 거꾸로, 잡음에서 그림 쪽으로 한 걸음씩 되돌리는 것이 8회차의 확산 모델입니다.</li></ol>
+  
+  
+  <div class="box plan"><span class="badge plan">로컬 Wan 제작 예정</span><p style="margin:6px 0 0">8회차에서는 이 섞기 규칙을 거꾸로 따라가는 실제 영상 생성(Wan 2.2)을 로컬에서 돌릴 예정입니다. 지금은 섞는 방향만 실험합니다.</p></div>
+  <p class="limit"><b>주의할 점:</b> 실제 확산 모델은 그림을 픽셀 그대로가 아니라 작게 줄인 공간(잠재 공간)에서 섞습니다(8회차 단계 2).</p>
+  <div class="quiz" data-ok="√0.36 = 0.6입니다. 잡음 무게는 √0.64 = 0.8입니다." data-hint="ᾱ의 제곱근입니다."><div class="qq">확인 퀴즈 — ᾱ = 0.36이면 원래 그림의 무게는?</div><div class="opts"><button data-ok="0">0.36</button><button data-ok="1">0.6</button><button data-ok="0">0.8</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+<section id="chars">
+  <h2>오늘의 영상 설계 — 하루·시아·모아</h2>
+  <p>오늘 정한 것은 세 사람 영상의 <b>보간 기준</b>입니다.</p>
+<div class="scroll"><table class="t"><tr><th>만드는 방법</th><th>원래</th><th>보간 후</th><th>메모</th></tr>
+<tr><td>Wan 2.2 5B</td><td>24fps, 121장</td><td>그대로(필요하면 48fps, 241장)</td><td>정수배로만 올립니다</td></tr>
+<tr><td>Wan 2.2 14B</td><td>16fps, 81장</td><td>32fps, 161장</td><td>사이 80장을 새로 만듦</td></tr>
+<tr><td>하루 Veo 영상</td><td>24fps, 192장</td><td>그대로</td><td>이미 부드러움</td></tr></table></div>
+<p class="note">하루처럼 크게 움직이는 장면은 보간에서 팔·머리카락이 뭉개지기 쉬워 확인이 더 필요합니다(움직임 성격: 0회차). 기록: characters/motion_design.json의 interpolation.</p>
+</section>
+<section id="code">
+  <h2>실행 코드 — 이 페이지를 직접 돌려 보기</h2>
+  <p>섞기와 옮기기 비교(ep05_interp), 잡음 섞기(ep05_noise)의 핵심입니다.</p>
+  <pre><code>mix = cv2.addWeighted(A, 1 - a, B, a, 0)      # 단계 1: 섞기(유령)
+x = 40 + a * 340                              # 단계 2: 움직임 따라 옮기기
+frames_out = (81 - 1) * 2 + 1                 # 16fps → 32fps: 161장
+snr_db = 10 * np.log10(signal.var() / noise.var())   # 단계 3
+x_t = np.sqrt(ab) * x0 + np.sqrt(1 - ab) * eps        # 단계 4</code></pre>
+  <p class="note">전체 코드: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 노트북은 준비 중입니다(notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>용어 정리</h2>
+  <div class="scroll"><table class="t"><tr><th>낱말</th><th>뜻</th></tr><tr><td><b>크로스페이드</b></td><td>두 장면을 비율로 섞는 전환. 움직임 채우기에 쓰면 유령이 생깁니다.</td></tr><tr><td><b>보간</b></td><td>사이 값을 계산으로 채우는 일.</td></tr><tr><td><b>RIFE</b></td><td>사이 시각의 움직임을 직접 추정해 사이 프레임을 만드는 신경망(2022).</td></tr><tr><td><b>SNR</b></td><td>신호 분산 ÷ 잡음 분산. 보통 dB로 적습니다.</td></tr><tr><td><b>ᾱ</b></td><td>확산 모델에서 원래 그림이 남은 비율.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+  <div class="scroll"><table class="t"><tr><th>비유</th><th>여기서 틀립니다</th></tr><tr><td>섞기는 유령 사진</td><td>사진은 실수로 겹치지만, 섞기는 일부러 정확한 비율로 겹칩니다.</td></tr><tr><td>원화와 동화</td><td>만화가는 사이 장면을 새로 그리지만, 보간은 앞뒤 장면의 픽셀을 옮겨 만듭니다. 없던 것은 그리지 못합니다.</td></tr><tr><td>물감에 물 섞기</td><td>물감은 섞으면 되돌릴 수 없지만, 잡음은 비율과 잡음 자체를 알면 계산으로 빼낼 수 있습니다.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>정리 — 다음 회차로</h2>
+  <div class="scroll"><table class="t"><tr><th>단계</th><th>한 줄</th><th>식·규칙</th></tr><tr><td>1</td><td>섞으면 유령이 생긴다</td><td>(1 − a)A + aB</td></tr><tr><td>2</td><td>움직임 따라 옮기고 정수배로 올린다</td><td>(N − 1) × 배수 + 1</td></tr><tr><td>3</td><td>잡음은 SNR로 잰다</td><td>10 log₁₀(신호 분산 ÷ 잡음 분산)</td></tr><tr><td>4</td><td>정해진 비율로 섞는다</td><td>√ᾱ x₀ + √(1 − ᾱ) ε</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="박사"><p><b>박사</b>다음 회차부터는 만들기입니다. 먼저 사람이 정한 규칙(키프레임, 이징, 뼈대)으로 세 사람을 움직여 봅시다.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="모아"><p><b>모아</b>저는 천천히, 부드럽게 움직이고 싶어요.</p></div>
+</div>
+  <p><a href="../06_rule_based_motion/index.html">6회차 · 규칙으로 움직이기 →</a></p>
+</section>
+<section id="refs">
+  <h2>저자 소개와 레퍼런스</h2>
+  <p>안상선 — 경제학 박사, (주)M-Robo 대표. 인공지능 분야 논문을 쓰고 대학원에서 강의합니다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+  <ol><li>Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.</li><li>Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.</li><li>motion_ai_series 6-3 사이를 채워라 — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html">링크</a></li></ol>
+  <p class="note">이 페이지의 숫자는 이해를 돕는 <b>예시값</b>입니다. 영상은 모두 tools/make_videos.py가 코드로 만든 것이며, 사람이나 다른 작품의 영상을 쓰지 않았습니다.</p>
+</section>
+<section id="tip">
+  <h2>교육자를 위한 TIP</h2>
+  <h3>운영안</h3><ol><li>30분: 단계 1·4만. 영상 두 개를 나란히 봅니다.</li><li>60분: 네 단계.</li><li>과제: 휴대폰 영상을 편집 앱에서 디졸브 전환과 슬로모션(보간)으로 각각 바꿔 비교합니다.</li></ol>
+  <h3>흔한 오해</h3>
+  <div class="scroll"><table class="t"><tr><th>오해</th><th>실제로는</th></tr><tr><td>반씩 섞으면 가운데 장면</td><td>물체가 두 곳에 반투명하게 생깁니다.</td></tr><tr><td>fps는 아무 배수로나 올려도 된다</td><td>정수배가 아니면 대부분 장면을 새로 만들어야 합니다.</td></tr><tr><td>ᾱ = 0.5면 그림이 반</td><td>무게는 √0.5 ≈ 0.71입니다.</td></tr></table></div>
+  <h3>확인 문제 (해설은 눌러서 펼치기)</h3><details><summary>잡음 σ가 10에서 40으로 커지면 SNR은 몇 dB 내려가나요?</summary><p style='margin:0'>분산이 16배 → 10 × log₁₀ 16 ≈ 12dB 내려갑니다.</p></details><details><summary>16fps 49장을 48fps로 올리면 몇 장?</summary><p style='margin:0'>(49 − 1) × 3 + 1 = 145장.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+  <p class="note">개념(Concept) · 방법(Method) · 쓰임(Application) · 비유(Analogy) · 열린 질문(OpenQuestion)으로 나눴습니다.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> 크로스페이드</li><li><span class="badge tag">Method</span> 움직임 보간(RIFE)</li><li><span class="badge tag">Concept</span> SNR과 dB</li><li><span class="badge tag">Concept</span> 잡음 섞는 비율 ᾱ</li><li><span class="badge tag">Application</span> Wan 16fps → 32fps 보간</li><li><span class="badge tag">Analogy</span> 원화와 동화</li><li><span class="badge tag">OpenQuestion</span> 보간이 없던 것을 그려야 할 때는?</li></ul>
+</section>
+<section id="export">
+  <h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+  <p>이 페이지의 개념과 참고 문헌을 기계가 읽는 형식으로 내려받습니다.</p>
+  <p><button id="dl-json">JSON-LD 내려받기</button> <button id="dl-bib">BibTeX 내려받기</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep05", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "잡음과 사이 프레임", "isPartOf": {"@type": "CreativeWorkSeries", "name": "영상을 보는 기계, 영상을 만드는 기계"}, "author": {"@type": "Person", "name": "안상선"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "크로스페이드", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "움직임 보간(RIFE)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "SNR과 dB", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "잡음 섞는 비율 ᾱ", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Wan 16fps → 32fps 보간", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "원화와 동화", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "보간이 없던 것을 그려야 할 때는?", "additionalType": "OpenQuestion"}], "citation": ["Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.", "Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.", "motion_ai_series 6-3 사이를 채워라"]}, "bib": "@misc{ref1,\n  note = {Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.}\n}\n@misc{ref2,\n  note = {Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-3 사이를 채워라},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html}\n}"}</script>
+</section>
+<footer>
+  <p>영상을 보는 기계, 영상을 만드는 기계 · 5회차 · v0.1(2026-12-19) · 글 · 안상선 ((주)M-Robo 대표)</p>
+  <p>출처: Huang et al. (2022) RIFE, Ho et al. (2020) DDPM, 신호 대 잡음비(SNR). 숫자는 예시값이며 tools/ 스크립트로 다시 계산할 수 있습니다. 연구실 캐릭터 그림 © 안상선.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep05.js"></script>
+</body>
+</html>
