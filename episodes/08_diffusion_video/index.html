@@ -9,6 +9,7 @@
 <meta property="og:title" content="8회차 · 노이즈에서 영상으로">
 <meta property="og:description" content="DDPM의 잡음 일정, 잠재 영상(VAE 압축), 분류기 없는 안내(CFG), 첫 그림 방식(I2V)을 직접 계산하고 로컬 Wan 2.2 제작 설정을 정합니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep08.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
 </head>
@@ -23,9 +24,7 @@
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep08)</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep08.webp" alt="잡음 가득한 화면 가운데에서 서서히 나타나는 하루·시아·모아와, 그래픽카드가 빛나는 작은 컴퓨터를 가리키는 박사 (치비 표지, GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three"><li><b>무엇을:</b> 잡음을 1,000단계에 걸쳐 조금씩 지우는 확산 모델이 영상을 만드는 과정을 숫자로 따라갑니다.</li><li><b>왜 알아야 하나:</b> 지금의 영상 생성 도구(Veo, Wan 등)는 모두 이 방식입니다. 이 시리즈의 목표인 세 사람 영상도 이 방식으로 만듭니다.</li><li><b>어디에 쓰나:</b> 로컬 Wan 2.2의 설정(해상도, 장 수, 단계 수, cfg, 첫 그림)을 이해하고 고를 때 씁니다.</li></ol>
@@ -50,7 +49,7 @@
 
 <section id="map">
   <h2>전체 흐름 — 오늘 쌓을 순서</h2>
-  <div class="box soft"><p style="margin:0">① 잡음을 1,000단계에 걸쳐 조금씩 지운다(DDPM) → ② 영상을 작게 줄인 공간에서 지운다(잠재 영상) → ③ 글로 지우는 방향을 잡는다(CFG) → ④ 첫 그림에서 시작해 인물을 지킨다(I2V) — 세 사람 영상의 로컬 Wan 제작 설정. 0회차의 확률, 4회차의 조각과 글 화살표, 5회차의 잡음이 모두 여기서 만납니다.</p></div>
+  <div class="box soft"><p style="margin:0">① 잡음을 1,000단계에 걸쳐 조금씩 지운다(DDPM) → ② 영상을 작게 줄인 공간에서 지운다(잠재 영상) → ③ 글로 지우는 방향을 잡는다(CFG) → ④ 첫 그림에서 시작해 인물을 지킨다(I2V) — 세 사람 영상의 로컬 Wan 제작 설정. 0회차의 확률, 4회차의 조각과 글 화살표, 5회차의 잡음이 모두 여기서 만납니다. <a href="#veo">→ 실제로 만든 하루 영상(Veo) 20개</a></p></div>
   <nav class="toc box soft" aria-label="단계 목차"><b>오늘의 단계</b><ol><li><a href="#s1">잡음을 1,000단계에 걸쳐 조금씩 지운다</a></li><li><a href="#s2">영상을 작게 줄인 공간에서 지운다</a></li><li><a href="#s3">글이 있을 때와 없을 때의 차이를 키우면 글을 더 잘 따른다</a></li><li><a href="#s4">첫 그림을 주면 인물이 지켜진다 — 세 사람 영상 제작 설정</a></li></ol>
   <a href="#chars">→ 오늘의 영상 설계</a> · <a href="#code">→ 실행 코드</a> · <a href="#kg">→ 지식 색인</a></nav>
 </section>
@@ -144,6 +143,28 @@
   <div class="quiz" data-ok="목표 361장, (361 − 1) ÷ 120 = 3.0이라 3번입니다." data-hint="15 × 24 + 1 = 361."><div class="qq">확인 퀴즈 — 5B(121장, 24fps)로 15초를 만들려면 몇 번 돌려야 하나요?</div><div class="opts"><button data-ok="1">3번</button><button data-ok="0">4번</button><button data-ok="0">2번</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
 
+<section id="veo">
+  <h2>실제로 만든 영상 — 하루 트레이더 7장면 (Google Veo)</h2>
+  <div class="box soft">
+    <p style="margin-top:0">하루가 주식 화면 앞에서 보합·폭락·급등을 겪는 7장면을 회원님이 Google Veo(Flow)로 만든 영상입니다. 한 장면을 여러 번 뽑은 후보까지 모두 20개, 원래 1280×720·24fps·8초입니다. 페이지에는 가로 640픽셀로 줄여 소리 없이 실었습니다.</p>
+    <p style="margin-bottom:0">오른쪽 아래의 Veo 표시는 AI로 만든 영상임을 알리는 표시라 지우지 않았습니다. 시아·모아 버전은 이 영상의 첫 장면에서 인물만 바꿔 로컬 Wan 2.2로 만들 예정입니다(아래 제작표).</p>
+  </div>
+  <h3>보합(회색 차트, 졸림) · 후보 3개</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s1_sideways_2qbn1.mp4" poster="../../video/veo/haru_s1_sideways_2qbn1.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 1</div></div><div class="clip"><video src="../../video/veo/haru_s1_sideways_j1xf2.mp4" poster="../../video/veo/haru_s1_sideways_j1xf2.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 2</div></div><div class="clip"><video src="../../video/veo/haru_s1_sideways_q1ugi.mp4" poster="../../video/veo/haru_s1_sideways_q1ugi.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 3</div></div></div>
+  <h3>폭락("CRASH! SELL", 비명) · 후보 5개</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s2_crash_bb4k1.mp4" poster="../../video/veo/haru_s2_crash_bb4k1.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 1</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_l9cuc.mp4" poster="../../video/veo/haru_s2_crash_l9cuc.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 2</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_qcepl.mp4" poster="../../video/veo/haru_s2_crash_qcepl.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 3</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_sn0qu.mp4" poster="../../video/veo/haru_s2_crash_sn0qu.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 4</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_y4r32.mp4" poster="../../video/veo/haru_s2_crash_y4r32.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 5</div></div></div>
+  <h3>폭락 후 울먹임(빨간 차트) · 후보 2개</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s3_sad_fatb4.mp4" poster="../../video/veo/haru_s3_sad_fatb4.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 1</div></div><div class="clip"><video src="../../video/veo/haru_s3_sad_llv4i.mp4" poster="../../video/veo/haru_s3_sad_llv4i.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 2</div></div></div>
+  <h3>급등("MARKET SOARS", 환호) · 후보 3개</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s4_soars_8js3t.mp4" poster="../../video/veo/haru_s4_soars_8js3t.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 1</div></div><div class="clip"><video src="../../video/veo/haru_s4_soars_btxoj.mp4" poster="../../video/veo/haru_s4_soars_btxoj.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 2</div></div><div class="clip"><video src="../../video/veo/haru_s4_soars_nqvsx.mp4" poster="../../video/veo/haru_s4_soars_nqvsx.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 3</div></div></div>
+  <h3>파란 화면 앞에서 울기 · 후보 4개</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s5_bluecry_4ljrr.mp4" poster="../../video/veo/haru_s5_bluecry_4ljrr.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 1</div></div><div class="clip"><video src="../../video/veo/haru_s5_bluecry_4m3ia.mp4" poster="../../video/veo/haru_s5_bluecry_4m3ia.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 2</div></div><div class="clip"><video src="../../video/veo/haru_s5_bluecry_4qob2.mp4" poster="../../video/veo/haru_s5_bluecry_4qob2.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 3</div></div><div class="clip"><video src="../../video/veo/haru_s5_bluecry_dvcn1.mp4" poster="../../video/veo/haru_s5_bluecry_dvcn1.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 4</div></div></div>
+  <h3>폭락 와이드샷(고양이 귀 헤드셋) · 후보 2개</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s6_wide_602rr.mp4" poster="../../video/veo/haru_s6_wide_602rr.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 1</div></div><div class="clip"><video src="../../video/veo/haru_s6_wide_aceis.mp4" poster="../../video/veo/haru_s6_wide_aceis.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 2</div></div></div>
+  <h3>초록 차트 앞에서 기뻐하기 · 후보 1개</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s7_green_iosst.mp4" poster="../../video/veo/haru_s7_green_iosst.jpg" controls muted loop playsinline preload="none"></video><div class="cap">후보 1</div></div></div>
+  <h3>이 회차의 원리로 다시 보기</h3>
+  <ol class="three">
+    <li><b>같은 프롬프트, 거의 같은 결과:</b> 폭락 비명 후보 5개는 구도와 표정이 거의 같습니다. 같은 문장으로 다시 뽑으면 잡음이 달라도 큰 모양은 비슷하게 나옵니다(단계 1: 큰 모양이 먼저 정해짐).</li>
+    <li><b>장면마다 조금씩 흐르는 인물:</b> 번 두 개가 포니테일로 바뀌거나 후드 색이 검정·보라·회색으로 달라집니다. 글만으로는 인물이 흔들린다는 단계 4의 내용이 실제로 보입니다. 시아·모아 버전은 첫 그림을 고정하는 I2V로 만드는 까닭입니다.</li>
+    <li><b>화면 속 작은 글자:</b> 큰 글자("CRASH!", "SUCCESS")는 읽히지만 작은 숫자와 문장은 뭉개졌습니다. 4회차의 판단 상자처럼 로컬 제작에서는 화면을 도형으로만 두고 글자는 편집에서 자막으로 올립니다.</li>
+  </ol>
+  <p class="note">생성 도구: Google Veo(Flow) · 만든 날 2026-02-20 · 캐릭터 하루 © 안상선. 영상 아래 '후보' 번호는 이 페이지에서 붙인 순서입니다.</p>
+</section>
+
 <section id="chars">
   <h2>오늘의 영상 설계 — 하루·시아·모아</h2>
   <p>오늘 정한 것은 세 사람 영상의 <b>로컬 Wan 2.2 제작 설정</b>입니다. 지금까지 정한 값을 한곳에 모았습니다.</p>
@@ -155,7 +176,7 @@
 <tr><td>검수</td><td>움직임 픽셀 비율(2회차), 동작 확률(3회차), 가장자리 깜빡임 2% 이하</td><td>2·3회차</td></tr></table></div>
 <h3>트레이더 7장면 제작표</h3>
 <div class="scroll"><table class="t"><tr><th>장면</th><th>하루</th><th>시아</th><th>모아</th></tr>
-<tr><td>보합(회색 차트, 졸림)</td><td>Veo 완료</td><td colspan="2" rowspan="7" style="vertical-align:middle;text-align:center"><span class="badge plan">로컬 Wan 제작 예정</span><br><span class="note">하루 영상 첫 장면 → Qwen 2.1로 인물만 바꾼 첫 그림 → Wan 14B I2V<br>화면 글자는 빼고 편집에서 자막으로</span></td></tr>
+<tr><td>보합(회색 차트, 졸림)</td><td><a href="#veo">Veo 완료</a></td><td colspan="2" rowspan="7" style="vertical-align:middle;text-align:center"><span class="badge plan">로컬 Wan 제작 예정</span><br><span class="note">하루 영상 첫 장면 → Qwen 2.1로 인물만 바꾼 첫 그림 → Wan 14B I2V<br>화면 글자는 빼고 편집에서 자막으로</span></td></tr>
 <tr><td>폭락(비명)</td><td>Veo 완료</td></tr><tr><td>폭락 후 울먹임</td><td>Veo 완료</td></tr><tr><td>급등(환호)</td><td>Veo 완료</td></tr>
 <tr><td>파란 화면 앞 울기</td><td>Veo 완료</td></tr><tr><td>폭락 와이드샷</td><td>Veo 완료</td></tr><tr><td>초록 차트 기쁨</td><td>Veo 완료</td></tr></table></div>
 <p class="note">모아는 큰 헤드셋 대신 작은 이어폰(머리띠·왼쪽 귀 리본이 보이도록), 시아·모아는 각자 평소 옷. 기록: characters/motion_design.json의 wan.</p>

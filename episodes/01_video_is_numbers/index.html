@@ -9,6 +9,7 @@
 <meta property="og:title" content="1회차 · 영상은 숫자다">
 <meta property="og:description" content="픽셀의 RGB, fps, 영상 한 편의 원래 크기, 바뀐 부분만 저장하는 코덱의 원리를 직접 계산해 봅니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep01.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
 </head>
@@ -23,9 +24,7 @@
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep01)</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep01.webp" alt="빛나는 픽셀 화면에 손전등으로 빨강·초록·파랑 빛을 비추는 시아와, 주판을 튕기며 놀란 주판봇 (치비 표지, GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three"><li><b>무엇을:</b> 영상이 실제로 어떤 숫자로 이루어졌는지(색 세 개, 초당 장 수, 가로·세로 크기)를 하나씩 셉니다.</li><li><b>왜 알아야 하나:</b> 영상 생성 모델이 왜 무겁고 느린지, 왜 해상도와 길이를 줄여서 시험하는지가 이 숫자에서 나옵니다.</li><li><b>어디에 쓰나:</b> 영상 생성 도구의 해상도·fps·길이를 고를 때, 그리고 결과 파일을 압축할 때 씁니다.</li></ol>
@@ -143,6 +142,7 @@
   <p class="limit"><b>주의할 점:</b> 실제 코덱(H.264 등)은 블록을 통째로 바꾸지 않고 '어디서 옮겨 왔는지'(움직임 벡터)까지 저장해 훨씬 효율적입니다. 여기서는 가장 단순한 형태만 보였습니다.</p>
   <div class="quiz" data-ok="4 + 188 × 0.2 = 4 + 37.6 = 41.6장 분량입니다." data-hint="188에 0.2를 곱해 4를 더합니다."><div class="qq">확인 퀴즈 — 키프레임 4장, 나머지 188장의 20%가 바뀌면 저장량은 몇 장 분량인가요?</div><div class="opts"><button data-ok="0">22.8장</button><button data-ok="1">41.6장</button><button data-ok="0">192장</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
+
 
 <section id="chars">
   <h2>오늘의 영상 설계 — 하루·시아·모아</h2>

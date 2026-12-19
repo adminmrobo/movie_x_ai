@@ -9,6 +9,7 @@
 <meta property="og:title" content="4회차 · 어떤 영상도 알아보는 기계">
 <meta property="og:description" content="비디오 트랜스포머의 조각내기(튜블릿), 어텐션, 가리고 맞히기(VideoMAE), 글과 영상을 잇는 코사인 유사도(CLIP)를 직접 계산합니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep04.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
 </head>
@@ -23,9 +24,7 @@
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep04)</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep04.webp" alt="작은 정육면체 조각으로 나뉘어 떠 있는 영상과 조각을 잇는 빛줄기, 나침반을 든 모아와 박사 (치비 표지, GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three"><li><b>무엇을:</b> 작은 창으로 가까운 곳만 보던 3회차와 달리, 영상 전체를 조각내어 먼 조각끼리도 한 번에 비교하는 방법을 봅니다.</li><li><b>왜 알아야 하나:</b> 8회차의 영상 생성 모델(Wan 등)은 이 조각과 어텐션 위에서 돌아가고, 글(프롬프트)을 이 방법으로 영상에 연결합니다.</li><li><b>어디에 쓰나:</b> 프롬프트를 쓸 때, 해상도와 길이에 따라 생성 시간이 왜 확 늘어나는지 짐작할 때 씁니다.</li></ol>
@@ -143,6 +142,7 @@
   <p class="limit"><b>주의할 점:</b> 실제 화살표는 2개가 아니라 수백~수천 개의 숫자입니다. 여기서는 2차원으로 원리만 보였고, 글 화살표의 각도는 예시값입니다.</p>
   <div class="quiz" data-ok="1 × 0 + 0 × 1 = 0, 직각이라 상관없는 방향입니다." data-hint="같은 자리끼리 곱해 더합니다."><div class="qq">확인 퀴즈 — 두 화살표 (1, 0)과 (0, 1)의 코사인 유사도는?</div><div class="opts"><button data-ok="0">1</button><button data-ok="1">0</button><button data-ok="0">−1</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
+
 
 <section id="chars">
   <h2>오늘의 영상 설계 — 하루·시아·모아</h2>

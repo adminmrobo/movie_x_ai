@@ -9,6 +9,7 @@
 <meta property="og:title" content="3회차 · 데이터로 보기">
 <meta property="og:description" content="2D·3D 합성곱과 softmax로 손 흔들기·걷기·점프를 가르는 동작 인식의 원리를 직접 계산하고, 데이터의 양이 왜 중요한지 봅니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep03.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
 </head>
@@ -23,9 +24,7 @@
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep03)</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep03.webp" alt="손 흔들기·걷기·점프를 하는 하루 셋과, 작은 네모 돋보기 창으로 훑어보는 주판봇 (치비 표지, GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three"><li><b>무엇을:</b> 사람이 규칙을 정하는 대신, 예시를 보고 스스로 '무엇을 볼지'를 배우는 합성곱 신경망의 기본 계산을 해 봅니다.</li><li><b>왜 알아야 하나:</b> 조명이 바뀌어도 '걷는 모양'은 그대로입니다. 모양을 배우면 2회차의 규칙이 무너진 곳을 넘을 수 있습니다.</li><li><b>어디에 쓰나:</b> 동작 인식, 생성 영상의 동작 검수(손 흔들기를 시켰는데 정말 흔드는가), 8회차 생성 모델의 뼈대에 씁니다.</li></ol>
@@ -143,6 +142,7 @@
   <p class="limit"><b>주의할 점:</b> 실제 곡선의 모양은 신경망 크기, 데이터의 다양성, 학습 방법에 따라 크게 달라집니다. 여기 숫자는 예시 곡선입니다.</p>
   <div class="quiz" data-ok="두 정답률의 차이가 크면 예시를 외운 상태입니다." data-hint="두 정답률의 차이를 봅니다."><div class="qq">확인 퀴즈 — 배운 예시 99%, 처음 보는 영상 55%라면 어떤 상태인가요?</div><div class="opts"><button data-ok="0">잘 배웠다</button><button data-ok="1">예시를 외웠다</button><button data-ok="0">예시가 너무 많다</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
+
 
 <section id="chars">
   <h2>오늘의 영상 설계 — 하루·시아·모아</h2>

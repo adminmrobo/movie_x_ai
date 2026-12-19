@@ -37,6 +37,7 @@ def write(root, eps, series, version, author, cast):
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="{series}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_series.jpg">
 <link rel="stylesheet" href="assets/css/movie.css">
 </head>
 <body>
@@ -49,7 +50,7 @@ def write(root, eps, series, version, author, cast):
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px"><p class="note" style="margin:0">시리즈 표지 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_series)</p></div>
+  <figure style="margin:0 0 16px"><img src="assets/img/cover_series.webp" alt="밝은 연구실 속 작은 영화 스튜디오. 빛나는 화면 앞에서 하루·시아·모아가 손을 흔들고, 박사는 카메라, 초파리 연구원은 조명, 주판봇은 슬레이트를 든 치비 표지 (GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three">

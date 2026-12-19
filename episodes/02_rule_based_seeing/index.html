@@ -9,6 +9,7 @@
 <meta property="og:title" content="2회차 · 사람이 짠 규칙으로 보기">
 <meta property="og:description" content="프레임 차이와 문턱값, 중앙값 배경 빼기, Lucas-Kanade 광학 흐름을 직접 돌려 보고 조명 변화에 약한 규칙의 한계를 숫자로 봅니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep02.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
 </head>
@@ -23,9 +24,7 @@
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep02)</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep02.webp" alt="고정 카메라 앞을 걷는 시아, 모니터에 하얀 실루엣만 보이고, 초파리 연구원이 창밖 구름(조명 변화)을 가리키는 장면 (치비 표지, GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three"><li><b>무엇을:</b> 학습 없이 사람이 정한 규칙으로 움직임을 찾는 세 가지 방법(프레임 차이, 배경 빼기, 광학 흐름)을 직접 돌려 봅니다.</li><li><b>왜 알아야 하나:</b> CCTV 움직임 감지, 영상 압축, 사이 프레임 만들기(5회차)가 모두 이 규칙에서 출발했습니다.</li><li><b>어디에 쓰나:</b> 생성 영상의 움직임 크기를 재거나, 사이 프레임을 계산으로 채울 때 씁니다.</li></ol>
@@ -143,6 +142,7 @@
   <p class="limit"><b>주의할 점:</b> 실제 카메라는 밝기를 자동으로 맞추는 기능(노출 보정)이 있어 조명 변화가 더 복잡하게 나타납니다.</p>
   <div class="quiz" data-ok="100 × 0.25 = 25이므로 25%를 넘으면 잡힙니다." data-hint="τ ÷ 배경 밝기."><div class="qq">확인 퀴즈 — 배경 밝기 100, τ = 25일 때 배경이 움직임으로 잡히기 시작하는 조명 변화는?</div><div class="opts"><button data-ok="0">12.5% 넘게</button><button data-ok="1">25% 넘게</button><button data-ok="0">50% 넘게</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
+
 
 <section id="chars">
   <h2>오늘의 영상 설계 — 하루·시아·모아</h2>

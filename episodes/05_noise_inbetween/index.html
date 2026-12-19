@@ -9,6 +9,7 @@
 <meta property="og:title" content="5회차 · 잡음과 사이 프레임">
 <meta property="og:description" content="크로스페이드와 움직임 보간(RIFE), fps 올리기, 잡음의 크기(SNR), 확산 모델의 잡음 섞는 비율을 직접 계산합니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep05.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
 </head>
@@ -23,9 +24,7 @@
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep05)</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep05.webp" alt="진한 하루 두 명 사이에 반투명한 하루가 겹쳐 있고, 박사가 왼쪽에서 오른쪽으로 휘는 화살표를 그리는 장면 (치비 표지, GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three"><li><b>무엇을:</b> 두 장면 사이를 채우는 두 가지 방법(섞기, 움직임 따라 옮기기)과, 잡음을 재고 섞는 방법을 봅니다.</li><li><b>왜 알아야 하나:</b> 로컬 Wan 14B는 16fps로 만들고 사이 프레임을 채워 32fps로 올릴 예정입니다. 그리고 8회차의 확산 모델은 잡음을 섞는 비율에서 시작합니다.</li><li><b>어디에 쓰나:</b> 생성 영상을 부드럽게 만들 때(보간), 잡음이 얼마나 섞였는지 판단할 때 씁니다.</li></ol>
@@ -143,6 +142,7 @@
   <p class="limit"><b>주의할 점:</b> 실제 확산 모델은 그림을 픽셀 그대로가 아니라 작게 줄인 공간(잠재 공간)에서 섞습니다(8회차 단계 2).</p>
   <div class="quiz" data-ok="√0.36 = 0.6입니다. 잡음 무게는 √0.64 = 0.8입니다." data-hint="ᾱ의 제곱근입니다."><div class="qq">확인 퀴즈 — ᾱ = 0.36이면 원래 그림의 무게는?</div><div class="opts"><button data-ok="0">0.36</button><button data-ok="1">0.6</button><button data-ok="0">0.8</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
+
 
 <section id="chars">
   <h2>오늘의 영상 설계 — 하루·시아·모아</h2>

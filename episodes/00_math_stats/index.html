@@ -9,6 +9,7 @@
 <meta property="og:title" content="0회차 · 영상을 읽는 수학·통계">
 <meta property="og:description" content="영상을 시간에 따라 바뀌는 그림으로 보고, 위치 함수·두 프레임의 차이·평균과 흔들림·마르코프 확률을 직접 움직여 봅니다.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep00.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
 </head>
@@ -23,9 +24,7 @@
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep00)</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep00.webp" alt="바닥의 빛나는 원을 따라 달리는 하루와, 칠판에 그 움직임을 물결 곡선으로 따라 그리는 박사 (치비 표지, GPT 이미지로 생성)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three"><li><b>무엇을:</b> 영상을 다루는 데 필요한 수학 네 가지(시간에 따른 위치, 차이, 평균과 흔들림, 다음 장면의 확률)를 작은 숫자로 익힙니다.</li><li><b>왜 알아야 하나:</b> 1회차부터 8회차까지 나오는 모든 방법이 이 네 가지 위에 서 있습니다. 확산 모델의 잡음도 4단계의 흔들림 이야기에서 출발합니다.</li><li><b>어디에 쓰나:</b> 영상 생성 도구에서 '움직임이 크다·작다', '깜빡인다', '자연스럽다'를 숫자로 판단할 때 씁니다.</li></ol>
@@ -143,6 +142,7 @@
   <p class="limit"><b>주의할 점:</b> 동작을 정지·걷기·뛰기 셋으로만 나눴고, 확률은 예시값입니다. 실제 동작은 훨씬 많은 상태와 연속적인 자세로 이루어집니다.</p>
   <div class="quiz" data-ok="뛰기 줄 [0.0, 0.4, 0.6]의 두 번째 값입니다." data-hint="뛰기 줄에서 걷기 자리를 읽습니다."><div class="qq">확인 퀴즈 — 뛰기에서 다음에 걷기가 될 확률은 표에서 얼마인가요?</div><div class="opts"><button data-ok="0">0.0</button><button data-ok="1">0.4</button><button data-ok="0">0.6</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
+
 
 <section id="chars">
   <h2>오늘의 영상 설계 — 하루·시아·모아</h2>

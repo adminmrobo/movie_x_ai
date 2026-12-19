@@ -26,6 +26,21 @@ CAST = [("doc_front", "박사", "해설. 단계마다 질문으로 열고 해석
 
 E = html.escape
 
+def _cover_alts():
+    out = {}
+    try:
+        for line in open(os.path.join(ROOT, "specs", "gpt_jobs_covers.jsonl"), encoding="utf-8"):
+            j = json.loads(line)
+            k = j["key"].replace("cover_", "")
+            out["series" if k == "series" else int(k[2:])] = j["alt"] + " (치비 표지, GPT 이미지로 생성)"
+    except FileNotFoundError:
+        pass
+    out[1] = "빛나는 픽셀 화면에 손전등으로 빨강·초록·파랑 빛을 비추는 시아와, 주판을 튕기며 놀란 주판봇 (치비 표지, GPT 이미지로 생성)"
+    out[5] = "진한 하루 두 명 사이에 반투명한 하루가 겹쳐 있고, 박사가 왼쪽에서 오른쪽으로 휘는 화살표를 그리는 장면 (치비 표지, GPT 이미지로 생성)"
+    return out
+
+COVER_ALT = _cover_alts()
+
 
 def talk(lines, up="../../"):
     out = ['<div class="talk">']
@@ -193,6 +208,7 @@ def page(ep):
 <meta property="og:title" content="{n}회차 · {title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep{n:02d}.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style>{css}</style>
 </head>
@@ -207,9 +223,7 @@ def page(ep):
 </header>
 
 <section>
-  <div class="box soft" style="text-align:center;padding:40px 20px">
-    <p class="note" style="margin:0">표지 그림 준비 중 — 치비 화풍(요청문: specs/gpt_jobs_covers.jsonl · cover_ep{n:02d})</p>
-  </div>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep{n:02d}.webp" alt="{calt}" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>처음 오신 분께 — 세 줄 요약</h3>
     <ol class="three">{three}</ol>
@@ -234,6 +248,7 @@ def page(ep):
   <a href="#chars">→ 오늘의 영상 설계</a> · <a href="#code">→ 실행 코드</a> · <a href="#kg">→ 지식 색인</a></nav>
 </section>
 {steps}
+{extra}
 {tail}
 {kg}
 <footer>
@@ -247,7 +262,7 @@ def page(ep):
 </html>
 """.format(n=n, title=ep["title"], series=SERIES, desc=E(ep["desc"]), css=ep.get("css", ""), prev=prev, nxt=nxt, sub=ep["sub"],
            author=AUTHOR, version=VERSION, base=ep["base"], badges=badges, three=three, abbr=ep["abbr"], cast=cast,
-           intro=talk(ep["intro"]), map=ep["map"], toc=toc, steps=steps, tail=tail(ep), kg=kg_block(ep))
+           intro=talk(ep["intro"]), map=ep["map"], toc=toc, steps=steps, extra=ep.get("extra", ""), tail=tail(ep), kg=kg_block(ep), calt=E(COVER_ALT.get(n, "")))
 
 
 EPS = []
