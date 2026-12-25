@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A machine that sees video, a machine that makes video (movie_x_ai)</title>
+<meta name="description" content="A nine-episode series explaining how machines recognize video, from rule-based methods to deep learning, then reversing that arrow to follow how video is generated. The final goal: videos of Haru, Sia, and Moa moving.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="A Machine That Sees Video, A Machine That Makes Video">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_series.jpg">
+<link rel="stylesheet" href="assets/css/movie.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="A machine that sees video, a machine that makes video (movie_x_ai)">
+<meta name="dc.title" content="A machine that sees video, a machine that makes video (movie_x_ai)">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="A machine that sees video, a machine that makes video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb">ahnboat.xyz Lab · Characters × AI video edition</div>
+  <h1>A Machine That Sees Video, A Machine That Makes Video</h1>
+  <p class="sub">Run the process of recognizing video in reverse, and you can make video.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19)</p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="assets/img/cover_series.webp" alt="A small film studio inside a bright lab. In front of a glowing screen, Haru, Sia, and Moa wave their hands; the Doctor holds the camera, the Fruit Fly Researcher the lights, and AbaBot a clapperboard, in a chibi cover image (generated with GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>For first-time readers: three-line summary</h3>
+    <ol class="three">
+      <li><b>What:</b> First learn how machines recognize video (rule-based → deep learning), then reverse that arrow and follow how video is made (rule-based animation → GAN → diffusion model).</li>
+      <li><b>Why know this:</b> to know what to write into a video generation tool, and why results flicker or faces change, you need to understand these principles.</li>
+      <li><b>Where it's used:</b> the final goal is to make, directly on a local computer (Wan 2.2), videos of the lab characters <b>Haru, Sia, and Moa moving</b>.</li>
+    </ol>
+  </div>
+  <div class="box plan"><span class="badge plan">Local Wan production planned</span>
+    <p style="margin:6px 0 0">The actual generated videos for episodes 7 and 8 are planned to be made with local Wan 2.2 (RTX 5060 Ti 16GB). For now we publish principle experiments and code-made videos first, and will add the generated results to the same places when they are ready. Work tools: <a href="https://github.com/adminmrobo/movie_x_ai/tree/main/tools/wan">tools/wan</a></p></div>
+</section>
+
+<section>
+  <h2>Overall flow — the order from episode 0 to episode 8</h2>
+  <div class="scroll"><table class="t">
+    <tr><th>Section</th><th>Episode</th><th>Why it connects</th></tr>
+    <tr><td>Preparation</td><td>0 · 1</td><td>The math for reading video as numbers, and what video actually is as numbers</td></tr>
+    <tr><td>Recognition</td><td>2 · 3 · 4</td><td>Hand-written rules were blocked by lighting and shadows, so we learn from data, and use patches and attention to see more broadly</td></tr>
+    <tr><td>Reversing the arrow</td><td>5</td><td>Between frames and noise — the bridge connecting recognition and generation</td></tr>
+    <tr><td>Generation</td><td>6 · 7 · 8</td><td>Rule-based animation took much labor, so we move to neural networks, and to diffusion models to reduce flicker</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Episode</h2>
+  <div class="ep-grid"><a class="card" href="episodes/00_math_stats/index.html"><span class="n">Episode 0 · Recognition</span><b>The math and statistics for reading video</b><span class="note">Position over time, differences, averages and fluctuation, probabilities of the next scene</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/01_video_is_numbers/index.html"><span class="n">Episode 1 · Recognition</span><b>Video is numbers</b><span class="note">Pixels and colors, fps, the size of a whole video, the codec that stores only what changed</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/02_rule_based_seeing/index.html"><span class="n">Episode 2 · Recognition</span><b>Seeing with hand-written rules</b><span class="note">Frame differences, background subtraction, optical flow, the limits of rules</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/03_learning_to_see/index.html"><span class="n">Episode 3 · Recognition</span><b>Seeing with data</b><span class="note">Convolution, 3D convolution, motion classification, how much data is needed</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/04_video_transformer/index.html"><span class="n">Episode 4 · Recognition</span><b>A machine that recognizes any video</b><span class="note">Patching, attention, mask-and-predict, linking text and video</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/05_noise_inbetween/index.html"><span class="n">Episode 5 · Generation</span><b>Noise and in-between frames</b><span class="note">Blending and ghosts, filling along motion, measuring noise, the ratio for mixing noise</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/06_rule_based_motion/index.html"><span class="n">Episode 6 · Generation</span><b>Moving with rules</b><span class="note">Keyframes, easing, skeleton and joints, the motion character of the three people</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/07_neural_motion/index.html"><span class="n">Episode 7 · Generation</span><b>Moving with neural networks</b><span class="note">GAN, separating content and motion, walking through latent space · local Wan planned</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span><span class="badge plan">Local Wan production planned</span></p></a><a class="card" href="episodes/08_diffusion_video/index.html"><span class="n">Episode 8 · Generation</span><b>From noise to video</b><span class="note">Removing noise, removing noise step by step, steering with text, starting from the first frame · local Wan planned</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span><span class="badge plan">Local Wan production planned</span></p></a></div>
+</section>
+
+<section>
+  <h2>What each episode contains</h2>
+  <div class="cast">
+    <div class="who"><b>Diagram</b>The order of stacking and the principle, as a picture</div>
+    <div class="who"><b>Hands-on experiment</b>Change the numbers with the sliders and the results update right away</div>
+    <div class="who"><b>Chart</b>Experiment results as numbers and graphs</div>
+    <div class="who"><b>Real video</b>A video generated by code via tools/make_videos.py</div>
+    <div class="who"><b>Closing section</b>Run code · terms · where the analogy breaks · educator tips · knowledge index</div>
+  </div>
+</section>
+
+<section>
+  <h2>Lab crew</h2>
+  <div class="cast"><div class="who"><img src="assets/chars/doc_front.webp" alt="Doctor"><b>Doctor</b> Explanation. Each step opens with a question and closes with interpretation.</div><div class="who"><img src="assets/chars/asst_smile.webp" alt="Assistant Haru"><b>Assistant Haru</b> Asks on the reader's behalf inside formula boxes. The first protagonist of the video.</div><div class="who"><img src="assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><b>Fruit Fly Researcher</b> Doubts the principle first and proposes experiments.</div><div class="who"><img src="assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> Rushes to the result and often gets it wrong.</div><div class="who"><img src="assets/chars/sia_smile.webp" alt="Intern Sia"><b>Intern Sia</b> Reads the numbers calmly.</div><div class="who"><img src="assets/chars/moa_smile.webp" alt="Intern Moa"><b>Intern Moa</b> Slow but meticulous in checking results.</div></div>
+</section>
+
+<section>
+  <h2>Keep reading</h2>
+  <ul>
+    <li><a href="https://adminmrobo.github.io/voice_x_ai/">A machine that hears sound, a machine that makes sound (voice_x_ai)</a> — the same format, for sound. Haru, Sia, and Moa's voices</li>
+    <li><a href="https://adminmrobo.github.io/motion_ai_series_lab/">Generative AI series lab</a> — motion AI, animation generation, one picture inside the GPU</li>
+    <li><a href="https://adminmrobo.github.io/inference_engineering_study/">Inference study book</a> — how to run models fast and cheaply (Week 8: video input and output)</li>
+    <li><a href="https://ahnboat.xyz">ahnboat.xyz</a></li>
+  </ul>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션", "en": "attention"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "llm", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.", "en": "A computation that sets weights by how well queries and keys match, then takes a weighted average of the values with those weights."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/attention-mechanism", "type": "Topic", "label": {"ko": "어텐션 메커니즘", "en": "Attention mechanism"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/attention", "p": "lab:broader", "o": "lab:topic/attention-mechanism", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/10","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:method/gan"},{"@id":"lab:concept/attention"},{"@id":"lab:concept/token"},{"@id":"lab:concept/vector-2d"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/attention","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션","@language":"ko"},{"@value":"attention","@language":"en"}],"skos:definition":[{"@value":"질의와 키의 맞음 정도로 가중치를 정해 값들을 가중 평균하는 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/attention-mechanism"}],"skos:broader":[{"@id":"lab:topic/attention-mechanism"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/attention-mechanism","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"어텐션 메커니즘","@language":"ko"},{"@value":"Attention mechanism","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "A machine that sees video, a machine that makes video (movie_x_ai)", "number": "10", "series": "A machine that sees video, a machine that makes video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:method/gan", "lab:concept/attention", "lab:concept/token", "lab:concept/vector-2d"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai). 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai). 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><p>A machine that sees video, a machine that makes video (movie_x_ai) · v0.1 (2026-12-19) · Text · Ahn Sangsun (CEO, M-Robo Inc.) · Lab character art © Ahn Sangsun</p></footer>
+</div>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

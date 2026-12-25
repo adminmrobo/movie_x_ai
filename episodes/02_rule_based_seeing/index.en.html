@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 2 · Seeing with human-made rules — A Machine That Sees Video, A Machine That Makes Video</title>
+<meta name="description" content="Run frame differencing with a threshold, median background subtraction, and Lucas-Kanade optical flow yourself, and see with numbers where rule-based methods fail under lighting changes.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Episode 2 · Seeing with human-made rules">
+<meta property="og:description" content="Run frame differencing with a threshold, median background subtraction, and Lucas-Kanade optical flow yourself, and see with numbers where rule-based methods fail under lighting changes.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep02.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 2 · Seeing with human-made rules — A Machine That Sees Video, A Machine That Makes Video">
+<meta name="dc.title" content="Episode 2 · Seeing with human-made rules — A Machine That Sees Video, A Machine That Makes Video">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="A machine that sees video, a machine that makes video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">A Machine That Sees Video, A Machine That Makes Video</a> · Episode 2 · <a href="../01_video_is_numbers/index.html">← Episode 1</a> · <a href="../03_learning_to_see/index.html">Episode 3 →</a></div>
+  <h1>Seeing with human-written rules</h1>
+  <p class="sub">Finding changed pixels, background subtraction, optical flow. Using only rules people set, we find 'what moved where', and check how those rules break when the lighting changes.</p>
+  <p class="by">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19) · References: Horn & Schunck (1981), Lucas & Kanade (1981), background subtraction (median filter)</p>
+  <p><span class="badge">Episode 2</span><span class="badge live">Draft published</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep02.webp" alt="A fixed camera with Sia walking in front; the monitor shows only a white silhouette; the Fruit Fly Researcher points at clouds outside the window (lighting change). (Chibi cover, generated with GPT image.)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>For first-time readers: three-line summary</h3>
+    <ol class="three"><li><b>What:</b> Run three ways of finding motion using rules people define without any learning (frame differencing, background subtraction, optical flow).</li><li><b>Why learn this:</b> CCTV motion detection, video compression, and in-between frame generation (episode 5) all start from these rules.</li><li><b>Where it's used:</b> Measuring the amount of motion in generated video, or filling in in-between frames by computation.</li></ol>
+    <details><summary>Glossary of terms and abbreviations on this page</summary><p style="margin:0">Threshold τ (tau, the criterion: changes larger than this count as motion) · median (the middle value when lined up) · optical flow (arrows showing where each pixel moved) · Iₓ (how much brightness changes moving sideways) · Iₜ (how much brightness changes over time)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Characters</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><b>Doctor</b> Explanation. Each step opens with a question and closes with interpretation.</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Assistant Haru"><b>Assistant Haru</b> Asks on the reader's behalf inside formula boxes. The first protagonist of the video.</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><b>Fruit Fly Researcher</b> Doubts the principle first and proposes experiments.</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> Rushes to the result and often gets it wrong.</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Intern Sia"><b>Intern Sia</b> Reads the numbers calmly.</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Intern Moa"><b>Intern Moa</b> Slow but meticulous in checking results.</div></div>
+</section>
+
+<section id="why">
+  <h2>Today's task</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> In episode 1 we counted the 'changed blocks'. Today we go one step further and use rules to find what moved and where it went.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The changed spots are the moved spots, aren't they? That's simple.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> I said that a lighting change alters the whole frame. So did the whole frame move?</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> Today let me test it with a video of me walking.</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Overall flow: what we'll build today</h2>
+  <div class="box soft"><p style="margin:0">① Split changed pixels with a threshold → ② estimate the background and subtract it → ③ assume brightness stays the same and compute 'where' each pixel went as arrows (optical flow) → ④ when lighting changes, all three rules break. This limit is why we learn from data in episode 3.</p></div>
+  <nav class="toc box soft" aria-label="Step table of contents"><b>Today's steps</b><ol><li><a href="#s1">Only strongly changed pixels count as motion</a></li><li><a href="#s2">Subtract a background estimate and the object remains whole</a></li><li><a href="#s3">If brightness stays the same, the shift gives 'where it went'</a></li><li><a href="#s4">A small lighting change turns the whole frame into motion</a></li></ol>
+  <a href="#chars">→ Today's video design</a> · <a href="#code">→ Run the code</a> · <a href="#kg">→ Knowledge index</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Frame differencing</span>
+  <h2>Only strongly changed pixels count as motion</h2>
+  <p>The Doctor asks: "Can we paint only the moving parts white in the video of Sia walking?" Add a <b>threshold</b> to the episode 0 difference, and you can.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> Every image has a little noise, so even still areas have a nonzero difference.</p><p><b>Where it breaks if you do it naively:</b> If any difference counts as motion, the whole frame flickers with motion.</p><p><b>In plain terms:</b> Count a pixel as moving only when the difference exceeds the threshold τ. Choose τ bigger than noise and smaller than real motion.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How is the threshold decided?</p></div><p class="note" style="margin:0">In school math: an inequality</p><div class="eq">Motion = |current brightness − previous brightness| > τ</div><table><tr><td>τ</td><td>The threshold. A change larger than this counts as motion.</td></tr><tr><td>Noise</td><td>Flicker in still areas. Here about ±10.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>With τ = 25, a pixel Sia's head passes through: 120 → 160, difference 40 > 25 → <b>motion</b>.</p><p>A wall pixel flickers with noise: 200 → 210, difference 10 < 25 → <b>still</b>.</p><p>If noise flickers the other way (190 → 210), the difference is 20. If τ is set below 20, the wall gets counted as motion too.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">The threshold must be bigger than twice the width of the noise flicker.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> in a quiet room you hear whispers, but in a noisy room you only pick up speech above a certain loudness.</div><div><b>In video work</b> to score 'the motion is too small' in generated video numerically, we use the fraction of pixels above the threshold.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> What happens if I set τ very low?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> It catches even tiny motions, so it should be more accurate.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> It'll catch noise too. Lower the threshold and see how white the background gets.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> With noise at 6, lowering τ to 10 counts over 20% of the background as motion.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Experiment — threshold and noise</h4><canvas id="c1" width="640" height="200"></canvas><div class="ctl"><label>Threshold τ <input type="range" id="th1" min="2" max="80" step="1" value="25"><output for="th1"></output></label><label>Noise level <input type="range" id="nz1" min="0" max="20" step="1" value="6"><output for="nz1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Left: previous frame. Middle: current frame (the circle moves right). Right: pixels counted as motion (white).</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>If τ is too low, noise counts as motion; if too high, real motion is missed.</li><li>Also, in a region of uniform color the circle's motion produces no difference, so only the edges are caught.</li><li>So to get 'what moved' as a whole, you have to estimate the background (step 2).</li></ol>
+  
+  
+  
+  <p class="limit"><b>Caution:</b> We assumed noise is spread evenly across each scene. Dark areas have more noise, so one τ can't handle the whole frame well.</p>
+  <div class="quiz" data-ok="차이 25는 30보다 작으므로 정지로 봅니다." data-hint="차이를 구해 τ와 비교합니다."><div class="qq">Quiz — with τ = 30, which pixel changing from 90 → 115 counts as motion?</div><div class="opts"><button data-ok="0">Motion</button><button data-ok="1">Stop</button><button data-ok="0">Cannot tell</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Background subtraction</span>
+  <h2>Subtract a background estimate and the object remains whole</h2>
+  <p>This time assume a fixed camera. If we know the <b>background</b> when no one passes, we can subtract it from the current frame and obtain the whole person's shape.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> Step 1 only catches the object's edges, compared with the previous frame.</p><p><b>Where it breaks if you do it naively:</b> If the background is one frame, anyone passing by at that moment gets baked into the background.</p><p><b>In plain terms:</b> Collect the brightness at each position across many frames and use the middle value (median) as the background. Briefly passing objects can't change the median.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Isn't the middle value better than the average, then?</p></div><p class="note" style="margin:0">In school math terms: average vs. median</p><div class="eq">Background = median of the N brightness values at the same pixel</div><table><tr><td>Median</td><td>The middle value after sorting. With 9 values, the 5th.</td></tr><tr><td>Average</td><td>Add them all and divide by the count.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>Wall pixels across 9 frames: [100, 101, 99, 100, 230, 231, 100, 98, 102]. Sia walked through in frames 5 and 6 (230, 231).</p><p>Average: sum 1161 ÷ 9 = <b>129</b>. Sia's pass brightened it by 29.</p><p>Median: sorted it's 98, 99, 100, 100, <b>100</b>, 101, 102, 230, 231 → middle value <b>100</b>. The true wall brightness.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Even with two outliers, the middle value doesn't budge!</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> if only one basketball player joins a class, the average height goes up, but the middle student's height stays about the same.</div><div><b>In video work</b> the feature that erases passers-by in video editing and keeps only the empty street is exactly this median background.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> What happens if Sia stands still in the same spot for 5 of the 9 frames?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The median is sturdy, so the wall should still come out, right?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> If it's more than half, the middle value will probably switch. Let's increase the number of frames.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> From frame 5 on, the median turns into my brightness. I've become the background.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Experiment — average background vs. median background</h4><canvas id="c2" width="640" height="210"></canvas><div class="ctl"><label>Frames Sia stays in place <input type="range" id="ob2" min="0" max="9" step="1" value="2" data-unit="장"><output for="ob2"></output></label></div><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">Same-pixel wall values across 9 frames. Gray bars: wall (~100). Pink bars: Sia (~230).</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>If the object appears in fewer than half the frames, the median protects the background.</li><li>The average gets pulled off by a single passing object.</li><li>But an object that lingers, or lighting that slowly changes, gets past the median too.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_detect.mp4" poster="../../video/ep02_detect.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Left: original scene. Middle: frame difference (Step 1). Right: background subtraction (Step 2). Lighting briefly brightens mid-way.</div></div></div>
+  
+  
+  <p class="limit"><b>Caveat:</b> if the camera moves, the background itself changes every frame, so this method can't be used as-is.</p>
+  <div class="quiz" data-ok="줄 세우면 49, 50, 51, 52, 200 → 가운데 51입니다." data-hint="크기순으로 줄 세웁니다."><div class="qq">Quiz — what is the median of [50, 52, 200, 51, 49]?</div><div class="opts"><button data-ok="0">50</button><button data-ok="1">51</button><button data-ok="0">80.4</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Optical flow</span>
+  <h2>If you assume brightness stays the same and only position changes, you get 'where to'</h2>
+  <p>The Fruit Fly Researcher asks: "I get that it moved, but how many pixels to the right?" The method for this is <b>optical flow</b>, which records the direction and distance each pixel moved as arrows.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> Steps 1 and 2 only tell you 'moved / didn't move'. Building an in-between frame requires 'how much and where'.</p><p><b>Where the naive approach breaks:</b> matching each same-colored point one by one makes mistakes wherever many similar colors appear.</p><p><b>In plain terms:</b> assume that a point's brightness stays the same even as the object moves. Then the distance moved can be computed from how steeply brightness slopes sideways and how much it changed over time.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do two brightness values give you a distance?</p></div><p class="note" style="margin:0">In school math terms: a linear equation</p><div class="eq">Iₓ × u + Iₜ = 0  →  u = −Iₜ ÷ Iₓ</div><table><tr><td>Iₓ</td><td>How much brightness changes per 1-pixel step to the right.</td></tr><tr><td>Iₜ</td><td>How much the brightness at the same spot changed one frame later.</td></tr><tr><td>u</td><td>Distance moved to the right, in pixels.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>The brightness has a slope that drops 10 per pixel going right (Iₓ = −10). The slope stays the same; it just moves.</p><p>One frame later, the same spot is 20 brighter (Iₜ = +20). That means the brighter (left) part has moved into this spot.</p><p>u = −Iₜ ÷ Iₓ = −20 ÷ (−10) = <b>2 pixels</b>. The slope moved 2 pixels to the right.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So the steeper the brightness slope, the smaller the Iₜ for the same movement.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> in a dark room, watching how far the edge of a flashlight beam has moved across the wall tells you how far your hand moved.</div><div><b>In video work</b> the in-between frame creation in Episode 5 (RIFE and similar) redraws pixels by moving them along the optical flow.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> Does this calculation still hold if it actually moved 6 pixels?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> There's a formula, so it should work for any number of pixels, right?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> This formula assumes the motion is 'small'. Let's increase the distance moved.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b> When the slope is 4 pixels wide, 1 pixel is nearly right, but at 6 pixels the calculation comes out smaller than reality.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Experiment — shifting a brightness slope and computing the distance</h4><canvas id="c3" width="640" height="220"></canvas><div class="ctl"><label>Actual distance moved <input type="range" id="sh3" min="0" max="10" step="0.5" value="2" data-unit="픽셀"><output for="sh3"></output></label><label>Slope width <input type="range" id="ew3" min="1" max="10" step="0.5" value="4" data-unit="픽셀"><output for="ew3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Gray is the previous scene, teal is the current brightness. u was computed from every point in the window (Lucas-Kanade, 1D version).</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>When the movement is smaller than the slope width, the calculation is almost exactly right.</li><li>When the movement is large, the 'it moved only a little' assumption breaks and the result is wrong. That's why real tools shrink the image to make large motion small before computing.</li><li>Where the color is uniform (Iₓ = 0), it can't be computed at all. Movement on a plain white wall is invisible.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_flow.mp4" poster="../../video/ep02_flow.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Optical flow (orange arrows) drawn over a slowly rotating pattern. The center barely moves; the arrows get longer toward the edges.</div></div></div>
+  
+  
+  <p class="limit"><b>Caveat:</b> the constant-brightness assumption breaks when lighting changes or shadows pass (Step 4). In real 2D, Iᵧ must be solved together too.</p>
+  <div class="quiz" data-ok="u = −15 ÷ (−5) = 3픽셀입니다." data-hint="u = −Iₜ ÷ Iₓ."><div class="qq">Quiz — if Iₓ = −5 and Iₜ = +15, what is u?</div><div class="opts"><button data-ok="0">−3 pixels</button><button data-ok="1">3 pixels</button><button data-ok="0">75 pixels</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Limits of the rules</span>
+  <h2>Even a slight lighting change makes the whole frame look like motion</h2>
+  <p>Moa says anxiously: "A cloud passed and the room got a bit brighter, and the whole frame lit up as motion." All three rules assume 'brightness change = motion'.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> in real video, lighting, shadows, and camera shake happen all the time.</p><p><b>Where the naive approach breaks:</b> raising τ avoids lighting changes but also misses real motion.</p><p><b>In plain terms:</b> instead of humans adding a rule for each case, let the system look at many examples and learn for itself what 'motion' looks like (Episode 3).</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How much brightening makes the whole background count as motion?</p></div><p class="note" style="margin:0">In school math terms: ratios and inequalities</p><div class="eq">Background change = background brightness × brightening ratio  >  τ ?</div><table><tr><td>Background brightness</td><td>Here it's 200.</td></tr><tr><td>τ</td><td>The same 25 as Step 1.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>12% brighter: 200 × 0.12 = 24 < 25 → 겨우 정지로 남습니다.</p><p>15% brighter: 200 × 0.15 = <b>30 > 25</b> → the whole background is counted as motion.</p><p>To keep τ = 25, a background of brightness 200 must not brighten by more than 12.5%. 25 ÷ 200 = 0.125.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So brighter backgrounds are more vulnerable to lighting changes.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> it's like the motion-sensor light coming on the moment you flip the room light on.</div><div><b>In video work</b> 'flicker' in generated video is the lighting shifting from scene to scene. A rule-based motion check reads the whole frame as motion.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> If I raise τ to 40, does that solve the problem?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Then lighting doesn't get picked up, so it's solved, right?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> Real motions with a difference below 40 will vanish too. Let's look at both together.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> At τ 40 it holds up to 20% brightening, but my head in Step 1 (difference 40) is right on the edge.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Experiment — lighting change and the threshold</h4><canvas id="c4" width="640" height="170"></canvas><div class="ctl"><label>Lighting change <input type="range" id="li4" min="0" max="30" step="1" value="12" data-unit="%"><output for="li4"></output></label><label>Threshold τ <input type="range" id="ta4" min="5" max="60" step="1" value="25"><output for="ta4"></output></label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Three backgrounds at different brightness (80, 140, 200) and a moving object (difference 40), shown together.</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>The brighter the area, the larger the difference the same percentage of lighting change creates.</li><li>No matter which τ you choose, it's hard to 'ignore lighting and catch motion' everywhere at once.</li><li>To get past this limit, Episode 3 learns 'what motion looks like' from example data.</li></ol>
+  
+  <div class="ai-judge"><h4>Can we use the AI result as-is? — Motion score for generated video</h4><p>We measured the 'amount of motion' in generated video by frame difference and got a very high number. Can we conclude the movement is large?</p><details><summary>Answer</summary><p style="margin:0">Not yet. Frame difference also rises when the whole scene flickers or the lighting wobbles. Check the difference at the edge of the frame (background) as well, and if the background is also large, suspect flicker first.</p></details></div>
+  
+  <p class="limit"><b>Caveat:</b> real cameras have automatic brightness correction (exposure compensation), so lighting changes show up in more complicated ways.</p>
+  <div class="quiz" data-ok="100 × 0.25 = 25이므로 25%를 넘으면 잡힙니다." data-hint="τ ÷ 배경 밝기."><div class="qq">Quiz — with background brightness 100 and τ = 25, how much lighting change makes the background start to count as motion?</div><div class="opts"><button data-ok="0">More than 12.5%</button><button data-ok="1">More than 25%</button><button data-ok="0">More than 50%</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Today's video design: Haru, Sia, and Moa</h2>
+  <p>What we set today is the <b>motion-size target</b> for the three people's movements. Even the same 'waving a hand' should be big for Haru and small for Moa, so we record a target as the fraction of pixels above the threshold (τ = 25).</p>
+<div class="scroll"><table class="t"><tr><th>Person</th><th>Target fraction of motion pixels (example values)</th><th>Meaning</th></tr>
+<tr><td>Haru</td><td>12~18%</td><td>Swing the arm big, move the whole body</td></tr>
+<tr><td>Sia</td><td>6~10%</td><td>Only as much as needed, precisely</td></tr>
+<tr><td>Moa</td><td>3~6%</td><td>Small and gentle</td></tr></table></div>
+<p class="note">In Episode 8 we plan to check generated video against these targets. If motion in the frame edges (background) exceeds 2%, suspect flicker first (Step 4). Record: characters/motion_design.json.</p>
+</section>
+<section id="code">
+  <h2>Run code: try this page yourself</h2>
+  <p>The core of running all three rules (frame difference, background subtraction, optical flow) with OpenCV.</p>
+  <pre><code>g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+move1 = cv2.absdiff(g, prev) &gt; 25                 # Step 1: frame difference &gt; τ
+bg = np.median(frames, axis=0)                    # Step 2: median background
+move2 = cv2.absdiff(g, bg.astype(np.uint8)) &gt; 25
+flow = cv2.calcOpticalFlowFarneback(prev, g, None,
+          0.5, 3, 15, 3, 5, 1.2, 0)               # Step 3: optical flow (dx, dy)</code></pre>
+  <p class="note">Full code: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · The Colab notebook is in preparation (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Glossary</h2>
+  <div class="scroll"><table class="t"><tr><th>Term</th><th>Meaning</th></tr><tr><td><b>Threshold τ</b></td><td>The bar for counting a change as motion.</td></tr><tr><td><b>Median</b></td><td>The middle value after sorting. Less swayed by outliers.</td></tr><tr><td><b>Background subtraction</b></td><td>Get the scene without the object and subtract it from the current scene.</td></tr><tr><td><b>Optical flow</b></td><td>An arrow field showing the direction and distance each pixel moved.</td></tr><tr><td><b>Constant-brightness assumption</b></td><td>The starting point of optical flow: a point's brightness doesn't change even as the object moves.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Collection of analogies, and where they break down</h2>
+  <div class="scroll"><table class="t"><tr><th>Analogy</th><th>Where it breaks down</th></tr><tr><td>Motion-sensor light</td><td>Real sensors also look at heat (infrared), so they're less fooled by lighting changes.</td></tr><tr><td>Following a flashlight's edge</td><td>On a plain wall with no edges, there's nothing to track.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Summary: on to the next lesson</h2>
+  <div class="scroll"><table class="t"><tr><th>Step</th><th>One line</th><th>Formula / rule</th></tr><tr><td>1</td><td>Only pixels that changed a lot count as motion</td><td>|Iₜ − Iₜ₋₁| > τ</td></tr><tr><td>2</td><td>Subtract the median background</td><td>Background = median</td></tr><tr><td>3</td><td>Compute distance assuming constant brightness</td><td>u = −Iₜ ÷ Iₓ</td></tr><tr><td>4</td><td>Breaks under lighting changes</td><td>Background × ratio > τ</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> Instead of piling on more rules, let's show it lots of examples and let the machine find 'what motion looks like' on its own.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> So it's neural networks at last!</p></div>
+</div>
+  <p><a href="../03_learning_to_see/index.html">Episode 3 · Learning from data →</a></p>
+</section>
+<section id="refs">
+  <h2>Author bio and references</h2>
+  <p>Ahn Sangsun — PhD in Economics, CEO of M-Robo Inc. Publishes papers in artificial intelligence and teaches at graduate school. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Author bio</a></p>
+  <ol><li>Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.</li><li>Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.</li><li>Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.</li><li>motion_ai_series 5-1 CCTV littering — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html">link</a></li></ol>
+  <p class="note">The numbers on this page are <b>example values</b> to aid understanding. All videos were made in code by tools/make_videos.py; no footage of people or other works was used.</p>
+</section>
+<section id="tip">
+  <h2>Tips for educators</h2>
+  <h3>Session plans</h3><ol><li>30 min: Steps 1 and 2 with one video.</li><li>60 min: all four steps. Use the judgment box in Step 4 as a discussion prompt.</li><li>Assignment: compare the frame-difference ratio of a video shot by a window with an indoor video.</li></ol>
+  <h3>Common misconceptions</h3>
+  <div class="scroll"><table class="t"><tr><th>Misconception</th><th>In reality</th></tr><tr><td>Changed areas are exactly the moving areas</td><td>Lighting, shadows, and noise also create changed areas.</td></tr><tr><td>A plain average background is enough</td><td>It gets pulled off by a passing object. The median is sturdier.</td></tr><tr><td>Optical flow also measures large motion well</td><td>It assumes small motion, so large motion must be handled separately by shrinking the image.</td></tr></table></div>
+  <h3>Check questions (click to expand the answers)</h3><details><summary>What are the average and median of [10, 12, 11, 250, 9, 10, 11]?</summary><p style='margin:0'>Sum 313 ÷ 7 ≈ 44.7. The median, sorted 9, 10, 10, 11, 11, 12, 250, is the middle value 11.</p></details><details><summary>If Iₓ = 8 and Iₜ = −24, what is u?</summary><p style='margin:0'>u = −(−24) ÷ 8 = 3 pixels.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Knowledge index — look things up on this page</h2>
+  <p class="note">Divided into Concept, Method, Application, Analogy, and OpenQuestion.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> Frame difference and threshold</li><li><span class="badge tag">Method</span> Median background subtraction</li><li><span class="badge tag">Method</span> Lucas-Kanade optical flow</li><li><span class="badge tag">Concept</span> Constant-brightness assumption</li><li><span class="badge tag">Application</span> Checking generated video for flicker</li><li><span class="badge tag">Analogy</span> Motion-sensor light</li><li><span class="badge tag">OpenQuestion</span> How do we separate lighting change from motion?</li></ul>
+</section>
+<section id="export">
+  <h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+  <p>Download the concepts and references of this page in machine-readable formats.</p>
+  <p><button id="dl-json">Download JSON-LD</button> <button id="dl-bib">Download BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep02", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Seeing with human-written rules", "isPartOf": {"@type": "CreativeWorkSeries", "name": "A Machine That Sees Video, A Machine That Makes Video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Frame difference and threshold", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Median background subtraction", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Lucas-Kanade optical flow", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Constant-brightness assumption", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Checking generated video for flicker", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Motion-sensor light", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "How do we separate lighting change from motion?", "additionalType": "OpenQuestion"}], "citation": ["Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.", "Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.", "Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.", "motion_ai_series 5-1 CCTV littering"]}, "bib": "@misc{ref1,\n  note = {Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.}\n}\n@misc{ref2,\n  note = {Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.}\n}\n@misc{ref3,\n  note = {Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.}\n}\n@misc{ref4,\n  note = {motion_ai_series 5-1 CCTV littering},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_seeing__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#o4", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#p2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#o4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/multi-head"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p2","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#o4","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 2 · Seeing with human-made rules — A Machine That Sees Video, A Machine That Makes Video", "number": "03", "series": "A machine that sees video, a machine that makes video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/mean", "lab:concept/turnaround", "lab:concept/vector-2d", "lab:concept/multi-head"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/02_rule_based_seeing/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Machines that see video, machines that make video · Episode 2 · v0.1 (2026-12-19) · Text by Ahn Sangsun (CEO, M-Robo Inc.)</p>
+  <p>Sources: Horn & Schunck (1981), Lucas & Kanade (1981), background subtraction (median filter). Numbers are example values and can be recomputed with the scripts in tools/. Lab character art © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

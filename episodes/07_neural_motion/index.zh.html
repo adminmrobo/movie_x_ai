@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第7回 · 用神经网络动起来 — 看视频的机器，做视频的机器</title>
+<meta name="description" content="直接移动GAN生成器与判别器的损失、MoCoGAN对内容与动作的分离，以及潜在空间插值，并规划本地Wan视频制作方案。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第7回 · 用神经网络动起来">
+<meta property="og:description" content="直接移动GAN生成器与判别器的损失、MoCoGAN对内容与动作的分离，以及潜在空间插值，并规划本地Wan视频制作方案。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep07.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第7回 · 用神经网络动起来 — 看视频的机器，做视频的机器">
+<meta name="dc.title" content="第7回 · 用神经网络动起来 — 看视频的机器，做视频的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="会看视频的机器，会生成视频的机器 (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">看视频的机器，做视频的机器</a> · 第7回 · <a href="../06_rule_based_motion/index.html">← 第6回</a> · <a href="../08_diffusion_video/index.html">第8回 →</a></div>
+  <h1>用神经网络让东西动起来</h1>
+  <p class="sub">生成器与判别器对抗的GAN、把外貌与动作分开处理的MoCoGAN，以及沿数字箭头行走、脸逐渐变化的潜在空间。实际视频生成计划用本地Wan完成。</p>
+  <p class="by">文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>）· (株)M-Robo 代表 · v0.1（2026-12-19）· 参考资料：Goodfellow et al. (2014) GAN、Vondrick et al. (2016) VideoGAN、Tulyakov et al. (2018) MoCoGAN</p>
+  <p><span class="badge">第7回</span><span class="badge live">初稿公开</span><span class="badge plan">本地Wan制作计划</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep07.webp" alt="中间隔着画作卡片对峙的算盘宝（判别器）与果蝇研究员（生成器），以及顶着小日脸的火柴人（Chibi 封面，GPT 图像生成）" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>写给初次阅读的你 — 三句话概要</h3>
+    <ol class="three"><li><b>做什么：</b>不像第6回那样由人定关键帧，而是看示例视频，让神经网络自己学会生成动作的方法（GAN）。</li><li><b>为什么要懂：</b>“外貌不变，只改变动作”的思路由此而来，并延伸到第8回的第一种图像生成方式（I2V）。</li><li><b>用在哪里：</b>让小日、诗亚、茉雅做同一个动作，或让一个人做多个动作时，都基于这个原理。</li></ol>
+    <details><summary>本页出现的术语与缩写解释</summary><p style="margin:0">GAN（生成器与判别器对抗、共同学习的方法）· 生成器（制造假样本的一方）· 判别器（辨别真假的一方）· 损失（表示错误程度的数字）· 潜在空间（生成器输入的数字箭头所在的空间）· MoCoGAN（把内容与动作分开处理的视频GAN）</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登场人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>讲解。每一步用问题开场，以解释收尾</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手哈鲁"><b>助手哈鲁</b>在公式框中替读者提问。视频的第一位主角</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><b>果蝇研究员</b>从原理开始质疑，并提出实验</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><b>算盘宝</b>总是急于看结果，常常算错</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="实习生西娅"><b>实习生西娅</b>冷静地读出数字</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="实习生茉雅"><b>实习生茉雅</b>虽然慢，但仔细地核对结果</div></div>
+</section>
+
+<section id="why">
+  <h2>今日任务</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>第6回里，每个动作的关键帧和角度都由人来定。今天我们给出大量示例视频，让神经网络自己学会“像样的动作”。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>那我来当判别器吧。假的我都能识破！</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>判别器太厉害，生成器就没东西可学了。两者要势均力敌地对抗才行。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="西娅"><p><b>诗亚</b>真正的视频生成计划用本地Wan完成，所以今天先实验原理。</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>整体流程 — 今天要积累的顺序</h2>
+  <div class="box soft"><p style="margin:0">① 生成器与判别器对抗（GAN）→ ② 把外貌（内容）与动作分开处理（MoCoGAN）→ ③ 轻轻移动数字箭头，结果也随之缓缓变化（潜在空间行走）→ ④ GAN视频的局限与本地Wan制作计划。④中的局限正是通往第8回扩散模型的线索。</p></div>
+  <nav class="toc box soft" aria-label="本话目录"><b>今日步骤</b><ol><li><a href="#s1">生成器与判别器对抗，并一同变强</a></li><li><a href="#s2">生成特征与动作分开，就能让同一个人做不同的动作。</a></li><li><a href="#s3">数字箭头稍微移动，结果也会稍微变化。</a></li><li><a href="#s4">GAN 生成的视频很短且抖动——所以改用扩散模型，以及本地 Wan。</a></li></ol>
+  <a href="#chars">→ 今日视频设计</a> · <a href="#code">→ 运行代码</a> · <a href="#kg">→ 知识索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">步骤 1</span><span class="badge">GAN</span>
+  <h2>制造者与鉴别者相互较量，一同变强。</h2>
+  <p>博士把两个角色分开。生成器制作假视频，判别器分辨真假。为了不被判别器识破，生成器不断变强；为了抓住生成器，判别器也不断变强。这就是 <b>GAN</b>。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>要用规则写清楚什么是“像样的视频”，几乎不可能。</p><p><b>直接做会卡在哪：</b>如果只缩小生成视频与真实视频的像素差，会得到多种可能性的平均，结果是模糊的视频。</p><p><b>简单说：</b>把衡量“像不像”的工作交给另一个神经网络（判别器），让两者相互较量。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">生成器做得有多差，怎么衡量？</p></div><p class="note" style="margin:0">用学校数学来看：对数</p><div class="eq">生成器损失 = −log D(假)</div><table><tr><td>D(假)</td><td>判别器认为假的是“真”的概率（0~1）。</td></tr><tr><td>−log</td><td>概率接近 1 时值为 0，接近 0 时值非常大。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>判别器给真的打 0.9。真的一侧损失 −log 0.9 ≈ 0.105，很小。</p><p>判别器给假的打 0.3（很容易被识破）。生成器损失 −log 0.3 ≈ <b>1.204</b>。</p><p>如果生成器变强，让假的得到 0.6，则 −log 0.6 ≈ <b>0.511</b>。损失降到了一半以下。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">骗过判别器越多，生成器损失就越小，对吧。</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像伪钞犯和鉴定师互相提升实力的故事。鉴定师越敏锐，伪造技术也越高明。</div><div><b>在视频工作中：</b>VideoGAN（2016）首次用这种方法生成了短视频，但分辨率低，只有一秒多。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>如果生成器做出了与真实完全相同的分布，判别器会给出什么值？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>如果我是判别器，即使这样也能挑出假的吧！</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>如果没有区分线索，应该是五五开。我们把生成器的平均调到和真实平均一致看看。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>莫雅</b>生成器平均调到 4 后，D(假)是 0.50，损失是 0.69。判别器在五五开地猜。</p></div>
+</div>
+  <div class="panel" id="p1"><h4>实验 — 移动生成器平均，骗过判别器</h4><canvas id="c1" width="640" height="230"></canvas><div class="ctl"><label>生成器生成值的平均 <input type="range" id="gm1" min="-2" max="8" step="0.1" value="1"><output for="gm1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">灰色：真实数据（平均 4），橙色：生成器生成的假数据。深蓝线：最能分辨的判别器 D(x)。这是用一维数字展示原理的示例。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>假的离真的很远时，判别器很容易识破（D 接近 0），生成器损失很大。</li><li>假的与真的越重合，D(假)越接近 0.5，损失降到 log 2 ≈ 0.69。</li><li>真实的 GAN 中两者交替学习，如果一方太强，学习就容易崩溃（步骤 4）。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意：</b>这里假设判别器是“最能分辨的情况”来计算的。实际判别器是神经网络，并不完美，会与生成器一起慢慢学习。</p>
+  <div class="quiz" data-ok="−log 0.5 = log 2 ≈ 0.69입니다." data-hint="log 2의 값을 떠올립니다."><div class="qq">小测验 — 当 D(假) = 0.5 时，生成器损失 −log 0.5 约为多少？</div><div class="opts"><button data-ok="0">0.10</button><button data-ok="1">0.69</button><button data-ok="0">1.20</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">步骤 2</span><span class="badge">内容与动作</span>
+  <h2>把长相与动作分开，就能让同一个人做不同的动作。</h2>
+  <p>算盘宝问：“在小明挥手的视频里，能只把小明换成西娅吗？”只要把输入生成器的数字分成<b>内容（是谁）</b>和<b>动作（做什么）</b>两部分即可。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>如果把整个视频压成一个数字箭头，长相和动作就混在一起，无法单独替换。</p><p><b>直接做会卡在哪：</b>这样想把哈鲁换成西娅时，动作也会跟着变；想换动作时，脸也会跟着变。</p><p><b>简单说：</b>把整个视频共用的一个内容数字，和每一帧都会慢慢变化的动作数字分开输入（MoCoGAN）。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">数字要怎么分开输入？</p></div><p class="note" style="margin:0">用学校数学来看：向量拼接</p><div class="eq">第 k 段的输入 = [内容 z（所有段相同），动作 m(k)（每段不同）]</div><table><tr><td>z</td><td>是谁。整个视频只确定一次。</td></tr><tr><td>m(k)</td><td>第 k 段的姿势。从前一段的 m 逐渐延续。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>内容 z 是“哈鲁”，动作 m 是“挥手”，共 16 张的量。</p><p>只把 z 换成“西娅”、m 保持不变 → 西娅做同样的挥手。</p><p>z 不变，把 m 换成“走路” → 哈鲁在走路。3 个人 × 3 种动作 = <b>9 种</b>组合，只用 6 个数字（内容 3 + 动作 3）就能生成。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">分别选择是谁和做什么，组合数就会按乘法增加！</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像木偶戏：木偶（是谁）和操纵木偶的手法（做什么）是分开的，所以同一手法可以操纵不同的木偶。</div><div><b>在视频工作中：</b>第 8 讲的首帧方式（I2V）也是同样的思路。首帧负责内容（是谁），提示词负责动作（做什么）。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>让莫雅做哈鲁的跳跃，会是什么样子？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>一样的跳跃，应该也能跳得一样高吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>如果内容和动作完全分开，确实会这样。但第 6 讲的动作个性呢？组合看看吧。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>莫雅</b>用我的脸像哈鲁那样高高跳起来，看起来很别扭。动作那一侧也得加入个性数值才行。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>实验 — 选择“谁 × 做什么”</h4><div class="ctl" id="who2"><span>内容（是谁）</span><button data-v="haru" class="on">哈鲁</button><button data-v="sia">西娅</button><button data-v="moa">茉雅</button></div><div class="ctl" id="act2"><span>动作（做什么）</span><button data-v="wave" class="on">挥手</button><button data-v="walk">走</button><button data-v="jump">跳跃</button></div><canvas id="c2" width="640" height="230"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">用火柴人身体（动作）加上角色脸（内容）展示原理。真正的 MoCoGAN 把两者当作数字箭头来处理。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>分别选择内容与动作时，组合数会按乘法增加。</li><li>但实际上两者不会完全分开，因为每个人都有适合的动作（个性）。</li><li>因此在制作三人的视频时，动作词旁边要一起写上动作个性（第 6 讲）。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意：</b>在真实 GAN 中，内容与动作能否干净地分开取决于学习效果，常常会混在一起输出。</p>
+  <div class="quiz" data-ok="4 × 5 = 20가지입니다." data-hint="누구와 무엇을 곱합니다."><div class="qq">小测验 — 4 个人、5 种动作，按内容与动作拆分后可以组成多少种组合？</div><div class="opts"><button data-ok="0">9 种</button><button data-ok="1">20 种</button><button data-ok="0">45 种</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">步骤 3</span><span class="badge">潜空间漫步</span>
+  <h2>数字箭头稍微移动，结果也会稍微变化。</h2>
+  <p>生成器接收的数字箭头所在的空间称为<b>潜空间</b>。训练良好的生成器，在箭头稍微移动时，结果也会平滑、逐渐地变化。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>想在两张脸之间、两个动作之间生成中间状态。</p><p><b>直接做会卡在哪：</b>把两张结果图片直接叠加，会出现第 5 讲那样的重影。</p><p><b>简单说：</b>不混合结果，而是混合输入箭头。生成器接收中间的箭头，重新绘制出“中间的脸”。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">箭头之间怎么求中间值？</p></div><p class="note" style="margin:0">用学校数学来看：向量的内分</p><div class="eq">z(a) = (1 − a) × z₁ + a × z₂</div><table><tr><td>z₁, z₂</td><td>产生两个结果的输入箭头。</td></tr><tr><td>a</td><td>0 时为 z₁，1 时为 z₂。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>z₁ = (1, 0), z₂ = (0, 1), a = 0.5.</p><p>z(0.5) = 0.5 × (1, 0) + 0.5 × (0, 1) = <b>(0.5, 0.5)</b>.</p><p>长度为 √(0.25 + 0.25) ≈ <b>0.707</b>，比两端（1）短。因此也有人采用沿圆弧漫步的插值（球面插值）。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">直线走的话中间会凹下去，所以要沿圆弧走啊。</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像在取色器里沿色相环移动手指，颜色平滑地变化。</div><div><b>在视频工作中：</b>在生成视频时想要“同一个人，表情稍有不同”，只需稍微改变输入数字（种子、潜变量），也是这个原理。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>如果把箭头沿圆转一圈，脸会变成什么样？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>转着转着，应该会出现随便什么脸吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>转一圈会回到起点，脸也会回到原来的样子。用滑块转一转看看吧。</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="哈鲁"><p><b>哈鲁</b>发色、眼睛大小、嘴型平滑地变化，转到 360° 时又回到了原来的脸！</p></div>
+</div>
+  <div class="panel" id="p3"><h4>实验 — 沿圆形在潜空间中漫步</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>箭头角度 <input type="range" id="an3" min="0" max="360" step="1" value="0" data-unit="°"><output for="an3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">这是用两个数字（z₁：发色与眼睛大小，z₂：脸宽与嘴型）画脸的“模拟生成器”代码。并非真正的神经网络。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>输入稍有变化，结果也稍有变化。这种平滑性是训练良好的生成器的特征。</li><li>可以把视频看作“每一帧的箭头都轻微移动的路径”。MoCoGAN 的动作数字正是这条路径。</li><li>如果路径凹凸不平，视频会闪烁；如果太平滑，动作又会显得单调。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep07_latent.mp4" poster="../../video/ep07_latent.jpg" controls muted loop playsinline preload="none"></video><div class="cap">左侧小圆上的点（输入箭头）转动时，右侧的脸会平滑变化。这是用代码模拟的生成器。</div></div></div>
+  
+  
+  <p class="limit"><b>注意：</b>真实的潜空间有几百个数字，并不事先规定哪个方向是“发色”。这里是人为设定方向的模拟代码。</p>
+  <div class="quiz" data-ok="0.75 × (2, 0) + 0.25 × (0, 2) = (1.5, 0.5)입니다." data-hint="1 − a = 0.75를 z₁에 곱합니다."><div class="qq">小测验 — 若 z₁ = (2, 0)，z₂ = (0, 2)，a = 0.25，则 z(a) 是多少？</div><div class="opts"><button data-ok="1">(1.5, 0.5)</button><button data-ok="0">(0.5, 1.5)</button><button data-ok="0">(1, 1)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">步骤 4</span><span class="badge">局限与计划</span>
+  <h2>GAN 视频短且抖动——所以改用扩散模型，以及本地 Wan。</h2>
+  <p>果蝇研究员总结：“GAN 视频短，分辨率低，训练也常常崩溃。”现在视频生成的主流是第 8 讲的<b>扩散模型</b>。本系列的实际视频将用本地 Wan 2.2 制作。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>GAN 需要一次性生成结果，所以很难稳定地学习又长又大的视频。</p><p><b>直接做会卡在哪：</b>判别器与生成器中一方过强时，会反复输出同样的结果（模式崩溃），或者学习停止。</p><p><b>简单说：</b>转向分多步逐渐去除噪声的扩散模型（第 8 讲）。实际制作用本地 Wan 2.2 进行。</p></div><div class="why" style="background:var(--soft)"><h4>这一步不用公式</h4><p>这一步不做计算，而是制定制作计划。把在本地电脑上实际测得的“每段视频耗时”填入，就能算出总制作时间。目前还没有测量，因此先用示例值开始。</p></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像不一次画完成品，而是分为铅笔草图 → 上色 → 收尾，这样失误较少（第 8 讲）。</div><div><b>在视频工作中：</b>第一批测试任务（tools/wan/first_test_jobs.jsonl）从 5B 3 个、14B 2 个开始。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>交易员 7 个场景，分别为西娅和莫雅各做 3 个候选，一共有多少个视频？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>7 + 2 + 3 = 12 个。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>要相乘。7 × 2 × 3。然后再填入每个视频花费的分钟数。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="西娅"><p><b>西娅</b>42 个。每个 10 分钟就是 420 分钟，也就是 7 小时。整晚运行一次就行了。</p></div>
+</div>
+  <div class="panel" id="p4"><h4>实验 — 本地 Wan 制作时间计划</h4><div class="ctl"><label>场景数 <input type="range" id="sc4" min="1" max="14" step="1" value="7"><output for="sc4"></output></label><label>人物数 <input type="range" id="pe4" min="1" max="3" step="1" value="2"><output for="pe4"></output></label><label>每个场景的候选数 <input type="range" id="va4" min="1" max="5" step="1" value="3"><output for="va4"></output></label><label>单个视频耗时 <input type="range" id="mi4" min="1" max="40" step="1" value="10" data-unit="분"><output for="mi4"></output></label></div><canvas id="c4" width="640" height="90"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">“单个视频耗时”将从第一批测试的 log_5b.csv、log_14b.csv 中读取实际值（目前为示例值 10 分钟）。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>制作时间 = 场景 × 人物 × 候选 × 单个耗时，很快就会变大。</li><li>因此候选先以小尺寸、短时长（--fast）挑选，只对挑选出的结果重新高质量生成。</li><li>得到实际时间后，就修改此表，并反映到第 8 讲的制作计划中。</li></ol>
+  
+  <div class="ai-judge"><h4>AI 的结果能直接用吗？—— GAN 与扩散模型</h4><p>“GAN 现在没用了”这种说法对吗？</p><details><summary>看答案</summary><p style="margin:0">并非如此。用判别器衡量“像不像”的思路，又被用于加速扩散模型的技术（用较少步数完成）。本地 Wan 14B 所用的 4 步加速 LoRA，也是这类“减少步数”方法的成果。</p></details></div>
+  <div class="box plan"><span class="badge plan">计划用本地Wan制作</span><p style="margin:6px 0 0">用 tools/wan/wan_local.py 在本地 ComfyUI 中运行 Wan 2.2（5B·14B）。等第一批测试结果（耗时、脸部保持程度）出来后，会作为“实际生成的视频”补充到本讲中。</p></div>
+  <p class="limit"><b>注意：</b>制作时间会因分辨率、时长、步数以及显存状况而大幅变化。此表仅为规划用的示例。</p>
+  <div class="quiz" data-ok="7 × 3 × 2 = 42개입니다." data-hint="모두 곱합니다."><div class="qq">小测验 — 7 个场景 × 3 个人物 × 2 个候选，共有多少个视频？</div><div class="opts"><button data-ok="0">12 个</button><button data-ok="1">42 个</button><button data-ok="0">21 个</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>今日视频设计 — 哈鲁、西娅、茉雅</h2>
+  <p>今天确定的是三人视频的<b>制作计划</b>。从本讲开始需要生成结果，因此汇总了本地 Wan 的待制作项目。</p>
+<div class="scroll"><table class="t"><tr><th>项目</th><th>内容</th><th>状态</th></tr>
+<tr><td>第一批测试</td><td>哈鲁 5B 3 个（仅提示词 1，首帧 2）+ 14B 2 个</td><td><span class="badge plan">计划用本地Wan制作</span></td></tr>
+<tr><td>交易员 7 个场景</td><td>哈鲁（已用 Veo 制作）→ 西娅·莫雅版本共 14 个</td><td><span class="badge plan">计划用本地Wan制作</span></td></tr>
+<tr><td>基本动作集</td><td>三人 × 挥手·走路·跳跃（第 3 讲标签，第 6 讲个性）</td><td><span class="badge plan">计划用本地Wan制作</span></td></tr></table></div>
+<p class="note">工具：tools/wan/wan_local.py、tools/wan/first_test_jobs.jsonl。安装说明：项目文档“Wan2.2 视频环境安装交接”。</p>
+</section>
+<section id="code">
+  <h2>运行代码 — 亲自运行本页的示例</h2>
+  <p>潜空间漫步（ep07_latent）是用两个数字画脸的“生成器模拟”。实际生成将用 tools/wan/wan_local.py 进行。</p>
+  <pre><code>for i in range(96):
+    t = i / 96 * 2 * math.pi
+    z = (math.cos(t), math.sin(t))       # 沿圆漫步的输入箭头
+    face(frame, 300, 140, z)             # z[0]: 发色·眼睛大小，z[1]: 脸宽·嘴型
+
+# 生成器损失（步骤 1）
+g_loss = -math.log(D_fake)               # D_fake = 0.3 → 1.204, 0.6 → 0.511</code></pre>
+  <p class="note">完整代码：<a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 笔记本准备中（notebooks/README.md）。</p>
+</section>
+<section id="terms">
+  <h2>术语整理</h2>
+  <div class="scroll"><table class="t"><tr><th>词语</th><th>含义</th></tr><tr><td><b>GAN</b></td><td>生成器与判别器相互较量、一同学习的方法（2014）。</td></tr><tr><td><b>生成器</b></td><td>生成假（新结果）的神经网络。</td></tr><tr><td><b>判别器</b></td><td>区分真与假的神经网络。</td></tr><tr><td><b>模式崩溃</b></td><td>生成器只反复生成几种能骗过判别器的结果的失败现象。</td></tr><tr><td><b>潜空间</b></td><td>生成器接收的输入数字箭头所在的空间。</td></tr><tr><td><b>MoCoGAN</b></td><td>分开输入内容（是谁）与动作（做什么）的视频 GAN（2018）。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>比喻汇总 — 以及比喻在哪里失效</h2>
+  <div class="scroll"><table class="t"><tr><th>比喻</th><th>这里不成立</th></tr><tr><td>伪钞犯与鉴定师</td><td>实际上两者起初都很笨拙，只有实力都逐渐提升，学习才能进行。</td></tr><tr><td>木偶与手法</td><td>在真实神经网络中，木偶（内容）和手法（动作）往往并不会完全分开，而是相互混杂。</td></tr><tr><td>转动色相环</td><td>真实的潜空间并不预先规定各个方向会改变什么。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>总结 — 通往下一话</h2>
+  <div class="scroll"><table class="t"><tr><th>步骤</th><th>一句话</th><th>公式·规则</th></tr><tr><td>1</td><td>生成器与判别器相互较量</td><td>生成器损失 = −log D(假)</td></tr><tr><td>2</td><td>分开是谁与做什么</td><td>输入 = [z, m(k)]</td></tr><tr><td>3</td><td>把箭头稍微移动</td><td>z(a) = (1 − a)z₁ + a z₂</td></tr><tr><td>4</td><td>短且抖动的局限 → 扩散模型，本地 Wan</td><td>制作时间 = 场景 × 人物 × 候选 × 单个耗时</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>这是最后一讲。在第 5 讲中混入的噪声，我们要反向一点点去除，从而生成视频的扩散模型，以及三人视频的制作设置。</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p><b>哈鲁</b>终于西娅和莫雅也能动起来了吗？</p></div>
+</div>
+  <p><a href="../08_diffusion_video/index.html">第 8 讲 · 从噪声到视频 →</a></p>
+</section>
+<section id="refs">
+  <h2>作者简介与参考文献</h2>
+  <p>安相善 — 经济学博士，M-Robo 公司 CEO。撰写人工智能领域论文，并在研究生院授课。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a></p>
+  <ol><li>Goodfellow, I. et al. (2014). Generative adversarial nets. NeurIPS.</li><li>Vondrick, C., Pirsiavash, H., & Torralba, A. (2016). Generating videos with scene dynamics. NeurIPS.</li><li>Tulyakov, S., Liu, M.-Y., Yang, X., & Kautz, J. (2018). MoCoGAN: Decomposing motion and content for video generation. CVPR.</li><li>Wan 2.2 公开仓库 — <a href="https://github.com/Wan-Video/Wan2.2">链接</a></li></ol>
+  <p class="note">本页的数字是为帮助理解而设的<b>示例值</b>。视频均由 tools/make_videos.py 用代码生成，未使用他人或其他作品的视频。</p>
+</section>
+<section id="tip">
+  <h2>给教育者的 TIP</h2>
+  <h3>实施方案</h3><ol><li>30 分钟：步骤 1·2。通过“谁 × 做什么”实验体会组合数。</li><li>60 分钟：四个步骤。用步骤 4 让学生各自制作制作计划表。</li><li>作业：把想制作的一个视频分别用“内容（是谁）”和“动作（做什么）”两句话写出来。</li></ol>
+  <h3>常见误解</h3>
+  <div class="scroll"><table class="t"><tr><th>误解</th><th>实际上</th></tr><tr><td>判别器越强越好。</td><td>太强的话，生成器会失去可学习的线索。</td></tr><tr><td>改变输入，结果会随机变化。</td><td>训练良好的生成器在输入稍微改变时，结果也只会稍微改变。</td></tr><tr><td>GAN 已经不用了。</td><td>判别器的思路又被用于减少扩散模型步数的技术。</td></tr></table></div>
+  <h3>练习题（点击可展开答案）</h3><details><summary>若 D(假) = 0.1，则生成器损失约为多少？</summary><p style='margin:0'>−log 0.1 = log 10 ≈ 2.30.</p></details><details><summary>把 z₁ = (1, 0) 与 z₂ = (−1, 0) 沿直线等比例混合会得到什么？</summary><p style='margin:0'>(0, 0)。长度变为 0，成了没有任何信息的箭头。这就是需要沿圆弧插值的原因。</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知识索引 — 在本页查找</h2>
+  <p class="note">分为概念（Concept）、方法（Method）、应用（Application）、比喻（Analogy）、开放问题（OpenQuestion）。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">方法</span> GAN（生成器·判别器）</li><li><span class="badge tag">方法</span> MoCoGAN 内容·动作分离</li><li><span class="badge tag">概念</span> 潜空间插值</li><li><span class="badge tag">概念</span> 模式崩溃</li><li><span class="badge tag">应用</span> 本地 Wan 制作计划</li><li><span class="badge tag">类比</span> 伪钞犯与鉴定师</li><li><span class="badge tag">开放问题</span> 内容与动作能否完全分开？</li></ul>
+</section>
+<section id="export">
+  <h2>本体·文献包 — 带走本页的知识</h2>
+  <p>以机器可读的格式下载本页的概念与参考文献。</p>
+  <p><button id="dl-json">下载 JSON-LD</button> <button id="dl-bib">下载 BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep07", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "用神经网络让东西动起来", "isPartOf": {"@type": "CreativeWorkSeries", "name": "看视频的机器，做视频的机器"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "GAN（生成器·判别器）", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "MoCoGAN 内容·动作分离", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "潜空间插值", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "模式崩溃", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "本地 Wan 制作计划", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "伪钞犯与鉴定师", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "内容与动作能否完全分开？", "additionalType": "OpenQuestion"}], "citation": ["Goodfellow, I. et al. (2014). Generative adversarial nets. NeurIPS.", "Vondrick, C., Pirsiavash, H., & Torralba, A. (2016). Generating videos with scene dynamics. NeurIPS.", "Tulyakov, S., Liu, M.-Y., Yang, X., & Kautz, J. (2018). MoCoGAN: Decomposing motion and content for video generation. CVPR.", "Wan 2.2 公开仓库"]}, "bib": "@misc{ref1,\n  note = {Goodfellow, I. et al. (2014). Generative adversarial nets. NeurIPS.}\n}\n@misc{ref2,\n  note = {Vondrick, C., Pirsiavash, H., & Torralba, A. (2016). Generating videos with scene dynamics. NeurIPS.}\n}\n@misc{ref3,\n  note = {Tulyakov, S., Liu, M.-Y., Yang, X., & Kautz, J. (2018). MoCoGAN: Decomposing motion and content for video generation. CVPR.}\n}\n@misc{ref4,\n  note = {Wan 2.2 公开仓库},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__07_neural_motion__index", "nodes": [{"id": "lab:method/gan", "type": "Method", "label": {"ko": "GAN", "en": "Generative adversarial network"}, "page": "episodes__07_neural_motion__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["crime", "genai", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성자와 판별자가 겨루며 학습하는 구조"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__07_neural_motion__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss"}, "page": "episodes__07_neural_motion__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__07_neural_motion__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/latent-space", "type": "Concept", "label": {"ko": "잠재공간", "en": "Latent space"}, "page": "episodes__07_neural_motion__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "genai", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그림 하나 = 지도 위 점 하나"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均值"}, "page": "episodes__07_neural_motion__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/candidate", "type": "Term", "label": {"ko": "후보", "en": "Candidate"}, "page": "episodes__07_neural_motion__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__07_neural_motion__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/video-generation", "type": "Concept", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__07_neural_motion__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/noise-temperature", "type": "Concept", "label": {"ko": "흔들기(온도)", "en": "Noise / temperature"}, "page": "episodes__07_neural_motion__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "rl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "zh": "状态"}, "page": "episodes__07_neural_motion__index", "anchor": "#chars", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__07_neural_motion__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "episodes__07_neural_motion__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "zh": "噪声"}, "page": "episodes__07_neural_motion__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:topic/deepfake-crime", "type": "Topic", "label": {"ko": "딥페이크 범죄", "en": "Deepfake crime"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["crime"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/embedding-space", "type": "Topic", "label": {"ko": "임베딩 공간", "en": "Embedding space"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/human-in-the-loop-creation", "type": "Topic", "label": {"ko": "사람이 고르는 반복 제작", "en": "Human-in-the-loop creation"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/video-generation", "type": "Topic", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/exploration", "type": "Topic", "label": {"ko": "탐험과 활용", "en": "Exploration–exploitation"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "zh": "循环神经网络"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__07_neural_motion__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}], "edges": [{"s": "lab:method/gan", "p": "lab:broader", "o": "lab:topic/deepfake-crime", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/latent-space", "p": "lab:broader", "o": "lab:topic/embedding-space", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/candidate", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/video-generation", "p": "lab:broader", "o": "lab:topic/video-generation", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/noise-temperature", "p": "lab:broader", "o": "lab:topic/exploration", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#chars", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:concept/latent-space", "p": "lab:motivates", "o": "lab:concept/diffusion", "anchor": "#s3", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/08","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7회차 · 신경망으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:method/gan"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/loss"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/latent-space"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/gan","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GAN","@language":"ko"},{"@value":"Generative adversarial network","@language":"en"}],"skos:definition":[{"@value":"생성자와 판별자가 겨루며 학습하는 구조","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/deepfake-crime"}],"skos:broader":[{"@id":"lab:topic/deepfake-crime"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/latent-space","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잠재공간","@language":"ko"},{"@value":"Latent space","@language":"en"}],"skos:definition":[{"@value":"그림 하나 = 지도 위 점 하나","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/embedding-space"}],"skos:broader":[{"@id":"lab:topic/embedding-space"}],"lab:motivates":[{"@id":"lab:concept/diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/candidate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"후보","@language":"ko"},{"@value":"Candidate","@language":"en"}],"skos:definition":[{"@value":"이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/video-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/video-generation"}],"skos:broader":[{"@id":"lab:topic/video-generation"}]},{"@id":"lab:concept/noise-temperature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"흔들기(온도)","@language":"ko"},{"@value":"Noise / temperature","@language":"en"}],"skos:definition":[{"@value":"가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/exploration"}],"skos:broader":[{"@id":"lab:topic/exploration"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#chars","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:topic/deepfake-crime","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"딥페이크 범죄","@language":"ko"},{"@value":"Deepfake crime","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/embedding-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"임베딩 공간","@language":"ko"},{"@value":"Embedding space","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/human-in-the-loop-creation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사람이 고르는 반복 제작","@language":"ko"},{"@value":"Human-in-the-loop creation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/video-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/exploration","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"탐험과 활용","@language":"ko"},{"@value":"Exploration–exploitation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__07_neural_motion__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第7回 · 用神经网络动起来 — 看视频的机器，做视频的机器", "number": "08", "series": "会看视频的机器，会生成视频的机器 (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/gan", "lab:concept/vector-2d", "lab:concept/loss", "lab:concept/diffusion", "lab:concept/latent-space"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/07_neural_motion/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7회차 · 신경망으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "7회차 · 신경망으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 7회차 · 신경망으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>看视频的机器，做视频的机器 · 第 7 讲 · v0.1（2026-12-19） · 文章 · 安相善（M-Robo 公司 CEO）</p>
+  <p>出处：Goodfellow et al. (2014) GAN, Vondrick et al. (2016) VideoGAN, Tulyakov et al. (2018) MoCoGAN。数字为示例值，可用 tools/ 脚本重新计算。研究室角色插图 © 安相善。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep07.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

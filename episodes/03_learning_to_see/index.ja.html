@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3回目 · データで見る — 映像を見る機械、映像を作る機械</title>
+<meta name="description" content="2D・3D畳み込みとsoftmaxで、手を振る・歩く・ジャンプするを見分ける動作認識の原理を自分で計算し、データの量がなぜ大切かを見ます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3回目 · データで見る">
+<meta property="og:description" content="2D・3D畳み込みとsoftmaxで、手を振る・歩く・ジャンプするを見分ける動作認識の原理を自分で計算し、データの量がなぜ大切かを見ます。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep03.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="3回目 · データで見る — 映像を見る機械、映像を作る機械">
+<meta name="dc.title" content="3回目 · データで見る — 映像を見る機械、映像を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="動画を見る機械、動画を作る機械（movie_x_ai）">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">映像を見る機械、映像を作る機械</a> · 3回目 · <a href="../02_rule_based_seeing/index.html">← 2回目</a> · <a href="../04_video_transformer/index.html">4回目 →</a></div>
+  <h1>データで見る</h1>
+  <p class="sub">小さな窓で絵をなでる畳み込み、時間も一緒になでる3D畳み込み、点数を確率に変えるsoftmax。ルールの代わりに例から学ぶ動作認識器を、実際にいじってみましょう。</p>
+  <p class="by">執筆 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>）· (株)M-Robo 代表 · v0.1（2026-12-19） · 参考資料：LeCun et al. (1998)、Tran et al. (2015) C3D、Carreira & Zisserman (2017) I3D・Kinetics</p>
+  <p><span class="badge">3回目</span><span class="badge live">草稿公開</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep03.webp" alt="手を振る・歩く・ジャンプするハル三人と、小さな四角い虫眼鏡の窓で絵をなぞるアバボット（ちびキャラ表紙、GPT画像で生成）" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>はじめての方へ — 三行要約</h3>
+    <ol class="three"><li><b>何を：</b>人がルールを決める代わりに、例を見て自分で「何を見るか」を学ぶ畳み込みニューラルネットワークの基本計算をしてみます。</li><li><b>なぜ知るべきか：</b>照明が変わっても「歩く形」はそのままです。形を学べば、2回目のルールが崩れたところを越えられます。</li><li><b>どこに使うか：</b>動作認識、生成映像の動作検査（手を振れと指示したら本当に振っているか）、8回目の生成モデルの土台に使います。</li></ol>
+    <details><summary>このページに出てくる言葉・略語の説明</summary><p style="margin:0">畳み込み（小さな数字の窓を絵の上で動かしながら掛けて足すこと）・フィルタ・カーネル（その小さな数字の窓）・3D畳み込み（縦・横・時間を一緒になでる畳み込み）・softmax（点数を合計1の確率に変える計算）・C3D・I3D（映像用の3D畳み込みニューラルネットワークの名前）・Kinetics（人の動作の映像データセット）</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登場人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>解説。段階ごとに質問で始め、解釈で締めます</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手ハル"><b>助手ハル</b>数式の箱で読者の代わりに尋ねます。映像の最初の主人公</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><b>ショウジョウバエ研究員</b>原理から疑い、実験を提案します</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><b>アバボット</b>結果を急ぎ、よく間違えます</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="インターンのシア"><b>インターンのシア</b>落ち着いて数字を読み上げます</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="インターンのモア"><b>インターンのモア</b>ゆっくりでも丁寧に結果を確かめます</div></div>
+</section>
+
+<section id="why">
+  <h2>今日の課題</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>2回目では照明が少し変わるだけでルールが崩れましたね。今日は、ルールを人が書くのではなく、例をたくさん見せて機械に学ばせます。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>例を与えれば自分で覚えるなんて、ルールを書く必要がまったくないということですね！</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>何を覚えるかは知っておかないと。覚えるのは結局、小さな数字の窓なんです。その窓がどんな形をしているか、まず見ましょう。</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>今日は私が手を振ったり、歩いたり、ジャンプしたりする例になってみますね！</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>全体の流れ — 今日積む順番</h2>
+  <div class="box soft"><p style="margin:0">① 小さな数字の窓で絵をなでる（畳み込み）→ ② 時間も一緒になでて動きをつかむ（3D畳み込み）→ ③ 特徴を点数に、点数を確率に変えて動作を選ぶ（softmax）→ ④ 例が多いほど、初めて見る映像にも当たる。③の確率は、7・8回目で「それらしい映像」を測るものさしになります。</p></div>
+  <nav class="toc box soft" aria-label="段階の目次"><b>今日の段階</b><ol><li><a href="#s1">小さな数字の窓を動かして掛けて足すと、形が浮かび上がる</a></li><li><a href="#s2">時間も一緒になでると、動きの向きがつかめる</a></li><li><a href="#s3">点数を確率に変えて、いちばんそれらしい動作を選ぶ</a></li><li><a href="#s4">例が多いほど、初めて見る映像にも当たる</a></li></ol>
+  <a href="#chars">→ 今日の映像設計</a> · <a href="#code">→ 実行コード</a> · <a href="#kg">→ 知識索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">ステップ1</span><span class="badge">畳み込み</span>
+  <h2>小さな数字の窓を動かして掛けて足すと、形が浮かび上がる</h2>
+  <p>博士が3×3の数字の窓を見せます。「この窓を絵の上に置いて掛けて足すと、縦線のあるところだけ大きな値が出ます。」この計算が<b>畳み込み</b>です。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か：</b>2回目のルールは「明るさの差」しか見ていなかったので、照明に弱かったのです。</p><p><b>そのままでは詰まる点：</b>「縦線」「角」「丸い部分」といった形のルールを人が一つずつ書くのは、とても難しいです。</p><p><b>簡単に言うと：</b>小さな数字の窓（フィルタ）を絵の全体に動かしながら掛けて足します。どの窓を使うかは、例を見て機械が自分で直していきます。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">掛けて足すって、正確にはどういうことですか？</p></div><p class="note" style="margin:0">学校の数学で見ると：掛け算と足し算（同じ位置どうし）</p><div class="eq">出力 = Σ（窓の数字 × その位置の絵の数字）</div><table><tr><td>窓</td><td>縦線を探す：三つの行はすべて [−1, 2, −1]。</td></tr><tr><td>Σ</td><td>9つの位置をすべて足します。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>絵の一部が、真ん中の列だけ1の縦線 [0, 1, 0] が三行あります。</p><p>一行：(−1 × 0) + (2 × 1) + (−1 × 0) = 2。三行なので 2 × 3 = <b>6</b>。</p><p>絵の一部がすべて1（一様な面）なら、一行：−1 + 2 − 1 = 0、三行ともに <b>0</b>。一様な面には反応しません。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">窓の探す形と同じところでだけ、大きく出るんですね！</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>拡大鏡を絵の上にゆっくり動かしながら、「ここに縦線がある」と印をつけていくようなものです。</div><div><b>映像制作では</b>画像生成モデルの最初の段階も畳み込みです。輪郭や質感を、この小さな窓たちがまず捉えます。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>縦線の窓を横線の絵に当てると、どうなるでしょう？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>線だから、同じくらい大きく出るでしょう。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>窓の形と絵の形が違えば、打ち消し合うはずです。実際に描いてみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="ハル"><p><b>ハル</b>横線の上では縦線の窓は0や負の数しか出ませんね。横線の窓に変えると6が出ます。</p></div>
+</div>
+  <div class="panel" id="p1"><h4>実験 — 絵を描いて窓を選び、なぞってみる</h4><div class="ctl" id="k1"><span>窓</span><button data-v="v" class="on">縦線を探す</button><button data-v="h">横線を探す</button><button data-v="b">ぼかす</button></div><canvas id="c1" width="640" height="250"></canvas><div class="ctl"><button id="clr1">絵を消す</button></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">左の7×7の絵の点をクリックして、オンオフできます。右は5×5の出力（濃いオレンジほど大きな値）。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>窓の形と同じところだけ出力が大きくなります。窓は「こんな形を探せ」という問いなのです。</li><li>ニューラルネットワークは、こうした窓を数十〜数百個持ち、例を見ながら数字を少しずつ直して、役に立つ形を見つけます。</li><li>明るさ全体が少し上がっても、[−1, 2, −1] の窓の出力はそのままです（合計が0だから）。これが、2回目で崩れた照明の変化に強い理由です。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意点：</b>ここでは窓を人が決めました。実際のニューラルネットワークは、最初はでたらめな値から始めて例で直していきます。学んだ窓が、人の目には必ずしもきれいな線の形には見えません。</p>
+  <div class="quiz" data-ok="한 줄 −5 + 10 − 5 = 0, 세 줄 모두 0입니다. 고른 면에는 반응하지 않습니다." data-hint="창 숫자의 합이 0입니다."><div class="qq">確認クイズ — 縦線の窓 [−1, 2, −1]（三行）を、すべて5の絵の一部に当てると出力は？</div><div class="opts"><button data-ok="1">0</button><button data-ok="0">15</button><button data-ok="0">30</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">ステップ2</span><span class="badge">3D畳み込み</span>
+  <h2>時間も一緒になでると、動きの向きがつかめる</h2>
+  <p>アバボットが尋ねます。「写真一枚だと、歩いているのか立っているのか分からないですよね？」そのとおりです。だから窓を<b>時間の方向にも広げて</b>、前後のシーンを一緒に見ます。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か：</b>一つのシーンだけ見ると、「右へ歩く」と「左へ歩く」が同じ姿勢に見えることがあります。</p><p><b>そのままでは詰まる点：</b>シーンごとに別々になぞって後で合わせると、シーン間の変化（向き、速さ）を見逃しやすいです。</p><p><b>簡単に言うと：</b>縦・横・時間の大きさをもつ窓（3×3×3）で、映像を塊のまま、なでていきます。斜めに並んだ窓は、その向きに動く点だけに強く反応します。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">窓が大きくなると、覚える数字はどれくらい増えますか？</p></div><p class="note" style="margin:0">学校の数学でいうと: 掛け算</p><div class="eq">数字の数 = (3 × 3 × 3) × 入ってくる色の数 × 窓の数 + 窓の数</div><table><tr><td>3 × 3 × 3</td><td>横3、縦3、時間3 = 27マス。</td></tr><tr><td>+ 窓の数</td><td>窓ごとに足す数字（バイアス）が一つずつ。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>2Dの窓一つは 3 × 3 = 9マス、3Dの窓一つは27マスです。</p><p>色3つ（RGB）が入り、窓が64個なら：27 × 3 × 64 = 5,184、バイアス64を足して <b>5,248個</b>。</p><p>同じ条件の2Dなら 9 × 3 × 64 + 64 = 1,792個。時間を見る代償として、約<b>2.9倍</b>になります。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">時間を見るぶん、覚える数字も3倍近く増えるんですね。</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>写真一枚では、ドアが開いているところか閉じているところか分かりませんが、三枚をつなげて見れば分かります。</div><div><b>映像制作では</b>C3D（2015）はこの3×3×3の窓を重ねたニューラルネットワークで、I3D（2017）は2D画像認識ネットワークの窓を時間の方向にふくらませて出発しました。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>右向きの動きの窓に、左へ動く点を見せたらどうなるでしょう？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>動いてはいるから、反応するでしょうね。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>斜めの向きが逆なんです。向きを変えながら二つの窓の点数を比べてみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>右の窓は、右向きの動きに3点、左向きの動きに1点です。立っていれば、どちらも1点ですね。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>実験 — 三つのシーンを一緒になでる窓</h4><div class="ctl" id="dir2"><span>点の動き</span><button data-v="-1">左へ</button><button data-v="0">その場</button><button data-v="1" class="on">右へ</button></div><canvas id="c2" width="640" height="190"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">上から順に、前のシーン、今のシーン、次のシーン（横7マス）。右の窓は ↘ の斜め三マス、左の窓は ↙ の斜め三マスを足します。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>斜めの向きが動きの向きと合ったときだけ、三マスすべてが点灯して3点になります。</li><li>このように時間方向の形を学ぶと、「歩く」と「立つ」を写真一枚よりうまく分けられます。</li><li>ただし、数字が増えるぶん、学習にはより多くの例と計算が必要です（ステップ4）。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意点：</b>実際の3D畳み込みは、色・横・縦・時間を同時に扱い、何層も重ねて長い動きを見ます。ここでは一行の点で原理だけを示しました。</p>
+  <div class="quiz" data-ok="27 × 1 × 32 = 864, 편향 32를 더해 896입니다." data-hint="27 × 색 수 × 창 수 + 창 수."><div class="qq">確認クイズ — 3×3×3の窓が32個、色1つ（白黒）のとき、覚える数字は？（バイアスを含む）</div><div class="opts"><button data-ok="1">896</button><button data-ok="0">864</button><button data-ok="0">2,624</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">ステップ3</span><span class="badge">動作分類</span>
+  <h2>点数を確率に変えて、いちばんそれらしい動作を選ぶ</h2>
+  <p>さて、ハルの映像から三つの特徴を取り出したとします。手がどれだけ上下したか、腰がどれだけ横に動いたか、体全体がどれだけ浮いたか。この数字で<b>手を振る・歩く・ジャンプする</b>のうちどれかを選びます。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か：</b>ニューラルネットワークの最後には、動作ごとの点数が出ます。ところが点数は大きさがばらばらで、比べにくいのです。</p><p><b>そのままでは詰まる点：</b>いちばん大きい点数だけを選ぶと、2.0と1.9のようなきわどい場合と、2.0と0.1のような確かな場合を区別できません。</p><p><b>簡単に言うと：</b>点数を、合計が1になる確率に変えます（softmax）。そうすると「どれだけ確信しているか」まで分かります。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">スコアはどうやって確率に変えるんですか？</p></div><p class="note" style="margin:0">学校の数学で見ると：指数関数と割合</p><div class="eq">確率ᵢ = e^(スコアᵢ) ÷ (e^(スコア₁) + e^(スコア₂) + e^(スコア₃))</div><table><tr><td>e</td><td>約2.718。eのべき乗は必ず正の数になるので、確率として使えます。</td></tr><tr><td>÷ 合計</td><td>全部足すと1になるように割ります。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>スコア：手を振る 2.0、歩く 0.5、ジャンプ 0.1。</p><p>e²·⁰ ≈ 7.39、e⁰·⁵ ≈ 1.65、e⁰·¹ ≈ 1.11。合計 ≈ 10.14。</p><p>確率：7.39 ÷ 10.14 ≈ <b>0.73</b>、1.65 ÷ 10.14 ≈ 0.16、1.11 ÷ 10.14 ≈ 0.11。手を振る動作だと73%確信しています。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">スコアの差が大きいほど、確率はより一方に偏るんですね。</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>テストの点数を「クラスの何%あたりか」に変えると、科目ごとに点数の大きさが違っても比べられます。</div><div><b>映像制作では</b>生成映像を検収するとき、「手を振る」を指示したのに認識器の確率が0.3なら、動作があいまいに作られたということです。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>手が大きく動いて体も大きく浮くと、認識器は何だと言うでしょうか？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>手が動いたんだから、迷わず手を振るでしょう。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>ジャンプのスコアも一緒に上がるはずです。二つの特徴を同時に上げて確率を見ましょう。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="モア"><p><b>モア</b>手0.9、浮いた度合い0.9にすると、手を振る約0.4、ジャンプ約0.5に分かれます。確信が下がりましたね。</p></div>
+</div>
+  <div class="panel" id="p3"><h4>実験 — 特徴三つで動作の確率を出す</h4><div class="ctl"><label>手の上下 <input type="range" id="hand3" min="0" max="1" step="0.05" value="0.9"><output for="hand3"></output></label><label>骨盤の横移動 <input type="range" id="hip3" min="0" max="1" step="0.05" value="0.2"><output for="hip3"></output></label><label>体が浮いた度合い <input type="range" id="up3" min="0" max="1" step="0.05" value="0.1"><output for="up3"></output></label></div><canvas id="c3" width="640" height="170"></canvas><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">スコア ＝ 特徴に重みを掛けて足した値（重みは例示値）。手を振る ＝ 2.4×手 − 0.6×骨盤 − 0.2×浮き、歩く ＝ 2.4×骨盤 − 0.3×手、ジャンプ ＝ 2.4×浮き − 0.3×骨盤。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>特徴が一つだけ大きいと確率は一方に偏り、二つが同時に大きいと確率は分かれます。</li><li>実際のニューラルネットワークは、これらの重みを例を見ながら自分で決めます。ここでは人が決めて、原理だけ見せています。</li><li>確率が低く出た映像は「動作があいまい」というサインなので、生成結果を選ぶときに除外できます。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep03_actions.mp4" poster="../../video/ep03_actions.jpg" controls muted loop playsinline preload="none"></video><div class="cap">左から手を振る（青緑）、歩く（紺）、ジャンプ（橙）。認識器が学ぶ例示動作をコードで作りました。</div></div></div>
+  
+  
+  <p class="limit"><b>注意点：</b>実際の動作認識器は特徴三つではなく、数千個の数値を畳み込みで自分で取り出します。重みと特徴は例示値です。</p>
+  <div class="quiz" data-ok="e¹이 셋이라 각각 1/3입니다." data-hint="같은 값끼리 나누면 똑같이 나뉩니다."><div class="qq">確認クイズ — スコアが[1, 1, 1]で全部同じなら、各動作の確率は？</div><div class="opts"><button data-ok="0">全部1</button><button data-ok="1">全部約0.33</button><button data-ok="0">最初だけ1</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">ステップ4</span><span class="badge">データの量</span>
+  <h2>例が多いほど、初めて見る映像にも合う</h2>
+  <p>ショウジョウバエ研究員が聞きます。「例十個で学んだ認識器は、初めて見るモアの歩きも当てられるでしょうか？」学んだ例はよく当てても、<b>初めて見る映像</b>で外すことはよくあります。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か：</b>学ぶ数（5,248個など）は多いのに例が少ないと、機械は例をまるごと丸暗記してしまいます。</p><p><b>そのままだと詰まる所：</b>暗記した例では100点ですが、服・照明・人が変わった新しい映像では外れます。</p><p><b>簡単に言うと：</b>例を非常に多く（数十万個）集めるか、すでに大きなデータで学んだネットワークから始めて、少しだけ追加で学びます。</p></div><div class="why" style="background:var(--soft)"><h4>この段階は数式なしで</h4><p>数式の代わりに、実験の例の曲線で見ます。学んだ例での正答率と、初めて見る映像での正答率が例の数によってどう近づくかが要点です。曲線は理解を助けるための例示値です。</p></div></div>
+  <div class="daily"><div><b>日常でいえば</b>問題集一冊だけ丸暗記した生徒は、同じ問題は全部解けても、初めて見る問題で行き詰まります。</div><div><b>映像制作では</b>Kinetics-400データは400種類の人の動作にわたり約30万本の映像を集めました。このような大きなデータが映像認識の出発点になりました。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>学んだ例で100点なら十分でしょうか？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>100点なら完璧でしょう！</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>初めて見る映像のスコアも一緒に見るべきです。例の数を減らしたり増やしたりしてみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>例100個のとき、学んだ側は98%、初めて見る側は60%くらいです。差が38%もあります。</p></div>
+</div>
+  <div class="panel" id="p4"><h4>実験 — 例の数と二つの正答率</h4><div class="ctl"><label>例の数 10の <input type="range" id="ex4" min="1" max="5" step="0.1" value="2"><output for="ex4"></output>乗</label></div><canvas id="c4" width="640" height="210"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">灰色：学んだ例での正答率、青緑：初めて見る映像での正答率（例の曲線）。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>例が少ないと、二つの正答率の差（暗記の度合い）が大きくなります。</li><li>例が増えるほど、初めて見る映像の正答率が学んだ側に沿って上がってきます。</li><li>生成モデルも同じです。ハル・シア・モアのように世の中にないキャラクターは例が少ないので、最初の絵（参考画像）を一緒に与える方式（8回のI2V）が必要です。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意点：</b>実際の曲線の形は、ネットワークの大きさ、データの多様性、学習方法によって大きく変わります。ここの数値は例の曲線です。</p>
+  <div class="quiz" data-ok="두 정답률의 차이가 크면 예시를 외운 상태입니다." data-hint="두 정답률의 차이를 봅니다."><div class="qq">確認クイズ — 学んだ例99%、初めて見る映像55%なら、どんな状態ですか？</div><div class="opts"><button data-ok="0">よく学べた</button><button data-ok="1">例を丸暗記した</button><button data-ok="0">例が多すぎる</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>今日の映像設計 — ハル・シア・モア</h2>
+  <p>今日決めたのは三人の映像の<b>動作ラベル</b>です。8回目で映像を作ったあと、ステップ3の方法で「指示した動作が本当に出たか」を確認します。</p>
+<div class="scroll"><table class="t"><tr><th>動作</th><th>ハル</th><th>シア</th><th>モア</th><th>確認する特徴</th></tr>
+<tr><td>手を振る</td><td>両手、大きく</td><td>片手、肩の高さ</td><td>片手、胸の高さで小さく</td><td>手の上下</td></tr>
+<tr><td>歩く</td><td>ぴょんぴょん跳ねながら</td><td>まっすぐ</td><td>ゆっくり</td><td>骨盤の横移動</td></tr>
+<tr><td>ジャンプ</td><td>高く、両腕を上へ</td><td>短く</td><td>そっと（つま先だけ）</td><td>体が浮いた度合い</td></tr></table></div>
+<p class="note">記録：characters/motion_design.jsonのactions。動作の表現は6回目の動きの性格（ハルは大きく・シアは正確・モアは小さく）に合わせました。</p>
+</section>
+<section id="code">
+  <h2>実行コード — このページを自分で動かしてみる</h2>
+  <p>例示動作（棒人形）を関節の角度で描く部分と、畳み込み・softmaxの中核の計算です。</p>
+  <pre><code>import numpy as np
+K = np.array([[-1, 2, -1]] * 3)                 # 縦線を探す窓
+out = [[(K * img[y:y+3, x:x+3]).sum()            # ステップ1：掛けて足す
+        for x in range(5)] for y in range(5)]
+
+score = np.array([2.0, 0.5, 0.1])               # ステップ3：動作のスコア
+prob = np.exp(score) / np.exp(score).sum()      # softmax → [0.73, 0.16, 0.11]</code></pre>
+  <p class="note">全コード: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colabノートブックは準備中です（notebooks/README.md）。</p>
+</section>
+<section id="terms">
+  <h2>用語の整理</h2>
+  <div class="scroll"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td><b>畳み込み</b></td><td>小さな数の窓を絵の上で動かしながら、同じ場所どうしを掛けて足す計算。</td></tr><tr><td><b>フィルタ（カーネル）</b></td><td>畳み込みに使う小さな数の窓。</td></tr><tr><td><b>3D畳み込み</b></td><td>縦・横・時間をまとめて走査する畳み込み。</td></tr><tr><td><b>バイアス</b></td><td>窓ごとに最後に足す数一つ。</td></tr><tr><td><b>softmax</b></td><td>スコアを合計が1の確率に変える計算。</td></tr><tr><td><b>丸暗記（過学習）</b></td><td>学んだ例だけをよく当て、初めて見るデータで外れる状態。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>たとえのまとめ — そして、たとえが外れる点</h2>
+  <div class="scroll"><table class="t"><tr><th>比喩</th><th>ここで外れます</th></tr><tr><td>畳み込みは虫眼鏡で見ること</td><td>虫眼鏡は大きく見せるだけですが、畳み込みの窓は特定の形だけに反応する問いです。</td></tr><tr><td>softmaxはクラスの順位の百分率</td><td>順位は並びだけを残しますが、softmaxはスコアの差の大きさまで確率に含めます。</td></tr><tr><td>丸暗記は問題集の暗記</td><td>ニューラルネットワークは問題と答えをそのまま保存せず、重みの数字に分散して覚えます。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>まとめ — 次の話へ</h2>
+  <div class="scroll"><table class="t"><tr><th>段階</th><th>一言</th><th>式・規則</th></tr><tr><td>1</td><td>小さな窓が形を探す</td><td>出力 = Σ 窓 × 絵</td></tr><tr><td>2</td><td>時間まで走査すると方向がつかめる</td><td>27 × 色 × 窓 + 窓</td></tr><tr><td>3</td><td>スコアを確率に</td><td>eᶻ ÷ Σ eᶻ</td></tr><tr><td>4</td><td>例が多いほど、新しい映像にも合う</td><td>二つの正答率の差</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>小さな窓は近くだけを見ます。次の回では映像全体を区切って、遠くどうしも一度に比べます。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>それから文と映像を同じ位置に置く方法も。プロンプトがなぜ通じるのか、そこから出てきます。</p></div>
+</div>
+  <p><a href="../04_video_transformer/index.html">4回目・どんな映像もわかる機械 →</a></p>
+</section>
+<section id="refs">
+  <h2>著者紹介と参考文献</h2>
+  <p>安相善 — 経済学博士、(株)M-Robo 代表。人工知能分野の論文を書き、大学院で講義をしています。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a></p>
+  <ol><li>LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. Proc. IEEE.</li><li>Tran, D., Bourdev, L., Fergus, R., Torresani, L., & Paluri, M. (2015). Learning spatiotemporal features with 3D convolutional networks. ICCV.</li><li>Carreira, J., & Zisserman, A. (2017). Quo vadis, action recognition? A new model and the Kinetics dataset. CVPR.</li><li>Kay, W. et al. (2017). The Kinetics human action video dataset. arXiv:1705.06950 — <a href="https://arxiv.org/abs/1705.06950">リンク</a></li></ol>
+  <p class="note">このページの数字は理解を助けるための<b>例示値</b>です。映像はすべて tools/make_videos.py がコードで作ったもので、人や他の作品の映像は使っていません。</p>
+</section>
+<section id="tip">
+  <h2>教育者のためのTIP</h2>
+  <h3>運営案</h3><ol><li>30分：ステップ1の絵を描く実験を、生徒が自分でやってみます。</li><li>60分：四つのステップ＋映像。</li><li>課題：自分の動作を三つ撮り、特徴三つ（手・骨盤・体）を目分量で0〜1に書いて、確率を計算します。</li></ol>
+  <h3>よくある誤解</h3>
+  <div class="scroll"><table class="t"><tr><th>誤解</th><th>実際には</th></tr><tr><td>ニューラルネットワークは何の規則もなく学ぶ</td><td>小さな窓で走査するという構造そのものが、人が入れた規則です。</td></tr><tr><td>学んだ例で100点なら完成</td><td>初めて見る映像のスコアを別に測る必要があります。</td></tr><tr><td>スコアが一番大きいものだけ見ればよい</td><td>確率に変えると、どれだけ確信しているかもわかります。</td></tr></table></div>
+  <h3>確認問題（解説は押して開く）</h3><details><summary>スコア[0, 0, 2]のsoftmaxで三番目の確率は約？</summary><p style='margin:0'>e² ≈ 7.39、合計 ≈ 1 + 1 + 7.39 = 9.39 → 約0.79。</p></details><details><summary>3×3×3の窓が16個、色3つなら学ぶ数字は？</summary><p style='margin:0'>27 × 3 × 16 + 16 = 1,296 + 16 = 1,312個。</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知識索引 — このページで探す</h2>
+  <p class="note">概念（Concept）・方法（Method）・応用（Application）・たとえ（Analogy）・開かれた問い（OpenQuestion）に分けました。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> 2D畳み込み</li><li><span class="badge tag">Method</span> 3D畳み込み（C3D・I3D）</li><li><span class="badge tag">Method</span> softmax</li><li><span class="badge tag">Concept</span> 丸暗記と汎化</li><li><span class="badge tag">Application</span> 生成映像の動作検収</li><li><span class="badge tag">Analogy</span> 虫眼鏡で走査</li><li><span class="badge tag">OpenQuestion</span> 世の中にないキャラクターの動作はどう学ぶか</li></ul>
+</section>
+<section id="export">
+  <h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+  <p>このページの概念と参考文献を、機械が読める形式でダウンロードできます。</p>
+  <p><button id="dl-json">JSON-LDをダウンロード</button> <button id="dl-bib">BibTeXをダウンロード</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep03", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "データで見る", "isPartOf": {"@type": "CreativeWorkSeries", "name": "映像を見る機械、映像を作る機械"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "2D畳み込み", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "3D畳み込み（C3D・I3D）", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "softmax", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "丸暗記と汎化", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "生成映像の動作検収", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "虫眼鏡で走査", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "世の中にないキャラクターの動作はどう学ぶか", "additionalType": "OpenQuestion"}], "citation": ["LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. Proc. IEEE.", "Tran, D., Bourdev, L., Fergus, R., Torresani, L., & Paluri, M. (2015). Learning spatiotemporal features with 3D convolutional networks. ICCV.", "Carreira, J., & Zisserman, A. (2017). Quo vadis, action recognition? A new model and the Kinetics dataset. CVPR.", "Kay, W. et al. (2017). The Kinetics human action video dataset. arXiv:1705.06950"]}, "bib": "@misc{ref1,\n  note = {LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. Proc. IEEE.}\n}\n@misc{ref2,\n  note = {Tran, D., Bourdev, L., Fergus, R., Torresani, L., & Paluri, M. (2015). Learning spatiotemporal features with 3D convolutional networks. ICCV.}\n}\n@misc{ref3,\n  note = {Carreira, J., & Zisserman, A. (2017). Quo vadis, action recognition? A new model and the Kinetics dataset. CVPR.}\n}\n@misc{ref4,\n  note = {Kay, W. et al. (2017). The Kinetics human action video dataset. arXiv:1705.06950},\n  url = {https://arxiv.org/abs/1705.06950}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__03_learning_to_see__index", "nodes": [{"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "ja": "ソフトマックス"}, "page": "episodes__03_learning_to_see__index", "anchor": "#terms", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "data", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로"}}, {"id": "lab:concept/noise-temperature", "type": "Concept", "label": {"ko": "흔들기(온도)", "en": "Noise / temperature"}, "page": "episodes__03_learning_to_see__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "rl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__03_learning_to_see__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/memorization", "type": "Concept", "label": {"ko": "외우기", "en": "memorization"}, "page": "episodes__03_learning_to_see__index", "anchor": "#terms", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "공통 구조로 묶지 않고 사실을 하나하나 저장하는 것."}}, {"id": "lab:concept/bias", "type": "Concept", "label": {"ko": "편향", "en": "Bias"}, "page": "episodes__03_learning_to_see__index", "anchor": "#terms", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가중합에 더하는 값. 얼마나 쉽게 반응할지를 정한다."}}, {"id": "lab:room/r02", "type": "Concept", "label": {"ko": "길 전체에 점수 매기기 — 작용", "en": "Action (path score)"}, "page": "episodes__03_learning_to_see__index", "anchor": "#refs", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "art", "llm"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "episodes__03_learning_to_see__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/image-tokens", "type": "Concept", "label": {"ko": "그림 조각", "en": "Image patches"}, "page": "episodes__03_learning_to_see__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작업용 자리를 2×2로 묶은 단위(어림). 832×1216 → 3,952개, 가로세로 2배면 4배."}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "episodes__03_learning_to_see__index", "anchor": "#o4", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__03_learning_to_see__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/exploration", "type": "Topic", "label": {"ko": "탐험과 활용", "en": "Exploration–exploitation"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/generalization", "type": "Topic", "label": {"ko": "일반화·과적합", "en": "Generalization and overfitting"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/unbiasedness", "type": "Topic", "label": {"ko": "불편성", "en": "Unbiasedness"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/euler-lagrange", "type": "Topic", "label": {"ko": "오일러-라그랑주 방정식", "en": "Euler–Lagrange equation"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__03_learning_to_see__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#terms", "confidence": "medium"}, {"s": "lab:concept/noise-temperature", "p": "lab:broader", "o": "lab:topic/exploration", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/memorization", "p": "lab:broader", "o": "lab:topic/generalization", "anchor": "#terms", "confidence": "medium"}, {"s": "lab:concept/bias", "p": "lab:broader", "o": "lab:topic/unbiasedness", "anchor": "#terms", "confidence": "medium"}, {"s": "lab:room/r02", "p": "lab:broader", "o": "lab:topic/euler-lagrange", "anchor": "#refs", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/image-tokens", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#o4", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3회차 · 데이터로 보기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/softmax"},{"@id":"lab:concept/noise-temperature"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/memorization"},{"@id":"lab:concept/bias"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#terms","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/noise-temperature","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"흔들기(온도)","@language":"ko"},{"@value":"Noise / temperature","@language":"en"}],"skos:definition":[{"@value":"가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/exploration"}],"skos:broader":[{"@id":"lab:topic/exploration"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/memorization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"외우기","@language":"ko"},{"@value":"memorization","@language":"en"}],"skos:definition":[{"@value":"공통 구조로 묶지 않고 사실을 하나하나 저장하는 것.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#terms","lab:broader":[{"@id":"lab:topic/generalization"}],"skos:broader":[{"@id":"lab:topic/generalization"}]},{"@id":"lab:concept/bias","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"편향","@language":"ko"},{"@value":"Bias","@language":"en"}],"skos:definition":[{"@value":"가중합에 더하는 값. 얼마나 쉽게 반응할지를 정한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#terms","lab:broader":[{"@id":"lab:topic/unbiasedness"}],"skos:broader":[{"@id":"lab:topic/unbiasedness"}]},{"@id":"lab:room/r02","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길 전체에 점수 매기기 — 작용","@language":"ko"},{"@value":"Action (path score)","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#refs","lab:broader":[{"@id":"lab:topic/euler-lagrange"}],"skos:broader":[{"@id":"lab:topic/euler-lagrange"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/image-tokens","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"그림 조각","@language":"ko"},{"@value":"Image patches","@language":"en"}],"skos:definition":[{"@value":"작업용 자리를 2×2로 묶은 단위(어림). 832×1216 → 3,952개, 가로세로 2배면 4배.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#o4","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/exploration","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"탐험과 활용","@language":"ko"},{"@value":"Exploration–exploitation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/generalization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"일반화·과적합","@language":"ko"},{"@value":"Generalization and overfitting","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/unbiasedness","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"불편성","@language":"ko"},{"@value":"Unbiasedness","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/euler-lagrange","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"오일러-라그랑주 방정식","@language":"ko"},{"@value":"Euler–Lagrange equation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__03_learning_to_see__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "3回目 · データで見る — 映像を見る機械、映像を作る機械", "number": "04", "series": "動画を見る機械、動画を作る機械（movie_x_ai）", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/softmax", "lab:concept/noise-temperature", "lab:concept/turnaround", "lab:concept/memorization", "lab:concept/bias"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/03_learning_to_see/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3회차 · 데이터로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "3회차 · 데이터로 보기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 3회차 · 데이터로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>映像を見る機械、映像を作る機械 · 3回目 · v0.1（2026-12-19）· 文 · アン・サンソン（M-Robo株式会社 代表）</p>
+  <p>出典：LeCun et al. (1998)、Tran et al. (2015) C3D、Carreira & Zisserman (2017) I3D・Kinetics。数値は例示値で、tools/のスクリプトで再計算できます。研究室キャラクター画 © アン・サンソン。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep03.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

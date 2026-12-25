@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выпуск 2 · Видеть по правилам — Видение машины, создание видео машиной</title>
+<meta name="description" content="Разностные кадры и пороги, вычитание медианного фона, оптический поток Лукаса-Канаде — проверьте всё сами и увидите, как правила, не умеющие учитывать освещение, ломаются.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Выпуск 2 · Видеть по правилам">
+<meta property="og:description" content="Разностные кадры и пороги, вычитание медианного фона, оптический поток Лукаса-Канаде — проверьте всё сами и увидите, как правила, не умеющие учитывать освещение, ломаются.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep02.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Выпуск 2 · Видеть по правилам — Видение машины, создание видео машиной">
+<meta name="dc.title" content="Выпуск 2 · Видеть по правилам — Видение машины, создание видео машиной">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Видение машины, создание видео машиной</a> · Выпуск 2 · <a href="../01_video_is_numbers/index.html">← Выпуск 1</a> · <a href="../03_learning_to_see/index.html">Выпуск 3 →</a></div>
+  <h1>Смотреть на правилах, написанных человеком</h1>
+  <p class="sub">Поиск изменившихся пикселей, вычитание фона, оптический поток. Только правилами, которые задаёт человек, мы выясним «что и куда двигалось» и посмотрим, как правила ломаются в момент, когда меняется освещение.</p>
+  <p class="by">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-19) · Основа: Horn & Schunck (1981), Lucas & Kanade (1981), вычитание фона (медианный фильтр)</p>
+  <p><span class="badge">Выпуск 2</span><span class="badge live">Черновик опубликован</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep02.webp" alt="Хару идёт перед неподвижной камерой, на мониторе виден только белый силуэт, а исследователь-дрозофила показывает на облака за окном (изменение освещения) (обложка в стиле чиби, сгенерировано GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Для тех, кто пришёл впервые — три строки о сути</h3>
+    <ol class="three"><li><b>Что:</b> три способа найти движение без обучения, по правилам, заданным человеком: разностные кадры, вычитание фона, оптический поток — проверяем их сами.</li><li><b>Зачем знать:</b> обнаружение движения в CCTV, сжатие видео и создание промежуточных кадров (выпуск 5) — всё это начинается с этих правил.</li><li><b>Где применяется:</b> чтобы измерить величину движения в сгенерированном видео или вычислить промежуточные кадры.</li></ol>
+    <details><summary>Словарь слов и сокращений этой страницы</summary><p style="margin:0">Порог τ (тау, граница, выше которой изменение считается движением) · медиана (центральное значение при упорядочении) · оптический поток (стрелки, показывающие, куда сместился каждый пиксель) · Iₓ (скорость изменения яркости по горизонтали) · Iₜ (изменение яркости во времени)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Действующие лица</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><b>Доктор</b>объясняет, начиная и заканчивая каждый шаг вопросом и выводом</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Ассистент Ха-ру"><b>Ассистент Ха-ру</b>задаёт за читателя вопросы в окне с формулой. Первая героиня видео</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><b>Исследователь-дрозофила</b>сомневается в принципах и предлагает эксперименты</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><b>АбаБот</b>спешит с выводами и часто ошибается</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Стажёрка Сия"><b>Стажёрка Сия</b>спокойно зачитывает числа</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Стажёрка Моа"><b>Стажёрка Моа</b>медленно, но тщательно проверяет результаты</div></div>
+</section>
+
+<section id="why">
+  <h2>Задача на сегодня</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор:</b> в 1-й серии мы считали «изменившиеся блоки». Сегодня идём дальше: по правилам выясняем, что именно и куда двигалось.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Разве изменившееся место — это не то же самое, что место движения? Всё просто.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Вы говорили, что при изменении освещения меняется весь кадр. Значит, весь кадр двигался?</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>Сегодня я проверю на видео, где иду я.</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Общий ход — порядок на сегодня</h2>
+  <div class="box soft"><p style="margin:0">① Отделяем сильно изменившиеся пиксели порогом → ② вычисляем фон и вычитаем его → ③ считаем «куда» по стрелкам, предполагая, что яркость не менялась (оптический поток) → ④ при изменении освещения все три правила ломаются. Это ограничение объясняет, почему в выпуске 3 учатся на данных.</p></div>
+  <nav class="toc box soft" aria-label="Оглавление шагов"><b>Шаги на сегодня</b><ol><li><a href="#s1">Сильно изменившиеся пиксели считаем движением</a></li><li><a href="#s2">Если фон найти и вычесть, объект останется целиком</a></li><li><a href="#s3">Если яркость не меняется, а место сместилось, можно узнать «куда»</a></li><li><a href="#s4">Даже небольшое изменение освещения делает весь кадр «движущимся»</a></li></ol>
+  <a href="#chars">→ Дизайн видео на сегодня</a> · <a href="#code">→ Код</a> · <a href="#kg">→ Индекс знаний</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Шаг 1</span><span class="badge">Разностный кадр</span>
+  <h2>Сильно изменившиеся пиксели считаем движением</h2>
+  <p>Доктор спрашивает: «Можно ли выделить белым только движущиеся участки в видео, где идёт Сия?» Для этого к разности из выпуска 0 нужно добавить один <b>порог</b>.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> на изображении всегда есть небольшой шум, поэтому даже в неподвижных местах разность не ноль.</p><p><b>Где легко застрять:</b> если считать движением любое ненулевое изменение, весь кадр будет мерцать как движущийся.</p><p><b>Проще говоря:</b> движением считаем только разность больше порога τ. Выбираем τ больше шума, но меньше настоящего движения.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Как выбрать порог?</p></div><p class="note" style="margin:0">В школьной математике: неравенство</p><div class="eq">Движение = |текущая яркость − предыдущая яркость| > τ</div><table><tr><td>τ</td><td>порог. Изменение больше него считается движением.</td></tr><tr><td>Шум</td><td>дрожание неподвижных мест. Здесь около ±10.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Возьмём τ = 25. Пиксель, через который прошла голова Сии: 120 → 160, разность 40 > 25 → <b>движение</b>.</p><p>Пиксель стены дрожит от шума: 200 → 210, разность 10 < 25 → <b>неподвижен</b>.</p><p>Если шум колеблется в противоположные стороны (190 → 210), разность 20. Если взять τ меньше 20, стена тоже будет считаться движением.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Значит, τ должен быть больше удвоенной амплитуды шума.</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> в тихой комнате слышен даже шёпот, а в шумной — только громкие слова выше определённой громкости.</div><div><b>В видеоработе</b> при оценке «движение слишком слабое» для сгенерированного видео используют долю пикселей, превысивших порог.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Что будет, если взять τ очень низким?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Поймаем даже мелкие движения — значит, будет точнее.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Вы поймаете и шум. Уменьшите порог и посмотрите, насколько фон станет белым.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>При шуме 6 и τ = 10 больше 20 % фона будет считаться движением.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Эксперимент — порог и шум</h4><canvas id="c1" width="640" height="200"></canvas><div class="ctl"><label>Порог τ <input type="range" id="th1" min="2" max="80" step="1" value="25"><output for="th1"></output></label><label>Сила шума <input type="range" id="nz1" min="0" max="20" step="1" value="6"><output for="nz1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Слева предыдущий кадр, в центре текущий (круг сместился вправо), справа пиксели, сочтённые движением (белые).</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Слишком низкий τ — шум считается движением, слишком высокий — настоящее движение пропускается.</li><li>Кроме того, однородные участки (например, центр круга) при движении не дают разности — ловится только край.</li><li>Поэтому, чтобы целиком узнать, «что двигалось», сначала нужно отдельно получить фон (шаг 2).</li></ol>
+  
+  
+  
+  <p class="limit"><b>Важно:</b> предполагается, что шум равномерно распределён по сцене. В тёмных местах шум сильнее, и один порог плохо подходит ко всему кадру.</p>
+  <div class="quiz" data-ok="차이 25는 30보다 작으므로 정지로 봅니다." data-hint="차이를 구해 τ와 비교합니다."><div class="qq">Проверочный вопрос — при τ = 30 пиксель, изменившийся с 90 до 115, считается?</div><div class="opts"><button data-ok="0">движением</button><button data-ok="1">стоять</button><button data-ok="0">неизвестно</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Шаг 2</span><span class="badge">Вычитание фона</span>
+  <h2>Если найти фон и вычесть, объект останется целиком</h2>
+  <p>Пусть камера неподвижна. Если знать <b>фон</b>, когда никто не проходит, можно вычесть его из текущей сцены и получить силуэт человека целиком.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> шаг 1 при сравнении с предыдущим кадром даёт только края предмета.</p><p><b>Где легко застрять:</b> если взять фон из одного кадра, в фон попадёт случайно проходящий человек.</p><p><b>Проще говоря:</b> по нескольким кадрам берём медиану яркости каждого пикселя как фон. Кратковременно проходящий предмет не меняет медиану.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Почему медиана, а не среднее?</p></div><p class="note" style="margin:0">По школьной математике: среднее и медиана</p><div class="eq">Фон = медиана N значений яркости из одного и того же места</div><table><tr><td>Медиана</td><td>Значение в середине, когда всё выстроено по порядку. Из 9 — пятое.</td></tr><tr><td>Среднее</td><td>Сумма всех, делённая на их количество.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>9 пикселей стены: [100, 101, 99, 100, 230, 231, 100, 98, 102]. В 5-м и 6-м кадрах через них прошла Сия (230, 231).</p><p>Среднее: сумма 1161 ÷ 9 = <b>129</b>. Из-за Сии стало светлее на 29.</p><p>Медиана: по порядку 98, 99, 100, 100, <b>100</b>, 101, 102, 230, 231 → в середине <b>100</b>. Точно яркость настоящей стены.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Даже при двух выбросах значение в середине не сдвинулось!</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> средний рост класса подскакивает, если придёт один баскетболист, а рост ученика в середине почти не меняется.</div><div><b>В работе с видео</b> удаление прохожих из ролика и сохранение пустой улицы — это именно медианный фон.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Что будет, если Сия стоит на одном месте в 5 из 9 кадров?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Медиана устойчивая, так что стена всё равно останется.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Думаю, если больше половины, значение в середине изменится. Давай увеличим число прошедших кадров.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>Начиная с 5 кадра медиана станет моей яркостью. Я стала фоном.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Эксперимент — средний фон и медианный фон</h4><canvas id="c2" width="640" height="210"></canvas><div class="ctl"><label>Сколько кадров Сия стоит на месте <input type="range" id="ob2" min="0" max="9" step="1" value="2" data-unit="장"><output for="ob2"></output></label></div><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">9 пикселей одного места. Серые столбики — стена (около 100), розовые — Сия (около 230).</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Если объект есть меньше чем в половине кадров, медиана сохраняет фон.</li><li>Среднее сдвигается, даже если объект прошёл всего один кадр.</li><li>Но объект, который долго стоит, и медленно меняющийся свет не удержит даже медиана.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_detect.mp4" poster="../../video/ep02_detect.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Слева исходная сцена, в центре разность кадров (этап 1), справа вычитание фона (этап 2). Посередине свет на миг становится ярче.</div></div></div>
+  
+  
+  <p class="limit"><b>Важно:</b> если камера движется, сам фон меняется от кадра к кадру, и этот способ напрямую не работает.</p>
+  <div class="quiz" data-ok="줄 세우면 49, 50, 51, 52, 200 → 가운데 51입니다." data-hint="크기순으로 줄 세웁니다."><div class="qq">Проверка — медиана [50, 52, 200, 51, 49]?</div><div class="opts"><button data-ok="0">50</button><button data-ok="1">51</button><button data-ok="0">80.4</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Этап 3</span><span class="badge">Оптический поток</span>
+  <h2>Яркость та же, меняется только место — так находим «куда»</h2>
+  <p>Исследователь-дрозофила спрашивает: «Понятно, что объект сдвинулся, но на сколько пикселей вправо?» Это находит <b>оптический поток</b>. Для каждого пикселя записывают направление и расстояние сдвига стрелкой.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> этапы 1 и 2 говорят только «сдвинулось / нет». Чтобы сделать промежуточный кадр, нужны «насколько и куда».</p><p><b>Где простой способ ломается:</b> если искать пару для каждой точки одного цвета, в однородных местах пары находятся неверно.</p><p><b>Проще говоря:</b> предполагаем, что яркость точки при движении не меняется. Тогда по тому, насколько яркость наклонена по горизонтали и как она изменилась во времени, можно вычислить расстояние сдвига.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Как по двум значениям яркости получить расстояние?</p></div><p class="note" style="margin:0">По школьной математике: линейное уравнение</p><div class="eq">Iₓ × u + Iₜ = 0  →  u = −Iₜ ÷ Iₓ</div><table><tr><td>Iₓ</td><td>Насколько меняется яркость при шаге на 1 пиксель вправо.</td></tr><tr><td>Iₜ</td><td>Насколько изменилась яркость в той же точке через один кадр.</td></tr><tr><td>u</td><td>Сдвиг вправо (в пикселях).</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Яркость справа налево по горизонтали падает на 10 за каждый пиксель (Iₓ = −10). Наклон тот же, меняется только место.</p><p>Через один кадр в той же точке яркость выросла на 20 (Iₜ = +20). Значит, более яркая часть слева переехала сюда.</p><p>u = −Iₜ ÷ Iₓ = −20 ÷ (−10) = <b>2 пикселя</b>. Наклон сдвинулся вправо на 2 пикселя.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Чем круче наклон яркости, тем больше Iₜ при том же движении.</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> в тёмной комнате по сдвигу края пятна фонарика на стене можно понять, насколько сдвинулась рука.</div><div><b>В работе с видео</b> создание промежуточных кадров на шаге 5 (например RIFE) переносит пиксели вдоль оптического потока.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>А правда ли этот расчёт верен, если сдвиг 6 пикселей?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Формула есть, значит, любое число пикселей подойдёт.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Эта формула выведена для «небольшого» сдвига. Давай увеличим расстояние.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Моа</b>При ширине наклона 4 пикселя почти правильно для 1 пикселя, а при 6 расчёт выходит меньше реального.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Эксперимент — сдвигаем наклон яркости и считаем расстояние</h4><canvas id="c3" width="640" height="220"></canvas><div class="ctl"><label>Реальный сдвиг <input type="range" id="sh3" min="0" max="10" step="0.5" value="2" data-unit="픽셀"><output for="sh3"></output></label><label>Ширина наклона <input type="range" id="ew3" min="1" max="10" step="0.5" value="4" data-unit="픽셀"><output for="ew3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Серым — предыдущая сцена, бирюзовым — яркость текущей. u найдено по всем точкам окна (Лукас–Канаде, одномерный вариант).</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Пока сдвиг меньше ширины наклона, расчёт почти совпадает с реальным.</li><li>Если сдвиг большой, предположение «немного сдвинулось» нарушается и расчёт ошибается. Поэтому настоящие инструменты уменьшают картинку, чтобы большой сдвиг стал маленьким, и только потом считают.</li><li>В однородной области (Iₓ = 0) вычислить нельзя. Движение на белой стене не видно.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_flow.mp4" poster="../../video/ep02_flow.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Над медленно вращающимся узором нарисован оптический поток (оранжевые стрелки). В центре почти нет движения, к краям стрелки длиннее.</div></div></div>
+  
+  
+  <p class="limit"><b>Важно:</b> предположение о неизменной яркости ломается, если меняется свет или проходит тень (этап 4). В реальном двумерном случае нужно решать и Iᵧ.</p>
+  <div class="quiz" data-ok="u = −15 ÷ (−5) = 3픽셀입니다." data-hint="u = −Iₜ ÷ Iₓ."><div class="qq">Проверка — Iₓ = −5, Iₜ = +15. Чему равно u?</div><div class="opts"><button data-ok="0">−3 пикселя</button><button data-ok="1">3 пикселя</button><button data-ok="0">75 пикселей</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Этап 4</span><span class="badge">Границы правила</span>
+  <h2>Даже небольшое изменение света делает движением весь кадр</h2>
+  <p>Моа обеспокоенно говорит: «Облако прошло, и комната чуть посветлела, а весь кадр стал белым». Все три правила считают «разница яркости = движение».</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> в реальных видео свет, тени и дрожание камеры появляются постоянно.</p><p><b>Где ломается:</b> если повысить τ, то изменения света не будут мешать, но и реальное движение пропадёт.</p><p><b>Проще говоря:</b> вместо того чтобы добавлять правила вручную, покажем много примеров и пусть система сама выучит, что считать движением (этап 3).</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">На сколько процентов должен стать ярче свет, чтобы весь фон стал движением?</p></div><p class="note" style="margin:0">По школьной математике: проценты и неравенство</p><div class="eq">Разница фона = яркость фона × доля увеличения  >  τ ?</div><table><tr><td>Яркость фона</td><td>Здесь 200.</td></tr><tr><td>τ</td><td>Как на этапе 1 — 25.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Прибавка 12%: 200 × 0.12 = 24 < 25 → 겨우 정지로 남습니다.</p><p>Прибавка 15%: 200 × 0.15 = <b>30 > 25</b> → весь фон считается движением.</p><p>Чтобы τ = 25 сработал правильно, для яркости 200 прибавка должна быть не больше 12.5%. 25 ÷ 200 = 0.125.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Чем ярче фон, тем он слабее к свету.</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> это как когда при включении света одновременно срабатывает датчик движения.</div><div><b>В работе с видео</b> «мерцание» в сгенерированном ролике — это свет, который меняется от кадра к кадру. При проверке по правилам движения весь кадр будет считаться движением.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Если поднять τ до 40, проблема решится?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Тогда свет не будет попадать в движение — значит, решено!</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Настоящее движение с разницей меньше 40 тоже исчезнет. Давай смотреть оба.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>При τ = 40 выдержит прибавку до 20%, но моя голова на этапе 1 (разница 40) тоже окажется на границе.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Эксперимент — изменение света и порог</h4><canvas id="c4" width="640" height="170"></canvas><div class="ctl"><label>Изменение света <input type="range" id="li4" min="0" max="30" step="1" value="12" data-unit="%"><output for="li4"></output></label><label>Порог τ <input type="range" id="ta4" min="5" max="60" step="1" value="25"><output for="ta4"></output></label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Три фона с разной яркостью (80, 140, 200) и движущийся объект (разница 40).</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>На светлых местах одинаковая доля изменения света даёт большую разницу.</li><li>Какое бы τ ни выбрать, трудно одновременно игнорировать свет и ловить движение везде.</li><li>Чтобы выйти за эти границы, на этапе 3 система учится на примерах тому, как выглядит движение.</li></ol>
+  
+  <div class="ai-judge"><h4>Результат ИИ — можно ли сразу использовать? — баллы движения в сгенерированном видео</h4><p>Измерили «величину движения» сгенерированного видео через разницу кадров, и значение оказалось очень высоким. Можно ли считать, что движение сильное?</p><details><summary>Показать ответ</summary><p style="margin:0">Пока нет. Если мерцает весь кадр или дрожит свет, разница кадров тоже растёт. Смотрите разницу и на краях кадра (фон): если и там велика, в первую очередь подозревайте мерцание.</p></details></div>
+  
+  <p class="limit"><b>Важно:</b> в настоящих камерах есть автоматическая подстройка яркости (экспозиция), поэтому изменения света выглядят сложнее.</p>
+  <div class="quiz" data-ok="100 × 0.25 = 25이므로 25%를 넘으면 잡힙니다." data-hint="τ ÷ 배경 밝기."><div class="qq">Проверка — яркость фона 100, τ = 25. При каком изменении света фон начнёт считаться движением?</div><div class="opts"><button data-ok="0">Больше 12.5%</button><button data-ok="1">Больше 25%</button><button data-ok="0">Больше 50%</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Дизайн видео на сегодня — Ха-ру, Сия и Моа</h2>
+  <p>Сегодня договорились о <b>величине движения</b> для трёх персонажей. Чтобы «махание рукой» у Ду Ру было большим, у Моа маленьким, а у Сии точным, запишем цели в виде доли пикселей, превышающих порог (τ = 25).</p>
+<div class="scroll"><table class="t"><tr><th>Персонаж</th><th>Цель по доле пикселей движения (пример)</th><th>значение</th></tr>
+<tr><td>Ду Ру</td><td>12~18%</td><td>Рука большая, тело тоже двигается</td></tr>
+<tr><td>Сия</td><td>6~10%</td><td>Точно и ровно, сколько нужно</td></tr>
+<tr><td>Моа</td><td>3~6%</td><td>Маленько и мягко</td></tr></table></div>
+<p class="note">Видео, сгенерированное на 8 занятии, будет проверяться по этим критериям. Если доля движения на краях кадра больше 2%, в первую очередь подозреваем мерцание (этап 4). Запись: characters/motion_design.json.</p>
+</section>
+<section id="code">
+  <h2>Код — запустите эту страницу сами</h2>
+  <p>Ядро, которое запускает три правила (разница кадров, вычитание фона, оптический поток) в OpenCV.</p>
+  <pre><code>g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+move1 = cv2.absdiff(g, prev) &gt; 25                 # Этап 1: разница кадров &gt; τ
+bg = np.median(frames, axis=0)                    # Этап 2: медианный фон
+move2 = cv2.absdiff(g, bg.astype(np.uint8)) &gt; 25
+flow = cv2.calcOpticalFlowFarneback(prev, g, None,
+          0.5, 3, 15, 3, 5, 1.2, 0)               # Этап 3: оптический поток (dx, dy)</code></pre>
+  <p class="note">Полный код: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab-блокнот готовится (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Словарь терминов</h2>
+  <div class="scroll"><table class="t"><tr><th>слово</th><th>значение</th></tr><tr><td><b>Порог τ</b></td><td>Если изменение больше этого значения, считаем движением.</td></tr><tr><td><b>Медиана</b></td><td>Значение в середине, когда всё выстроено по порядку. Меньше реагирует на выбросы.</td></tr><tr><td><b>Вычитание фона</b></td><td>Способ: получить сцену без объекта и вычесть её из текущей.</td></tr><tr><td><b>Оптический поток</b></td><td>Набор стрелок, показывающих направление и расстояние сдвига каждого пикселя.</td></tr><tr><td><b>Предположение о неизменной яркости</b></td><td>Исходная идея оптического потока: при движении яркость точки не меняется.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Собрание аналогий — и где они перестают работать</h2>
+  <div class="scroll"><table class="t"><tr><th>Аналогия</th><th>Где здесь ошибка</th></tr><tr><td>Датчик движения со светом</td><td>Настоящие датчики смотрят также в инфракрасном диапазоне и меньше поддаются изменению света.</td></tr><tr><td>Фонарик, следующий за краем</td><td>На однородной стене, где нет краёв, ничего нельзя проследить.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Итоги — к следующему выпуску</h2>
+  <div class="scroll"><table class="t"><tr><th>шаг</th><th>строка</th><th>формула / правило</th></tr><tr><td>1</td><td>Движением считаем только сильно изменившиеся пиксели</td><td>|Iₜ − Iₜ₋₁| > τ</td></tr><tr><td>2</td><td>Вычитаем медианный фон</td><td>Фон = медиана</td></tr><tr><td>3</td><td>Расчёт расстояния по предположению о неизменной яркости</td><td>u = −Iₜ ÷ Iₓ</td></tr><tr><td>4</td><td>Ломается при изменении света</td><td>фон × доля > τ</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Вместо того чтобы добавлять всё больше правил, покажем много примеров и пусть система сама найдёт, как выглядит «движение».</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Наконец-то нейросеть!</p></div>
+</div>
+  <p><a href="../03_learning_to_see/index.html">Занятие 3 · Учимся на данных →</a></p>
+</section>
+<section id="refs">
+  <h2>Об авторе и ссылки</h2>
+  <p>Ан Сансон — доктор экономики, генеральный директор M-Robo. Пишет статьи по искусственному интеллекту и ведёт занятия в аспирантуре. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Об авторе</a></p>
+  <ol><li>Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.</li><li>Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.</li><li>Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.</li><li>motion_ai_series 5-1 CCTV: выбрасывание мусора — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html">ссылка</a></li></ol>
+  <p class="note">Числа на этой странице — <b>примерные значения</b> для понимания. Все видео созданы кодом tools/make_videos.py; люди и чужие работы не использовались.</p>
+</section>
+<section id="tip">
+  <h2>Советы для преподавателя</h2>
+  <h3>План занятия</h3><ol><li>30 минут: этапы 1·2 и одно видео.</li><li>60 минут: все четыре этапа. Блок «решение» на этапе 4 используйте как тему для обсуждения.</li><li>Задание: сравните долю разницы кадров для видео у окна и для видео внутри помещения.</li></ol>
+  <h3>Частые заблуждения</h3>
+  <div class="scroll"><table class="t"><tr><th>Заблуждение</th><th>На самом деле</th></tr><tr><td>Изменённое место — значит, движущееся</td><td>Свет, тени и шум тоже меняют пиксели.</td></tr><tr><td>Среднего фона достаточно</td><td>Его тянет даже к объекту, который прошёл на мгновение. Медиана устойчивее.</td></tr><tr><td>Оптический поток хорошо измеряет и большие движения</td><td>Он предполагает малый сдвиг, поэтому большие движения надо обрабатывать отдельно, уменьшая изображение.</td></tr></table></div>
+  <h3>Вопросы для проверки (нажмите, чтобы раскрыть ответ)</h3><details><summary>Чему равны среднее и медиана [10, 12, 11, 250, 9, 10, 11]?</summary><p style='margin:0'>Сумма 313 ÷ 7 ≈ 44.7. Медиана: по порядку 9, 10, 10, 11, 11, 12, 250 → в середине 11.</p></details><details><summary>Iₓ = 8, Iₜ = −24. Чему равно u?</summary><p style='margin:0'>u = −(−24) ÷ 8 = 3 пикселя.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Указатель знаний — искать на этой странице</h2>
+  <p class="note">Разделено на: концепция (Concept) · метод (Method) · применение (Application) · аналогия (Analogy) · открытый вопрос (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> Разница кадров и порог</li><li><span class="badge tag">Method</span> Вычитание медианного фона</li><li><span class="badge tag">Method</span> Оптический поток Лукаса–Канаде</li><li><span class="badge tag">Concept</span> Предположение о неизменной яркости</li><li><span class="badge tag">Application</span> Проверка мерцания сгенерированного видео</li><li><span class="badge tag">Analogy</span> Датчик движения со светом</li><li><span class="badge tag">OpenQuestion</span> Как отделить изменение света от движения</li></ul>
+</section>
+<section id="export">
+  <h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+  <p>Скачайте концепции и библиографию этой страницы в машиночитаемом формате.</p>
+  <p><button id="dl-json">Скачать JSON-LD</button> <button id="dl-bib">Скачать BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep02", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Смотреть на правилах, написанных человеком", "isPartOf": {"@type": "CreativeWorkSeries", "name": "A machine that sees video, a machine that makes video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Разница кадров и порог", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Вычитание медианного фона", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Оптический поток Лукаса–Канаде", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Предположение о неизменной яркости", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Проверка мерцания сгенерированного видео", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Датчик движения со светом", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Как отделить изменение света от движения", "additionalType": "OpenQuestion"}], "citation": ["Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.", "Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.", "Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.", "motion_ai_series 5-1 CCTV: выбрасывание мусора"]}, "bib": "@misc{ref1,\n  note = {Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.}\n}\n@misc{ref2,\n  note = {Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.}\n}\n@misc{ref3,\n  note = {Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.}\n}\n@misc{ref4,\n  note = {motion_ai_series 5-1 CCTV: выбрасывание мусора},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_seeing__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ru": "Шум"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "Среднее"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#o4", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#p2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#o4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/multi-head"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p2","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#o4","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Выпуск 2 · Видеть по правилам — Видение машины, создание видео машиной", "number": "03", "series": "Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/mean", "lab:concept/turnaround", "lab:concept/vector-2d", "lab:concept/multi-head"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/02_rule_based_seeing/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Машина, которая смотрит видео, и машина, которая делает видео · Занятие 2 · v0.1 (2026-12-19) · Текст · Ан Сансун (генеральный директор M-Robo)</p>
+  <p>Источники: Horn & Schunck (1981), Lucas & Kanade (1981), вычитание фона (медианный фильтр). Числа — примерные, пересчитать можно скриптами из tools/. Иллюстрации персонажей лаборатории © Ан Сансун.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

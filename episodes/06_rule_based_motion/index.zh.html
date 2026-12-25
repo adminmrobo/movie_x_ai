@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第6回 · 按规则动起来——看视频的机器，做视频的机器</title>
+<meta name="description" content="直接移动关键帧补间、缓动曲线与正向运动学（关节角度 → 指尖位置），并用缓动值确定三个角色的动作个性。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第6回 · 按规则动起来">
+<meta property="og:description" content="直接移动关键帧补间、缓动曲线与正向运动学（关节角度 → 指尖位置），并用缓动值确定三个角色的动作个性。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep06.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第6回 · 按规则动起来——看视频的机器，做视频的机器">
+<meta name="dc.title" content="第6回 · 按规则动起来——看视频的机器，做视频的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="会看视频的机器，会生成视频的机器 (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">看视频的机器，做视频的机器</a> · 第6回 · <a href="../05_noise_inbetween/index.html">← 第5回</a> · <a href="../07_neural_motion/index.html">第7回 →</a></div>
+  <h1>按规则动起来</h1>
+  <p class="sub">两张关键帧与中间的填充规则、先加速后减速的缓动、用关节角度确定指尖的骨架。仅靠人定的规则，为小日、诗亚、茉雅赋予各自不同的动作个性。</p>
+  <p class="by">文 · 安尚善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>）· (株)M-Robo 代表 · v0.1（2026-12-19）· 参考资料：Lasseter (1987) 动画原理、Penner (2002) 缓动函数、正向运动学（Forward Kinematics）</p>
+  <p><span class="badge">第6回</span><span class="badge live">初稿公开</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep06.webp" alt="在三条线上以不同速度行走的小日（弹跳）、诗亚（笔直）、茉雅（缓慢），以及身后的关节人偶手臂（Chibi 封面，GPT 图像生成）" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>写给初次阅读的你 — 三句话概要</h3>
+    <ol class="three"><li><b>做什么：</b>作为制作的第一步，不用神经网络，仅靠人定的规则（关键帧、缓动、骨架）让角色动起来。</li><li><b>为什么要懂：</b>规则动画精确且轻量，但需要大量手工。这份辛苦正是第7、8回转向神经网络的原因。</li><li><b>用在哪里：</b>在生成视频的提示词里写“慢慢回头”“弹跳着”等动作个性时，先理解这些话对应的是什么曲线。</li></ol>
+    <details><summary>本页出现的术语与缩写解释</summary><p style="margin:0">关键帧（人定的重要瞬间画面）· 补间（用计算填充关键帧之间）· 缓动（先加速后减速的速度曲线）· 正向运动学（由关节角度计算指尖位置）· 回弹（越过目标再折回的运动）</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登场人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>讲解。每一步用问题开场，以解释收尾</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手哈鲁"><b>助手哈鲁</b>在公式框中替读者提问。视频的第一位主角</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><b>果蝇研究员</b>从原理开始质疑，并提出实验</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><b>算盘宝</b>总是急于看结果，常常算错</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="实习生西娅"><b>实习生西娅</b>冷静地读出数字</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="实习生茉雅"><b>实习生茉雅</b>虽然慢，但仔细地核对结果</div></div>
+</section>
+
+<section id="why">
+  <h2>今日任务</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>现在轮到制作了。从最古老的方法开始，由人指定“从这里到那里用多少秒”的规则动画。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>只要给出起点和终点，中间匀速走过去就行了吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>匀速看起来像机器。人出发时会慢，到达时也会慢。</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="茉雅"><p><b>茉雅</b>今天我们三个要在同一条路上各自走出不同的样子！</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>整体流程 — 今天要积累的顺序</h2>
+  <div class="box soft"><p style="margin:0">① 在两张关键帧之间匀速填充（补间）→ ② 改为先加速后减速（缓动）→ ③ 用关节角度确定手脚末端（骨架）→ ④ 给三人不同的动作个性。费力的④正是通往第7回神经网络的线索。</p></div>
+  <nav class="toc box soft" aria-label="本话目录"><b>今日步骤</b><ol><li><a href="#s1">只要定下两个场景，中间用计算填充</a></li><li><a href="#s2">出发和到达处慢慢动，才显得有生气</a></li><li><a href="#s3">两个关节角度决定指尖位置</a></li><li><a href="#s4">同一条路，三人走法各不相同</a></li></ol>
+  <a href="#chars">→ 今日视频设计</a> · <a href="#code">→ 运行代码</a> · <a href="#kg">→ 知识索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">步骤 1</span><span class="badge">关键帧</span>
+  <h2>只要定下两个场景，中间用计算填充</h2>
+  <p>博士说：“小日从40走到400，用时1.2秒。”只需定下起点和终点两个<b>关键帧</b>，中间的场景用计算填充。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>按24fps算，1.2秒就有29张画面。一张张手绘太慢了。</p><p><b>直接做会卡在哪：</b>只画重要瞬间、中间留空，视频就会断断续续。</p><p><b>简单说：</b>把时刻t换算成0到1，再按这个比例在起点和终点之间填充（与第5回的“移动”相同的公式）。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">中间场景的位置怎么算？</p></div><p class="note" style="margin:0">用中学数学看：一次函数</p><div class="eq">位置(t) = 起点 + (终点 − 起点) × (t ÷ 所用时间)</div><table><tr><td>t</td><td>已经过的时间（秒）。</td></tr><tr><td>t ÷ 所用时间</td><td>从0到1前进的比例。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>起点40，终点400，用时1.2秒。</p><p>t = 0.3秒：比例 0.3 ÷ 1.2 = 0.25 → 40 + 360 × 0.25 = <b>130</b>。</p><p>24fps时画面数为 1.2 × 24 = 28.8 → 到终点共 <b>29张</b>。其中只有2张是人定的。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">29张里只定2张就行，轻松多了。</p></div></div></div>
+  <div class="daily"><div><b>生活中的比喻：</b>就像导航只要知道出发地和目的地，就会自动画出中间的路。</div><div><b>视频制作中：</b>动画工具（如Blender）的关键帧功能，以及Veo、Flow的“首帧·尾帧”功能，都是这个思路。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>如果把用时缩短到0.6秒，场景之间的间距会怎样？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>同样的距离用一半时间走完，间距就是两倍吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>应该是这样。不过也一起确认一下画面数吧。</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="哈鲁"><p><b>小日</b>0.6秒就是15张画面，场景间距从12.5变成25，翻了一倍。这样看起来就更快了。</p></div>
+</div>
+  <div class="panel" id="p1"><h4>实验——用两张关键帧填充</h4><canvas id="c1" width="640" height="150"></canvas><div class="ctl"><label>用时 <input type="range" id="du1" min="0.4" max="3" step="0.1" value="1.2" data-unit="초"><output for="du1"></output></label><label>fps <select id="fp1"><option>12</option><option selected>24</option></select></label><label>时刻 t <input type="range" id="tt1" min="0" max="1" step="0.01" value="0.25"><output for="tt1"></output>（比例）</label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">橙色方块是关键帧（人定的场景），灰点是用计算填充的场景。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>场景间距全都相等，所以出发和到达显得生硬。</li><li>用时越短，场景间距越大，看起来越快。</li><li>从起点和终点处把间距收窄，就是下一步的缓动。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意：</b>真实的动作不只是一个位置，而是多个手脚角度一起变化（步骤3）。</p>
+  <div class="quiz" data-ok="비율 0.5 ÷ 2 = 0.25, 200 × 0.25 = 50입니다." data-hint="먼저 비율을 구합니다."><div class="qq">随堂测验——起点0、终点200、用时2秒时，t = 0.5秒的位置是？</div><div class="opts"><button data-ok="0">25</button><button data-ok="1">50</button><button data-ok="0">100</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">步骤 2</span><span class="badge">缓动</span>
+  <h2>出发和到达处慢慢动，才显得有生气</h2>
+  <p>正如果蝇研究员所说，人会慢慢出发，加速后再慢慢停下。只需对时间比例套用一条<b>曲线</b>即可，这条曲线叫缓动。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>匀速看起来像机器人。</p><p><b>直接做会卡在哪：</b>逐帧手动修改位置，很难做出平滑的曲线。</p><p><b>简单说：</b>选一条把0到1的时间比例变换为0到1的进度比例的曲线。只改变曲线形状，动作个性就会改变。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">套用曲线是什么意思？</p></div><p class="note" style="margin:0">用中学数学看：三次函数</p><div class="eq">进度 = 4t³（t < 0.5일 때),  1 − (−2t + 2)³ ÷ 2 (t ≥ 0.5일 때)</div><table><tr><td>t</td><td>时间比例（0到1）。</td></tr><tr><td>进度</td><td>实际走过距离的比例（0到1）。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>若是匀速，t = 0.25时进度也是0.25（25%）。</p><p>三次缓动：4 × 0.25³ = 4 × 0.015625 = <b>0.0625（6.25%）</b>。仍在慢慢出发。</p><p>t = 0.5时，4 × 0.125 = <b>0.5</b>。中间赶上进度，之后慢慢停下。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">时间过了四分之一，却只走了6%，难怪出发这么平稳。</p></div></div></div>
+  <div class="daily"><div><b>生活中的比喻：</b>电梯在出发和停止时慢慢动，乘客不会觉得突然。</div><div><b>视频制作中：</b>“回弹（back）”曲线会越过目标一点再折回，带来弹跳感，适合小日的动作个性。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>回弹曲线会越过目标多少呢？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>目标是1，不可能超过1吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>画出图像就知道了。选一下回弹曲线看看。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="西娅"><p><b>诗亚</b>最高会升到1.10，然后回到1。越过目标10%。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>实验——选择缓动曲线</h4><div class="ctl" id="ez2"><span>曲线</span><button data-v="linear">匀速</button><button data-v="sine">正弦</button><button data-v="cubic" class="on">三次</button><button data-v="back">回弹</button></div><canvas id="c2" width="640" height="220"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">左边是时间比例（横轴）与进度比例（纵轴）的曲线，右边是按该曲线移动的点。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>曲线的斜率就是该瞬间的速度。起点和终点处平缓，就表示慢慢出发和停止。</li><li>回弹曲线会越过1再折回，因此显得轻快有弹性。</li><li>生成模型提示词里的“平滑地”“弹跳着”，本质上就是在要这类曲线。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_easing.mp4" poster="../../video/ep06_easing.jpg" controls muted loop playsinline preload="none"></video><div class="cap">从上到下：小日（回弹，1.2秒）、诗亚（三次，1.6秒）、茉雅（正弦，2.4秒）。同样的距离，走的是不同曲线。</div></div></div>
+  
+  
+  <p class="limit"><b>注意：</b>缓动只改变出发和到达的感觉。走路时腿怎么动，需另行设定（步骤3）。</p>
+  <div class="quiz" data-ok="4 × 0.5³ = 4 × 0.125 = 0.5입니다." data-hint="4t³에 0.5를 넣습니다."><div class="qq">随堂测验——三次缓动中 t = 0.5 时进度比例是？</div><div class="opts"><button data-ok="0">0.0625</button><button data-ok="1">0.5</button><button data-ok="0">0.875</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">步骤 3</span><span class="badge">骨架</span>
+  <h2>两个关节角度决定指尖位置</h2>
+  <p>这次来看手臂。直接移动指尖位置，手臂会忽长忽短。若改为指定<b>肩膀和手肘的角度</b>，骨长不变，指尖会自动跟随。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>只移动指尖，手臂就会像橡皮筋一样伸缩，画面很怪。</p><p><b>直接做会卡在哪：</b>逐帧手动调整手臂形状，骨长会慢慢改变。</p><p><b>简单说：</b>骨长固定，只改变关节角度。由角度计算指尖位置的方法称为正向运动学。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">两个角度怎么算出指尖？</p></div><p class="note" style="margin:0">用中学数学看：三角函数</p><div class="eq">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),   y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</div><table><tr><td>L₁, L₂</td><td>上臂与前臂长度。这里分别是30和25。</td></tr><tr><td>θ₁</td><td>肩膀角度。</td></tr><tr><td>θ₂</td><td>手肘弯曲的角度（以上臂为基准）。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>θ₁ = 30°, θ₂ = 60° → θ₁ + θ₂ = 90°.</p><p>x = 30 × cos 30° + 25 × cos 90° = 30 × 0.866 + 0 ≈ <b>25.98</b>.</p><p>y = 30 × sin 30° + 25 × sin 90° = 15 + 25 = <b>40</b>。指尖位于 (25.98, 40)。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">只改变角度，手臂长度绝不会变。</p></div></div></div>
+  <div class="daily"><div><b>生活中的比喻：</b>弯折台灯的两个关节，灯头会去哪里就由这两个关节决定。</div><div><b>视频制作中：</b>动作AI系列的火柴人（13个关节点）和生成视频的姿态控制（姿态参考）都用到这套骨架。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>手肘完全伸直（0°）时，指尖离肩膀有多远？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>30 + 25 = 55，很简单。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>应该是。那完全弯到180°呢？自己试试。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>茉雅</b>0°时是55，180°时是30 − 25 = 5。指尖离肩膀只能在5到55之间。</p></div>
+</div>
+  <div class="panel" id="p3"><h4>实验——用关节角度移动手臂</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>肩膀 θ₁ <input type="range" id="ta3" min="-180" max="180" step="1" value="30" data-unit="°"><output for="ta3"></output></label><label>手肘 θ₂ <input type="range" id="tb3" min="0" max="170" step="1" value="60" data-unit="°"><output for="tb3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">上臂30，前臂25（图中放大1.9倍显示）。灰色圆圈是指尖能到达的范围。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>无论怎么改变角度，骨长都保持不变。</li><li>指尖能到的范围被限定在两圆之间（5到55）。超出这个范围的姿势画不出来。</li><li>生成模型把手臂画得拉长或弯折错误，正是因为不理解这套骨架规则。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_rig.mp4" poster="../../video/ep06_rig.jpg" controls muted loop playsinline preload="none"></video><div class="cap">两个关节的手臂在晃动。灰色线是指尖走过的路径。</div></div></div>
+  
+  
+  <p class="limit"><b>注意：</b>真实身体的关节会在三维中转动，且每个关节的活动角度范围有限。这里只处理了一条二维手臂。</p>
+  <div class="quiz" data-ok="두 뼈가 모두 오른쪽으로 펴져 30 + 25 = 55입니다." data-hint="cos 0° = 1, sin 0° = 0."><div class="qq">随堂测验——L₁ = 30，L₂ = 25，θ₁ = 0°，θ₂ = 0°时，指尖在哪里？</div><div class="opts"><button data-ok="1">(55, 0)</button><button data-ok="0">(30, 25)</button><button data-ok="0">(5, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">步骤 4</span><span class="badge">动作个性</span>
+  <h2>同一条路，三人走法各不相同</h2>
+  <p>现在把第0回定下的动作个性换算成数字。小日用<b>回弹曲线快速</b>走，诗亚用<b>三次曲线精确</b>走，茉雅用<b>正弦曲线缓慢</b>走。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>三人动作完全一样，光看动作无法分辨谁是谁。</p><p><b>直接做会卡在哪：</b>每帧手工改动，即使是同一个人，每段视频的个性也会忽强忽弱。</p><p><b>简单说：</b>为每个人定好缓动曲线和用时，任何动作都用这组数值来填充。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">用时不同，差别有多大？</p></div><p class="note" style="margin:0">用学校数学来看：比例</p><div class="eq">同一时刻的进度 = 缓动（经过时间 ÷ 所用时间）</div><table><tr><td>哈鲁</td><td>回弹，1.2秒。</td></tr><tr><td>西娅</td><td>三次，1.6秒。</td></tr><tr><td>茉雅</td><td>正弦，2.4秒。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>出发后过了0.6秒。</p><p>小日：0.6 ÷ 1.2 = 0.5 → 回弹曲线约 <b>1.09</b>（已越过目标9%）。诗亚：0.6 ÷ 1.6 = 0.375 → 4 × 0.375³ ≈ <b>0.21</b>。</p><p>茉雅：0.6 ÷ 2.4 = 0.25 → 正弦曲线 (1 − cos 45°) ÷ 2 ≈ <b>0.15</b>。同一瞬间，小日已越过目标正在折回，茉雅才刚刚出发。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">同样是0.6秒，差别这么大！只看动作就能认出是谁！</p></div></div></div>
+  <div class="daily"><div><b>生活中的比喻：</b>同一段台阶，孩子蹦上去，大人平稳走，老人慢慢爬。只看走路就知道是谁。</div><div><b>视频制作中：</b>在生成视频的提示词里给不同人写上不同的动作词（bouncy / precise / slow and gentle），依据就来自这张表。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>如果三人都用同一条曲线，会是什么样子？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>曲线相同，但外形不同，应该没问题吧？</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>用“全部相同”按钮直接比较一下。</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="哈鲁"><p><b>小日</b>全部相同的话，三个人就像机器人军团。还是按个性来才像我！</p></div>
+</div>
+  <div class="panel" id="p4"><h4>实验——三人的动作个性</h4><div class="ctl" id="mo4"><button data-v="own" class="on">按个性</button><button data-v="same">全部相同（三次，1.6秒）</button></div><canvas id="c4" width="640" height="250"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">动作个性数值（示例值）：小日回弹1.2秒、诗亚三次1.6秒、茉雅正弦2.4秒。每4秒重新出发一次。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>只改变用时和曲线，三人就像不同的人在动。</li><li>定好这些数值后，任何动作都能赋予相同的个性。</li><li>但每个动作都需要人手动定关键帧和关节角度，非常费力。把这份辛苦交给示例来学习，正是第7回的内容。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意：</b>动作个性不只由速度曲线决定，姿态、身体晃动和表情也需要一起改变。</p>
+  <div class="quiz" data-ok="1.2 ÷ 2.4 = 0.5, 사인 곡선은 가운데에서 0.5입니다." data-hint="시간 비율 0.5를 사인 곡선에 넣습니다."><div class="qq">随堂测验——茉雅（正弦曲线，2.4秒）在出发后1.2秒时走过的比例是？</div><div class="opts"><button data-ok="0">0.25</button><button data-ok="1">0.5</button><button data-ok="0">0.91</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>今日视频设计 — 哈鲁、西娅、茉雅</h2>
+  <p>今天，第0回动作个性的初稿已用<b>缓动数值</b>确定（motion_design.json v1）。</p>
+<div class="voice-cards">
+<div class="vc" style="border-color:var(--haru)"><img src="../../assets/chars/asst_smile.webp" alt="哈鲁"><b>小日</b>回弹（back）· 1.2秒<br><span class="note">越过目标10%后折回 · 提示词：bouncy, energetic</span></div>
+<div class="vc" style="border-color:var(--sia)"><img src="../../assets/chars/sia_smile.webp" alt="西娅"><b>诗亚</b>三次（cubic）· 1.6秒<br><span class="note">不越过，精确停下 · 提示词：precise, composed</span></div>
+<div class="vc" style="border-color:var(--moa)"><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><b>茉雅</b>正弦（sine）· 2.4秒<br><span class="note">起点和终点最平滑 · 提示词：slow and gentle</span></div>
+</div>
+<p class="note">速度倍率（第0回）：小日 1.3，诗亚 1.0，茉雅 0.7。以诗亚的1.6秒为基准，小日定为1.2秒（约快1.3倍），茉雅定为2.4秒（约0.67倍）。</p>
+</section>
+<section id="code">
+  <h2>运行代码 — 亲自运行本页的示例</h2>
+  <p>这是构成三人缓动（ep06_easing）与两关节手臂（ep06_rig）的核心代码。</p>
+  <pre><code>def ease(kind, t):
+    if kind == &quot;back&quot;:  c1 = 1.70158; c3 = c1 + 1; return 1 + c3*(t-1)**3 + c1*(t-1)**2
+    if kind == &quot;cubic&quot;: return 4*t**3 if t &lt; 0.5 else 1 - (-2*t + 2)**3 / 2
+    if kind == &quot;sine&quot;:  return -(math.cos(math.pi * t) - 1) / 2
+x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # 小日
+# 正向运动学：指尖 = 肩膀 + L1(cos θ1, sin θ1) + L2(cos(θ1+θ2), sin(θ1+θ2))</code></pre>
+  <p class="note">完整代码：<a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 笔记本准备中（notebooks/README.md）。</p>
+</section>
+<section id="terms">
+  <h2>术语整理</h2>
+  <div class="scroll"><table class="t"><tr><th>词语</th><th>含义</th></tr><tr><td><b>关键帧</b></td><td>人定的重要瞬间画面。</td></tr><tr><td><b>补间</b></td><td>用计算填充关键帧之间的部分。</td></tr><tr><td><b>缓动</b></td><td>把时间比例变换为进度比例的速度曲线。</td></tr><tr><td><b>回弹（back）</b></td><td>越过目标一点后折回的缓动。</td></tr><tr><td><b>正向运动学</b></td><td>由关节角度计算手脚末端位置的方法。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>比喻汇总 — 以及比喻在哪里失效</h2>
+  <div class="scroll"><table class="t"><tr><th>比喻</th><th>这里不成立</th></tr><tr><td>关键帧好比导航的出发与到达</td><td>导航会沿着路走，而单纯的补间只会走直线。</td></tr><tr><td>缓动好比电梯</td><td>电梯不会越过楼层，而回弹缓动会刻意越过。</td></tr><tr><td>骨架好比台灯的支架</td><td>人的关节有活动角度范围，不会像支架那样朝任意方向弯折。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>总结 — 通往下一话</h2>
+  <div class="scroll"><table class="t"><tr><th>步骤</th><th>一句话</th><th>公式·规则</th></tr><tr><td>1</td><td>在关键帧之间填充</td><td>起点 + (终点 − 起点) × t ÷ T</td></tr><tr><td>2</td><td>出发和到达处慢慢动</td><td>4t³ 等缓动曲线</td></tr><tr><td>3</td><td>用关节角度确定指尖</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>为每人定好曲线与时间</td><td>小日 back 1.2 · 诗亚 cubic 1.6 · 茉雅 sine 2.4</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>每个动作都要手动定关键帧和角度，非常费力。下一回我们看看如何通过示例学习，让神经网络自己生成动作。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>下次真的能让它自己做吗？</p></div>
+</div>
+  <p><a href="../07_neural_motion/index.html">第7回 · 用神经网络动起来 →</a></p>
+</section>
+<section id="refs">
+  <h2>作者简介与参考文献</h2>
+  <p>安相善 — 经济学博士，M-Robo 公司 CEO。撰写人工智能领域论文，并在研究生院授课。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a></p>
+  <ol><li>Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.</li><li>Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.</li><li>motion_ai_series 6-1 动作仓库（正向运动学、关键姿态）— <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">链接</a></li></ol>
+  <p class="note">本页的数字是为帮助理解而设的<b>示例值</b>。视频均由 tools/make_videos.py 用代码生成，未使用他人或其他作品的视频。</p>
+</section>
+<section id="tip">
+  <h2>给教育者的 TIP</h2>
+  <h3>实施方案</h3><ol><li>30分钟：只讲第2步和4万的部分，然后看视频。</li><li>60分钟：四个步骤。</li><li>作业：拍下三位朋友的走路，比较出发和到达的速度，并判断他们更接近哪种曲线。</li></ol>
+  <h3>常见误解</h3>
+  <div class="scroll"><table class="t"><tr><th>误解</th><th>实际上</th></tr><tr><td>匀速最自然</td><td>人在出发和停止时会慢慢动。</td></tr><tr><td>只移动指尖，手臂也会跟着动</td><td>要保证长度不变，就必须定好关节角度。</td></tr><tr><td>只是外形不同，就像不同的人</td><td>动作个性相同，看起来就像同一个人，或者像机器人。</td></tr></table></div>
+  <h3>练习题（点击可展开答案）</h3><details><summary>正弦缓动中 t = 0.25 时进度是？</summary><p style='margin:0'>(1 − cos 45°) ÷ 2 = (1 − 0.707) ÷ 2 ≈ 0.146.</p></details><details><summary>L₁ = 30，L₂ = 25，θ₁ = 90°，θ₂ = 0°时指尖在哪里？</summary><p style='margin:0'>(0, 55)。两个关节都伸直朝上。</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知识索引 — 在本页查找</h2>
+  <p class="note">分为概念（Concept）、方法（Method）、应用（Application）、比喻（Analogy）、开放问题（OpenQuestion）。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> 关键帧补间</li><li><span class="badge tag">Method</span> 缓动曲线</li><li><span class="badge tag">Method</span> 正向运动学</li><li><span class="badge tag">Concept</span> 动作个性</li><li><span class="badge tag">Application</span> 提示词中的动作词</li><li><span class="badge tag">Analogy</span> 电梯的出发与停止</li><li><span class="badge tag">OpenQuestion</span> 如何把动作个性扩展到速度曲线之外</li></ul>
+</section>
+<section id="export">
+  <h2>本体·文献包 — 带走本页的知识</h2>
+  <p>以机器可读的格式下载本页的概念与参考文献。</p>
+  <p><button id="dl-json">下载 JSON-LD</button> <button id="dl-bib">下载 BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep06", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "按规则动起来", "isPartOf": {"@type": "CreativeWorkSeries", "name": "看视频的机器，做视频的机器"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "关键帧补间", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "缓动曲线", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "正向运动学", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "动作个性", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "提示词中的动作词", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "电梯的出发与停止", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "如何把动作个性扩展到速度曲线之外", "additionalType": "OpenQuestion"}], "citation": ["Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.", "Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.", "motion_ai_series 6-1 动作仓库（正向运动学、关键姿态）"]}, "bib": "@misc{ref1,\n  note = {Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.}\n}\n@misc{ref2,\n  note = {Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-1 动作仓库（正向运动学、关键姿态）},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_motion__index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/dimension", "type": "Concept", "label": {"ko": "차원", "en": "dimension"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "geom", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/euclidean-space", "type": "Topic", "label": {"ko": "유클리드 공간", "en": "Euclidean space"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#o2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/dimension", "p": "lab:broader", "o": "lab:topic/euclidean-space", "anchor": "#o3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/dimension"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o2","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/dimension","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차원","@language":"ko"},{"@value":"dimension","@language":"en"}],"skos:definition":[{"@value":"작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o3","lab:broader":[{"@id":"lab:topic/euclidean-space"}],"skos:broader":[{"@id":"lab:topic/euclidean-space"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/euclidean-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"유클리드 공간","@language":"ko"},{"@value":"Euclidean space","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第6回 · 按规则动起来——看视频的机器，做视频的机器", "number": "07", "series": "会看视频的机器，会生成视频的机器 (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/turnaround", "lab:concept/dimension"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/06_rule_based_motion/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>看视频的机器，做视频的机器 · 第6回 · v0.1（2026-12-19）· 文 · 安尚善（(株)M-Robo 代表）</p>
+  <p>出处：Lasseter (1987) 动画原理、Penner (2002) 缓动函数、正向运动学（Forward Kinematics）。数字为示例值，可用 tools/ 中的脚本重新计算。实验室角色插画 © 安尚善。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

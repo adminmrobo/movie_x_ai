@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8回目 · ノイズから動画へ — 動画を見る機械、動画を作る機械</title>
+<meta name="description" content="DDPMのノイズスケジュール、潜在動画(VAE圧縮)、分類器なしガイダンス(CFG)、最初の絵の方式(I2V)を直接計算し、ローカルWan 2.2の制作設定を決めます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="8回目 · ノイズから動画へ">
+<meta property="og:description" content="DDPMのノイズスケジュール、潜在動画(VAE圧縮)、分類器なしガイダンス(CFG)、最初の絵の方式(I2V)を直接計算し、ローカルWan 2.2の制作設定を決めます。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep08.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="8回目 · ノイズから動画へ — 動画を見る機械、動画を作る機械">
+<meta name="dc.title" content="8回目 · ノイズから動画へ — 動画を見る機械、動画を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="動画を見る機械、動画を作る機械（movie_x_ai）">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">動画を見る機械、動画を作る機械</a> · 8回目 · <a href="../07_neural_motion/index.html">← 7回目</a></div>
+  <h1>ノイズから映像へ</h1>
+  <p class="sub">5回目で混ぜたノイズを逆にたどって、少しずつ消しながら動画を作ります。小さく縮めた空間で消し、文で方向を決め、最初の絵から始めます。ハル・シア・モアの動画はローカルWan 2.2で作る予定です。</p>
+  <p class="by">文 · 安尚宣(<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>) · 株式会社M-Robo 代表 · v0.1(2026-12-19) · 参照資料: Ho et al. (2020) DDPM、Rombach et al. (2022) 潜在拡散、Ho & Salimans (2022) CFG、Ho et al. (2022) VDM、Peebles & Xie (2023) DiT、Wan Team (2025) Wan</p>
+  <p><span class="badge">8回目</span><span class="badge live">草稿公開</span><span class="badge plan">ローカルWan制作予定</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep08.webp" alt="ノイズだらけの画面の真ん中から少しずつ現れるハル・シア・モアと、グラフィックカードが光る小さなパソコンを指す博士(ちびキャラの表紙、GPT画像で生成)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>はじめての方へ — 三行要約</h3>
+    <ol class="three"><li><b>何を:</b>ノイズを1,000段階かけて少しずつ消す拡散モデルが動画を作る過程を、数字で追います。</li><li><b>なぜ知る必要があるか:</b>今の動画生成ツール(Veo、Wanなど)はすべてこの方式です。このシリーズの目標である三人の動画も、この方式で作ります。</li><li><b>どこで使うか:</b>ローカルWan 2.2の設定(解像度、フレーム数、段階数、cfg、最初の絵)を理解して選ぶときに使います。</li></ol>
+    <details><summary>このページに出てくる言葉・略語の説明</summary><p style="margin:0">DDPM(ノイズを少しずつ消す拡散モデル)· β(ベータ、一段階で加えるノイズの量)· ᾱ(もとの絵が残っている割合)· VAE(絵・動画を小さく縮めて元に戻すニューラルネットワーク)· 潜在動画(VAEで縮めた動画)· CFG(文の方向にどれだけ強く従うかを決める値)· I2V(最初の絵から始めて動画を作る)· T2V(文だけで動画を作る)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登場人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>解説。段階ごとに質問で始め、解釈で締めます</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手ハル"><b>助手ハル</b>数式の箱で読者の代わりに尋ねます。映像の最初の主人公</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><b>ショウジョウバエ研究員</b>原理から疑い、実験を提案します</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><b>アバボット</b>結果を急ぎ、よく間違えます</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="インターンのシア"><b>インターンのシア</b>落ち着いて数字を読み上げます</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="インターンのモア"><b>インターンのモア</b>ゆっくりでも丁寧に結果を確かめます</div></div>
+</section>
+
+<section id="why">
+  <h2>今日の課題</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>いよいよ最後の回です。5回目で絵にノイズを混ぜる規則を決めましたね。今日はその規則を逆にたどって、ノイズから動画を作ります。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>ノイズから動画が出てくるなんて、手品じゃありませんか?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>手品ではなく、「ノイズを少しずつ消す方法」をたくさん学んだからです。一歩は小さくても、1,000歩進めば絵になります。</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="モア"><p><b>モア</b>それに今日、シアと私の動画の計画も立てるそうですよ!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>全体の流れ — 今日積む順番</h2>
+  <div class="box soft"><p style="margin:0">① ノイズを1,000段階かけて少しずつ消す(DDPM)→ ② 動画を小さく縮めた空間で消す(潜在動画)→ ③ 文で消す方向を決める(CFG)→ ④ 最初の絵から始めて人物を守る(I2V)— 三人の動画のローカルWan制作設定です。0回目の確率、4回目のかけらと文の矢印、5回目のノイズが、すべてここで出会います。<a href="#veo">→ 実際に作ったハルの動画(Veo)20本</a></p></div>
+  <nav class="toc box soft" aria-label="段階の目次"><b>今日の段階</b><ol><li><a href="#s1">ノイズを1,000段階かけて少しずつ消す</a></li><li><a href="#s2">動画を小さく縮めた空間で消す</a></li><li><a href="#s3">文がある場合とない場合の差を大きくすると、文によく従うようになる</a></li><li><a href="#s4">最初の絵を渡すと人物が守られる — 三人の動画の制作設定</a></li></ol>
+  <a href="#chars">→ 今日の映像設計</a> · <a href="#code">→ 実行コード</a> · <a href="#kg">→ 知識索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">ステップ1</span><span class="badge">ノイズ消し</span>
+  <h2>ノイズを1,000段階かけて少しずつ消す</h2>
+  <p>博士が1,000個の小さな歩みを描きます。一歩ごとにノイズを少しだけ加えると、1,000歩後には純粋なノイズになります。ニューラルネットワークは、その<b>逆の一歩</b>(ノイズを少しだけ消す)を学びます。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b>ノイズから一度に絵を作るのは、とても難しい問題です(7回目のGANの難しさ)。</p><p><b>そのままやると詰まるところ:</b>ノイズを大きく数回だけ消すと、一度に消す量が多すぎて結果がぼやけます。</p><p><b>簡単に言うと:</b>とても小さな歩みに分けます。一歩ごとに「このノイズのうち、どこまでがノイズか」だけを当てればよいので、学びやすくなります。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">1,000歩後、もとの絵はどれくらい残っているんですか?</p></div><p class="note" style="margin:0">学校の数学で見ると:掛け算の累積(積の繰り返し)</p><div class="eq">ᾱ_t = (1 − β₁) × (1 − β₂) × … × (1 − β_t)</div><table><tr><td>β</td><td>一歩ごとに加えるノイズの量。0.0001から0.02まで少しずつ増やします。</td></tr><tr><td>ᾱ_t</td><td>t歩後にもとの絵が残っている割合(5回目のステップ4)。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>100歩: ᾱ ≈ 0.895 → もとの絵の重み √0.895 ≈ <b>0.946</b>。まだ絵がはっきりしています。</p><p>250歩: ᾱ ≈ 0.521 → 重み ≈ 0.722。500歩: ᾱ ≈ 0.078 → 重み ≈ <b>0.279</b>。輪郭だけが残ります。</p><p>1,000歩: ᾱ ≈ 0.00004 → 重み ≈ 0.006。ほぼ純粋なノイズです。作るときは、この端から出発して1,000歩逆にたどります。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">小さな歩みも掛け続けると、絵は消えていくんですね。逆にたどれば現れるわけですね!</p></div></div></div>
+  <div class="daily"><div><b>日常で言えば</b>窓ガラスに少しずつ曇りが付くと外の景色が次第に消え、少しずつ拭くと次第に現れるのと同じです。</div><div><b>動画づくりでは</b>ローカルWan 5Bは20歩、14Bは高速化LoRAで4歩だけ進みます。1,000歩すべてを行かず、飛ばす方法(DDIMなど)を使います。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>500歩の時点でもとの絵の重みが0.28なら、何が残っていると思いますか?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>28%くらいぼやけた絵でしょうね。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>5回目で、大きな形は長く残ると言いましたね。スライダーで直接見てみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="ハル"><p><b>ハル</b>500歩なら、私の髪型の輪郭だけが見えて、目や髪留めはノイズに埋もれています。</p></div>
+</div>
+  <div class="panel" id="p1"><h4>実験 — 歩数によるᾱと絵</h4><canvas id="c1" width="640" height="236"></canvas><div class="ctl"><label>歩数 t <input type="range" id="st1" min="0" max="999" step="1" value="500"><output for="st1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">DDPMの原論文の値に合わせ、βを0.0001から0.02まで1,000段階で均等に増やした日程です。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>最初の段階では絵はゆっくり、中盤の段階では速く消えていきます。</li><li>生成は逆方向に行い、大きな形が先に現れ、小さな模様(目、髪ゴム)は最後の段階で現れます。</li><li>そのため段階数を減らしすぎると、小さな模様がつぶれやすくなります。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep08_denoise.mp4" poster="../../video/ep08_denoise.jpg" controls muted loop playsinline preload="none"></video><div class="cap">ノイズからハルが現れる過程。正解の絵を知っている「理想の消しゴム」で真似したコード映像で、実際のニューラルネットワークの結果ではありません。</div></div></div>
+  
+  
+  <p class="limit"><b>注意点:</b> この映像は正解を知った上で消した真似です。実際のモデルは正解を知らないまま「どこがノイズか」を推測するので、毎回少しずつ違う結果になります。</p>
+  <div class="quiz" data-ok="√ᾱ = 0.5 → ᾱ = 0.25입니다." data-hint="양쪽을 제곱합니다."><div class="qq">確認クイズ — 元の絵の重み√ᾱが0.5なら、ᾱは?</div><div class="opts"><button data-ok="1">0.25</button><button data-ok="0">0.5</button><button data-ok="0">0.71</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">段階 2</span><span class="badge">潜在映像</span>
+  <h2>映像を小さくした空間で消す</h2>
+  <p>1回目で8秒の映像は圧縮前531MBでしたね。この数字を1,000段階ずつ消すのは重すぎます。そこでまずVAEで映像を<b>小さくした空間(潜在映像)</b>へ移し、そこで消してから最後に復元します。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> ピクセルのまま消すと、4回目のパッチ数と注意の組の数が手に負えないほど大きくなります。</p><p><b>ただ行うと詰まる所:</b> 解像度だけ下げると、結果も低解像度になります。</p><p><b>簡単に言うと:</b> 縮めて復元する方法を別に学んだVAEで、見える情報は残しつつ大きさだけ縮めます。時間方向に4倍、縦横にそれぞれ16倍ずつ縮めます(Wan 2.2 5B)。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">どれくらい小さくなりますか?</p></div><p class="note" style="margin:0">学校の数学で見ると：割り算と掛け算</p><div class="eq">潜在位置数 = (1 + (フレーム数 − 1) ÷ 4) × (縦 ÷ 16) × (横 ÷ 16)</div><table><tr><td>÷ 4</td><td>時間方向の圧縮。最初の1枚は別にして、残りを4枚ずつまとめます(だからフレーム数は4の倍数+1)。</td></tr><tr><td>÷ 16</td><td>縦・横の圧縮(Wan 2.2 VAE)。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>121フレーム、704×1280映像のピクセル位置数: 121 × 704 × 1280 = <b>109,035,520</b>。</p><p>潜在位置数: (1 + 120 ÷ 4) × (704 ÷ 16) × (1280 ÷ 16) = 31 × 44 × 80 = <b>109,120</b>。</p><p>位置数はおよそ<b>999分の1</b>です。位置ごとに持つ数(チャンネル)は増えるため、全体の数はそれほど減りません。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">だから、フレーム数を121や81のように4の倍数+1に合わせるよう言われたのですね!</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>引っ越しの時に荷物を真空圧縮袋に入れて運び、新居で再び膨らませるようなものです。</div><div><b>映像作業では</b>wan_local.pyの既定の長さ121フレーム(5B)と81フレーム(14B)がどちらも4の倍数+1になっている理由です。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>縦横を8倍だけ縮めるVAE(Wan 2.1)を使うと、位置数は何倍になりますか?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>16倍から8倍なので2倍ですね。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>縦と横は一緒に変わりますよ。圧縮方法を変えて確かめてみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>4倍になります。31 × 88 × 160 = 436,480です。それだけ計算が重くなります。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>実験 — 映像を縮めた大きさを計算する</h4><div class="ctl"><label>枚数 <input type="range" id="nf2" min="33" max="193" step="4" value="121"><output for="nf2"></output></label><label>解像度 <select id="rs2"><option value="704x1280" selected>704×1280</option><option value="544x960">544×960</option><option value="480x832">480×832</option></select></label><label>VAE <select id="va2"><option value="16" selected>Wan 2.2 (4 × 16 × 16)</option><option value="8">Wan 2.1 (4 × 8 × 8)</option></select></label></div><canvas id="c2" width="640" height="120"></canvas><div class="out" id="o2"></div></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>縦・横の圧縮は二乗で、時間の圧縮はそのまま位置数を減らします。</li><li>小さく縮めるほど、4回目のパッチ数と組の数が大きく減り、ローカルのパソコンでも動かせます。</li><li>ただし縮めすぎると、小さな模様(瞳、髪ゴム)を復元しにくくなります。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意点:</b> チャンネル数やVAEの正確な構造はモデルごとに違います。ここでは位置数だけを比べました。</p>
+  <div class="quiz" data-ok="1 + 80 ÷ 4 = 21, 544 ÷ 16 = 34, 960 ÷ 16 = 60입니다." data-hint="장 수는 1 + (81 − 1) ÷ 4."><div class="qq">確認クイズ — 81フレーム、544×960、4 × 16 × 16圧縮なら潜在位置数は?</div><div class="opts"><button data-ok="1">21 × 34 × 60 = 42,840</button><button data-ok="0">20 × 34 × 60 = 40,800</button><button data-ok="0">81 × 34 × 60 = 165,240</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">段階 3</span><span class="badge">文で方向づけ</span>
+  <h2>文がある時とない時の差を大きくすると、文によく従う</h2>
+  <p>ここで「笑うハル」という文で方向を決めます。ニューラルネットワークに<b>文がある時</b>と<b>ない時</b>それぞれノイズをどう消すかを尋ね、その差を大きくして使います。この方法がCFGです。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> 文を与えても、モデルが文に弱くしか従わず、見当違いの映像が出ることがあります。</p><p><b>ただ行うと詰まる所:</b> 文の方向の答えだけを使うと、文と関係ない一般的な映像の方へ引っ張られます。</p><p><b>簡単に言うと:</b> 文がない時の答えから、文がある時の答えの方へwの倍だけさらに進みます。wが大きいほど文を強く従います。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">差を大きくするとは数字でどういうことですか?</p></div><p class="note" style="margin:0">中学の数学で見ると: 一次式</p><div class="eq">使う答え = 文なし + w × (文あり − 文なし)</div><table><tr><td>w</td><td>cfgの値。1なら文ありの答えそのまま。</td></tr><tr><td>差</td><td>文が変える方向。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>ある画素では、文なしの答えが0.2、文ありの答えが0.5です(差は0.3)。</p><p>w = 1: 0.2 + 1 × 0.3 = <b>0.5</b>. w = 5: 0.2 + 5 × 0.3 = <b>1.7</b>.</p><p>Wan 5Bはcfg 5で動かします。14Bは4段階の高速化LoRAを使う時にcfg 1で動かし、文なしの計算を省いて時間を節約します。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">wが大きいと、文の方向へずっと遠くまで行くのですね。大きすぎると行き過ぎますね。</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>ナビの案内音声を大きくすると道に迷いにくくなりますが、大きすぎるとびっくりしてハンドルを切りすぎてしまいます。</div><div><b>映像作業では</b>cfgが大きすぎると色が濃くなりすぎ、動きが固くなります。小さすぎると、プロンプトを無視します。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>wを10に上げれば、いつでもより良くなりますか?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>文を10倍従わせれば完璧でしょう。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>答えが元の範囲を大きく外れてしまいますよ。wを上げながら矢印の先を見てください。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="モア"><p><b>モア</b>w = 10だと3.2まで行きます。文ありの値(0.5)より6倍以上遠くなります。色が焼けてしまいそうです。</p></div>
+</div>
+  <div class="panel" id="p3"><h4>実験 — cfgの値を変える</h4><canvas id="c3" width="640" height="190"></canvas><div class="ctl"><label>cfg w <input type="range" id="w3" min="0" max="10" step="0.5" value="5"><output for="w3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">2つの数字の答え(例示値): 文なし (0.2, 0.1)、文あり (0.5, 0.3)。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>w = 0なら文を無視し、w = 1なら文ありの答えそのままです。</li><li>wが1より大きいと、文の方向をわざと誇張します。適度に誇張するとプロンプトをよく従います。</li><li>wが大きすぎると答えが元の範囲を外れ、色が焼けたり動きが固まったりします。</li></ol>
+  
+  <div class="ai-judge"><h4>AIの結果はそのまま使ってよいか? — プロンプトを無視する映像</h4><p>ローカルWan 5Bで作った映像が「手を振る」という文に従いませんでした。cfgを10に上げればよいでしょうか?</p><details><summary>答えを見る</summary><p style="margin:0">まずは5〜7程度に少しだけ上げてみます。それでもだめなら、プロンプトの動作を前のほうに置き、最初の絵の姿勢が動作と大きくずれていないか確認します。cfgを大きく上げると色が焼け、動きが固くなることがあります。</p></details></div>
+  
+  <p class="limit"><b>注意点:</b> 実際にはすべての画素(潜在位置)と段階でこの計算をします。そのためcfgが1でない場合、段階ごとにニューラルネットワークを2回(文あり・なし)動かすので、時間がおよそ2倍かかります。</p>
+  <div class="quiz" data-ok="0.1 + 3 × 0.2 = 0.7입니다." data-hint="차이 0.2에 3을 곱해 0.1에 더합니다."><div class="qq">確認クイズ — 文なし0.1、文あり0.3、w = 3なら使う答えは?</div><div class="opts"><button data-ok="0">0.3</button><button data-ok="1">0.7</button><button data-ok="0">0.9</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">段階 4</span><span class="badge">最初の絵から開始</span>
+  <h2>最初の絵を与えると人物が守られる — 3人の映像制作設定</h2>
+  <p>3回目では、ハル・シア・モアは世の中にいないキャラクターなので例が少ないと言いました。そのため文だけで(T2V)作ると顔が変わります。<b>最初の絵を与えて(I2V)</b>その絵から始めると人物が守られます。7回目の「中身 = 最初の絵、動き = 文」です。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> 文だけでは「ピンクの髪、中央の紺色の線、二つの髪ゴム」を毎回同じように描くのが難しいです。</p><p><b>ただ行うと詰まる所:</b> 絵生成のように参照画像を添えても、映像は場面が変わるにつれて顔が少しずつ流れていきます。</p><p><b>簡単に言うと:</b> 最初の場面を絵で固定し、残りの場面だけをノイズから作ります。最初の場面が正解として与えられるので、後の場面もその顔に従います。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">8秒を作るには何回回せばよいですか?</p></div><p class="note" style="margin:0">中学の数学で見ると: 割り算と切り上げ</p><div class="eq">必要なクリップ数 = 切り上げ((目標フレーム数 − 1) ÷ (クリップのフレーム数 − 1))</div><table><tr><td>目標フレーム数</td><td>目標秒 × fps + 1.</td></tr><tr><td>− 1</td><td>前のクリップの最後の場面を次のクリップの最初の絵として使い直すため、1枚が重なります。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>5B(24fps、121フレーム = 約5.04秒)で8秒: 目標 8 × 24 + 1 = 193フレーム → (193 − 1) ÷ (121 − 1) = 1.6 → <b>2回</b>。</p><p>14B(16fps、81フレーム = 約5.06秒)で8秒: 目標 8 × 16 + 1 = 129フレーム → (129 − 1) ÷ (81 − 1) = 1.6 → <b>2回</b>。</p><p>つなぎ目で動きが途切れないよう、2つ目のクリップのプロンプトは1つ目の動作を続けて書きます。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">最後のシーンをバトンのように渡しながら、次へつないでいくんですね！</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>リレーでバトンを渡すところさえうまく合えば、複数の走者が一人のように走れるのと同じです。</div><div><b>映像作業では</b>ハル・トレーダー映像(Veo、8秒)のシア・モア版は、ハル映像の最初の場面をQwen 2.1でシア・モアに変えた絵を最初の絵として入れて作る予定です。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>14Bで10秒を作るには何回回せばよいでしょう?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>5秒分だから2回です。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>一枚ずつ重なることを忘れてはいけません。計算機で確かめましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>目標161フレーム、(161 − 1) ÷ 80 = 2.0ですから、ちょうど2回です。もう少し長いと3回になります。</p></div>
+</div>
+  <div class="panel" id="p4"><h4>実験 — エンジンと長さでクリップ数を計算する</h4><div class="ctl"><label>エンジン <select id="en4"><option value="5b" selected>Wan 2.2 5B (24fps、121フレーム)</option><option value="14b">Wan 2.2 14B (16fps、81フレーム)</option></select></label><label>目標の長さ <input type="range" id="tg4" min="2" max="20" step="1" value="8" data-unit="초"><output for="tg4"></output></label></div><canvas id="c4" width="640" height="100"></canvas><div class="out" id="o4"></div></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>クリップ1本は約5秒なので、5秒を超えると最後の場面を渡しながらつなぎます。</li><li>つなぐほど顔が少しずつ流れることがあるため、途中で固定の絵を入れ直すか、クリップ数を減らします。</li><li>実際の時間と顔の保ちやすさは、最初の試作結果で確かめてから、この設定を直す予定です。</li></ol>
+  
+  
+  <div class="box plan"><span class="badge plan">ローカル Wan で制作予定</span><p style="margin:6px 0 0">3人の映像は、下の「今日の映像設計」の表の順序でローカルのWan 2.2で作ります。結果が出たら、この場所に実際の映像と、かかった時間、2回目の動きの大きさの基準・3回目の動作確率で検査した結果を加えます。</p></div>
+  <p class="limit"><b>注意点:</b> 最初の絵の姿勢が動作と大きく違う(例: 座った絵からジャンプ)と、モデルは体を崩しやすくなります。最初の絵の姿勢を動作の開始姿勢に合わせます。</p>
+  <div class="quiz" data-ok="목표 361장, (361 − 1) ÷ 120 = 3.0이라 3번입니다." data-hint="15 × 24 + 1 = 361."><div class="qq">確認クイズ — 5B(121フレーム、24fps)で15秒を作るには何回回せばよいですか?</div><div class="opts"><button data-ok="1">3回</button><button data-ok="0">4回</button><button data-ok="0">2回</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+<section id="veo">
+  <h2>実際に作った映像 — ハル・トレーダーの7場面 (Google Veo)</h2>
+  <div class="box soft">
+    <p style="margin-top:0">ハルが株価画面の前で、横ばい・暴落・急騰を経験する7場面を、会員様がGoogle Veo(Flow)で作った映像です。1場面を何度も引いた候補まで含めて計20本、元は1280×720・24fps・8秒です。ページでは幅640ピクセルに縮め、音声なしで掲載しました。</p>
+    <p style="margin-bottom:0">右下のVeo表示はAIで作った映像であることを示すための表示なので消していません。シア・モア版はこの映像の最初の場面から人物だけを変えて、ローカルのWan 2.2で作る予定です(下の制作表)。</p>
+  </div>
+  <h3>横ばい(灰色のチャート、眠そう) · 候補3本</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s1_sideways_2qbn1.mp4" poster="../../video/veo/haru_s1_sideways_2qbn1.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補1</div></div><div class="clip"><video src="../../video/veo/haru_s1_sideways_j1xf2.mp4" poster="../../video/veo/haru_s1_sideways_j1xf2.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補2</div></div><div class="clip"><video src="../../video/veo/haru_s1_sideways_q1ugi.mp4" poster="../../video/veo/haru_s1_sideways_q1ugi.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補3</div></div></div>
+  <h3>暴落("CRASH! SELL"、悲鳴) · 候補5本</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s2_crash_bb4k1.mp4" poster="../../video/veo/haru_s2_crash_bb4k1.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補1</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_l9cuc.mp4" poster="../../video/veo/haru_s2_crash_l9cuc.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補2</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_qcepl.mp4" poster="../../video/veo/haru_s2_crash_qcepl.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補3</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_sn0qu.mp4" poster="../../video/veo/haru_s2_crash_sn0qu.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補4</div></div><div class="clip"><video src="../../video/veo/haru_s2_crash_y4r32.mp4" poster="../../video/veo/haru_s2_crash_y4r32.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補5</div></div></div>
+  <h3>暴落後の涙ぐみ(赤いチャート) · 候補2本</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s3_sad_fatb4.mp4" poster="../../video/veo/haru_s3_sad_fatb4.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補1</div></div><div class="clip"><video src="../../video/veo/haru_s3_sad_llv4i.mp4" poster="../../video/veo/haru_s3_sad_llv4i.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補2</div></div></div>
+  <h3>急騰("MARKET SOARS"、歓声) · 候補3本</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s4_soars_8js3t.mp4" poster="../../video/veo/haru_s4_soars_8js3t.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補1</div></div><div class="clip"><video src="../../video/veo/haru_s4_soars_btxoj.mp4" poster="../../video/veo/haru_s4_soars_btxoj.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補2</div></div><div class="clip"><video src="../../video/veo/haru_s4_soars_nqvsx.mp4" poster="../../video/veo/haru_s4_soars_nqvsx.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補3</div></div></div>
+  <h3>青い画面の前で泣く · 候補4本</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s5_bluecry_4ljrr.mp4" poster="../../video/veo/haru_s5_bluecry_4ljrr.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補1</div></div><div class="clip"><video src="../../video/veo/haru_s5_bluecry_4m3ia.mp4" poster="../../video/veo/haru_s5_bluecry_4m3ia.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補2</div></div><div class="clip"><video src="../../video/veo/haru_s5_bluecry_4qob2.mp4" poster="../../video/veo/haru_s5_bluecry_4qob2.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補3</div></div><div class="clip"><video src="../../video/veo/haru_s5_bluecry_dvcn1.mp4" poster="../../video/veo/haru_s5_bluecry_dvcn1.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補4</div></div></div>
+  <h3>暴落のワイドショット(猫耳ヘッドセット) · 候補2本</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s6_wide_602rr.mp4" poster="../../video/veo/haru_s6_wide_602rr.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補1</div></div><div class="clip"><video src="../../video/veo/haru_s6_wide_aceis.mp4" poster="../../video/veo/haru_s6_wide_aceis.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補2</div></div></div>
+  <h3>緑のチャートの前で喜ぶ · 候補1本</h3><div class="clips"><div class="clip"><video src="../../video/veo/haru_s7_green_iosst.mp4" poster="../../video/veo/haru_s7_green_iosst.jpg" controls muted loop playsinline preload="none"></video><div class="cap">候補1</div></div></div>
+  <h3>この回の原理で見直す</h3>
+  <ol class="three">
+    <li><b>同じプロンプト、ほぼ同じ結果:</b> 暴落の悲鳴の候補5本は構図と表情がほぼ同じです。同じ文で引き直すと、ノイズは違っても大きな形は似た結果になります(段階1: 大きな形が先に決まる)。</li>
+    <li><b>場面ごとに少しずつ流れる人物:</b> 2つの髪ゴムがポニーテールに変わったり、フードの色が黒・紫・灰色に変わったりします。文だけでは人物が揺れるという段階4の内容が実際に見えます。シア・モア版を最初の絵を固定するI2Vで作る理由です。</li>
+    <li><b>画面の中の小さな文字:</b> 大きな文字("CRASH!"、"SUCCESS")は読めますが、小さな数字と文章はつぶれています。4回目の判断ボックスのように、ローカル制作では画面は図形だけにし、文字は編集で字幕として載せます。</li>
+  </ol>
+  <p class="note">生成ツール: Google Veo(Flow) · 作成日 2026-02-20 · キャラクター ハル © 安上善。映像の下の「候補」番号はこのページで付けた順番です。</p>
+</section>
+
+<section id="chars">
+  <h2>今日の映像設計 — ハル・シア・モア</h2>
+  <p>今日決めたのは、3人の映像の<b>ローカルWan 2.2制作設定</b>です。ここまでに決めた値を一か所にまとめました。</p>
+<div class="scroll"><table class="t"><tr><th>項目</th><th>値</th><th>どこで決めたか</th></tr>
+<tr><td>規格</td><td>544×960 縦、5B 24fps 121フレーム / 14B 16fps 81フレーム → 補間 32fps</td><td>1・5回目</td></tr>
+<tr><td>設定</td><td>5B 20ステップ cfg 5 · 14B 4ステップ(高速化LoRA) cfg 1</td><td>8回目 段階1・3</td></tr>
+<tr><td>プロンプトの前半</td><td>3人の固定文</td><td>4回目</td></tr>
+<tr><td>動きの語</td><td>ハル bouncy · シア precise · モア slow and gentle</td><td>6回目</td></tr>
+<tr><td>検査</td><td>動きの画素比率(2回目)、動作確率(3回目)、縁のちらつき2%以下</td><td>2・3回目</td></tr></table></div>
+<h3>トレーダー7場面の制作表</h3>
+<div class="scroll"><table class="t"><tr><th>場面</th><th>ハル</th><th>シア</th><th>モア</th></tr>
+<tr><td>横ばい(灰色のチャート、眠そう)</td><td><a href="#veo">Veo 完了</a></td><td colspan="2" rowspan="7" style="vertical-align:middle;text-align:center"><span class="badge plan">ローカルWan 制作予定</span><br><span class="note">ハル映像の最初の場面 → Qwen 2.1で人物だけ変えた最初の絵 → Wan 14B I2V<br>画面の文字は除き、編集で字幕として載せる</span></td></tr>
+<tr><td>暴落(悲鳴)</td><td>Veo 完了</td></tr><tr><td>暴落後の涙ぐみ</td><td>Veo 完了</td></tr><tr><td>急騰(歓声)</td><td>Veo 完了</td></tr>
+<tr><td>青い画面の前で泣く</td><td>Veo 完了</td></tr><tr><td>暴落のワイドショット</td><td>Veo 完了</td></tr><tr><td>緑のチャートの喜び</td><td>Veo 完了</td></tr></table></div>
+<p class="note">モアは大きなヘッドセットの代わりに小さなイヤホン(ヘアバンドと左耳のリボンが見えるように)、シアとモアはそれぞれ普段の服。記録: characters/motion_design.jsonのwan。</p>
+</section>
+<section id="code">
+  <h2>実行コード — このページを自分で動かしてみる</h2>
+  <p>ローカルのComfyUI(Wan 2.2)で映像を作る実行ファイルです。実行は会員様のサーバー(RTX 5060 Ti)で行います。ノイズ日程の計算はmake_videos.pyのep08_denoiseにあります。</p>
+  <pre><code># インストール後の初回試作 (Anaconda Prompt)
+python wan_local.py first_test_jobs.jsonl --dry-run
+python wan_local.py first_test_jobs.jsonl --limit 1 --fast
+python wan_local.py first_test_jobs.jsonl            # 5B: 24fps 121フレーム、20ステップ、cfg 5
+python wan_local.py first_test_jobs.jsonl --engine 14b   # 14B: 16fps 81フレーム、4ステップ、cfg 1
+
+# ノイズ日程(段階1)
+betas = np.linspace(1e-4, 0.02, 1000); abar = np.cumprod(1 - betas)</code></pre>
+  <p class="note">全コード: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/wan/wan_local.py">tools/wan/wan_local.py</a> · Colab ノートブックは準備中です(notebooks/README.md)。</p>
+</section>
+<section id="terms">
+  <h2>用語の整理</h2>
+  <div class="scroll"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td><b>拡散モデル</b></td><td>ノイズを少しずつ消す方法を学び、ノイズから結果を作る生成モデル。</td></tr><tr><td><b>β日程</b></td><td>ステップごとに加えるノイズの量を決めた表。</td></tr><tr><td><b>VAE</b></td><td>絵・映像を小さく縮めて再び復元するニューラルネットワーク。</td></tr><tr><td><b>潜在映像</b></td><td>VAEで縮めた映像。拡散モデルはここでノイズを消します。</td></tr><tr><td><b>CFG</b></td><td>文がある時とない時の答えの差をw倍に大きくし、文によく従わせる方法。</td></tr><tr><td><b>I2V / T2V</b></td><td>最初の絵から始める / 文だけで作る。</td></tr><tr><td><b>DiT</b></td><td>拡散モデルの本体をトランスフォーマー(4回目)で作った構造。Wanもこの系統です。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>たとえのまとめ — そして、たとえが外れる点</h2>
+  <div class="scroll"><table class="t"><tr><th>比喩</th><th>ここで外れます</th></tr><tr><td>窓ガラスの曇り</td><td>曇りは均一に付きますが、拡散モデルでは大きな形が長く残り、小さな模様が先に消える順序が重要です。</td></tr><tr><td>真空圧縮袋</td><td>袋は中身をそのまま復元しますが、VAEは小さな模様を少し失うことがあります。</td></tr><tr><td>リレーのバトン</td><td>人はバトンを渡してもそのままですが、映像はつなぐほど顔が少しずつ流れることがあります。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>まとめ — 次の話へ</h2>
+  <div class="scroll"><table class="t"><tr><th>段階</th><th>一言</th><th>式・規則</th></tr><tr><td>1</td><td>ノイズを少しずつ消す</td><td>ᾱ_t = Π(1 − β)</td></tr><tr><td>2</td><td>縮めた空間で消す</td><td>(1 + (F − 1) ÷ 4)(H ÷ 16)(W ÷ 16)</td></tr><tr><td>3</td><td>文で方向を決める</td><td>なし + w(あり − なし)</td></tr><tr><td>4</td><td>最初の絵から始めてつなぐ</td><td>切り上げ((目標 − 1) ÷ (クリップ − 1))</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>ここまでが、映像を見分ける原理から作る原理までの道のりです。これからはローカルWanで3人の映像を実際に作り、このページに結果を加える番です。</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>シア、モア! 私たち3人が一緒に動く日が来るよ!</p></div>
+</div>
+  <p><a href="../../index.html">シリーズの最初の画面へ →</a></p>
+</section>
+<section id="refs">
+  <h2>著者紹介と参考文献</h2>
+  <p>安相善 — 経済学博士、(株)M-Robo 代表。人工知能分野の論文を書き、大学院で講義をしています。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a></p>
+  <ol><li>Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.</li><li>Rombach, R. et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.</li><li>Ho, J., & Salimans, T. (2022). Classifier-free diffusion guidance. arXiv:2207.12598 — <a href="https://arxiv.org/abs/2207.12598">リンク</a></li><li>Ho, J. et al. (2022). Video diffusion models. NeurIPS.</li><li>Peebles, W., & Xie, S. (2023). Scalable diffusion models with transformers (DiT). ICCV.</li><li>Wan Team (2025). Wan: Open and advanced large-scale video generative models. — <a href="https://github.com/Wan-Video/Wan2.2">リンク</a></li></ol>
+  <p class="note">このページの数字は理解を助けるための<b>例示値</b>です。映像はすべて tools/make_videos.py がコードで作ったもので、人や他の作品の映像は使っていません。</p>
+</section>
+<section id="tip">
+  <h2>教育者のためのTIP</h2>
+  <h3>運営案</h3><ol><li>30分：ステップ1・4万。動画とクリップ数の計算機。</li><li>60分: 4段階 + 判断ボックスの討論。</li><li>90分: 実際のローカルWan(またはVeo)の結果を一つ、2・3回目の基準で検査してみる。</li></ol>
+  <h3>よくある誤解</h3>
+  <div class="scroll"><table class="t"><tr><th>誤解</th><th>実際には</th></tr><tr><td>ノイズから一度に絵が出る</td><td>とても小さな歩みを何度も逆向きに進みます。</td></tr><tr><td>cfgは大きいほど良い</td><td>大きすぎると色が焼け、動きが固まります。</td></tr><tr><td>プロンプトさえ上手に書けば人物は守られる</td><td>世の中にないキャラクターは、最初の絵(I2V)を与えるほうがずっと確実です。</td></tr></table></div>
+  <h3>確認問題（解説は押して開く）</h3><details><summary>ᾱ = 0.64のとき、元の絵の重みとノイズの重みは?</summary><p style='margin:0'>√0.64 = 0.8, √0.36 = 0.6.</p></details><details><summary>49フレーム、480×832、4 × 16 × 16圧縮の潜在位置数は?</summary><p style='margin:0'>(1 + 48 ÷ 4) × (480 ÷ 16) × (832 ÷ 16) = 13 × 30 × 52 = 20,280.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知識索引 — このページで探す</h2>
+  <p class="note">概念（Concept）・方法（Method）・応用（Application）・たとえ（Analogy）・開かれた問い（OpenQuestion）に分けました。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> DDPMのノイズ日程</li><li><span class="badge tag">Method</span> 潜在拡散(VAE圧縮)</li><li><span class="badge tag">Method</span> 分類器なしガイダンス(CFG)</li><li><span class="badge tag">Method</span> 最初の絵の方式(I2V)</li><li><span class="badge tag">Application</span> ローカルWan 2.2制作設定</li><li><span class="badge tag">Analogy</span> リレーのバトン</li><li><span class="badge tag">OpenQuestion</span> つなぐほど流れる顔をどう守るか</li></ul>
+</section>
+<section id="export">
+  <h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+  <p>このページの概念と参考文献を、機械が読める形式でダウンロードできます。</p>
+  <p><button id="dl-json">JSON-LDをダウンロード</button> <button id="dl-bib">BibTeXをダウンロード</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep08", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "ノイズから映像へ", "isPartOf": {"@type": "CreativeWorkSeries", "name": "映像を見る機械、映像を作る機械"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "DDPMのノイズ日程", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "潜在拡散(VAE圧縮)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "分類器なしガイダンス(CFG)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "最初の絵の方式(I2V)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "ローカルWan 2.2制作設定", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "リレーのバトン", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "つなぐほど流れる顔をどう守るか", "additionalType": "OpenQuestion"}], "citation": ["Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.", "Rombach, R. et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.", "Ho, J., & Salimans, T. (2022). Classifier-free diffusion guidance. arXiv:2207.12598", "Ho, J. et al. (2022). Video diffusion models. NeurIPS.", "Peebles, W., & Xie, S. (2023). Scalable diffusion models with transformers (DiT). ICCV.", "Wan Team (2025). Wan: Open and advanced large-scale video generative models."]}, "bib": "@misc{ref1,\n  note = {Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.}\n}\n@misc{ref2,\n  note = {Rombach, R. et al. (2022). High-resolution image synthesis with latent diffusion models. CVPR.}\n}\n@misc{ref3,\n  note = {Ho, J., & Salimans, T. (2022). Classifier-free diffusion guidance. arXiv:2207.12598},\n  url = {https://arxiv.org/abs/2207.12598}\n}\n@misc{ref4,\n  note = {Ho, J. et al. (2022). Video diffusion models. NeurIPS.}\n}\n@misc{ref5,\n  note = {Peebles, W., & Xie, S. (2023). Scalable diffusion models with transformers (DiT). ICCV.}\n}\n@misc{ref6,\n  note = {Wan Team (2025). Wan: Open and advanced large-scale video generative models.},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__08_diffusion_video__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ja": "ノイズ"}, "page": "episodes__08_diffusion_video__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/candidate", "type": "Term", "label": {"ko": "후보", "en": "Candidate"}, "page": "episodes__08_diffusion_video__index", "anchor": "#veo", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다."}}, {"id": "lab:method/vae", "type": "Method", "label": {"ko": "VAE(인코더·디코더)", "en": "Variational autoencoder"}, "page": "episodes__08_diffusion_video__index", "anchor": "#terms", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "episodes__08_diffusion_video__index", "anchor": "#o3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__08_diffusion_video__index", "anchor": "#terms", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__08_diffusion_video__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:method/lora", "type": "Method", "label": {"ko": "LoRA", "en": "LoRA"}, "page": "episodes__08_diffusion_video__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "원래 가중치는 잠그고 낮은 순위의 보정 행렬만 배우는 미세조정."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__08_diffusion_video__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "episodes__08_diffusion_video__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/latent-diffusion", "type": "Concept", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__08_diffusion_video__index", "anchor": "#tip", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "genai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__08_diffusion_video__index", "anchor": "#veo", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__08_diffusion_video__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/human-in-the-loop-creation", "type": "Topic", "label": {"ko": "사람이 고르는 반복 제작", "en": "Human-in-the-loop creation"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/lora", "type": "Topic", "label": {"ko": "LoRA·어댑터", "en": "LoRA and adapters"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__08_diffusion_video__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/candidate", "p": "lab:broader", "o": "lab:topic/human-in-the-loop-creation", "anchor": "#veo", "confidence": "medium"}, {"s": "lab:method/vae", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#terms", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#o3", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#terms", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:method/lora", "p": "lab:broader", "o": "lab:topic/lora", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/latent-diffusion", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#tip", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#veo", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#map", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"8회차 · 노이즈에서 영상으로 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/candidate"},{"@id":"lab:method/vae"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/diffusion"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/candidate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"후보","@language":"ko"},{"@value":"Candidate","@language":"en"}],"skos:definition":[{"@value":"이번 걸음에 셀 상태에 적을 새 내용. tanh로 −1~1 사이 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#veo","lab:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}],"skos:broader":[{"@id":"lab:topic/human-in-the-loop-creation"}]},{"@id":"lab:method/vae","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"VAE(인코더·디코더)","@language":"ko"},{"@value":"Variational autoencoder","@language":"en"}],"skos:definition":[{"@value":"그림을 작업용 숫자로 줄이고 다시 그림으로 되돌리는 신경망. 이 서버의 WanVAE 644MB.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#terms","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#o3","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#terms","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:method/lora","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"LoRA","@language":"ko"},{"@value":"LoRA","@language":"en"}],"skos:definition":[{"@value":"원래 가중치는 잠그고 낮은 순위의 보정 행렬만 배우는 미세조정.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/lora"}],"skos:broader":[{"@id":"lab:topic/lora"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/latent-diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#tip","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#veo","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/human-in-the-loop-creation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"사람이 고르는 반복 제작","@language":"ko"},{"@value":"Human-in-the-loop creation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/lora","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"LoRA·어댑터","@language":"ko"},{"@value":"LoRA and adapters","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__08_diffusion_video__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "8回目 · ノイズから動画へ — 動画を見る機械、動画を作る機械", "number": "09", "series": "動画を見る機械、動画を作る機械（movie_x_ai）", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/candidate", "lab:method/vae", "lab:concept/prompt", "lab:concept/diffusion"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/08_diffusion_video/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 8회차 · 노이즈에서 영상으로 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "8회차 · 노이즈에서 영상으로 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 8회차 · 노이즈에서 영상으로 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>映像を見る機械、映像を作る機械 · 8回目 · v0.1(2026-12-19) · 文 · 安上善((株)M-Robo 代表)</p>
+  <p>出典: Ho et al. (2020) DDPM、Rombach et al. (2022) 潜在拡散、Ho & Salimans (2022) CFG、Ho et al. (2022) VDM、Peebles & Xie (2023) DiT、Wan Team (2025) Wan。数字は例示値で、tools/のスクリプトで再計算できます。研究室のキャラクター絵 © 安上善。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep08.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第5回 · 噪声与中间帧 — 看视频的机器，做视频的机器</title>
+<meta name="description" content="直接计算交叉淡化、光流运动插值、fps提升、噪声大小（SNR），以及扩散模型中噪声的混合比例。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第5回 · 噪声与中间帧">
+<meta property="og:description" content="直接计算交叉淡化、光流运动插值、fps提升、噪声大小（SNR），以及扩散模型中噪声的混合比例。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep05.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第5回 · 噪声与中间帧 — 看视频的机器，做视频的机器">
+<meta name="dc.title" content="第5回 · 噪声与中间帧 — 看视频的机器，做视频的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="会看视频的机器，会生成视频的机器 (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">看视频的机器，做视频的机器</a> · 第5回 · <a href="../04_video_transformer/index.html">← 第4回</a> · <a href="../06_rule_based_motion/index.html">第6回 →</a></div>
+  <h1>噪声与中间帧</h1>
+  <p class="sub">把两个场景简单混合会产生鬼影，沿着运动轨迹移动则自然。此外还要测量噪声、设定有意混合噪声的比例。这是连接认识与创作的桥梁。</p>
+  <p class="by">文 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>）· (株)M-Robo 代表 · v0.1（2026-12-19）· 参考资料：Huang et al. (2022) RIFE、Ho et al. (2020) DDPM、信噪比（SNR）</p>
+  <p><span class="badge">第5回</span><span class="badge live">初稿公开</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep05.webp" alt="深色Haru两人之间叠着半透明的Haru，博士在左侧画出从左向右弯曲的箭头的场景（Q版封面，GPT图像生成）" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>写给初次阅读的你 — 三句话概要</h3>
+    <ol class="three"><li><b>内容：</b>介绍填充两个场景之间的两种方法（混合、沿运动移动），以及测量噪声并混合噪声的方法。</li><li><b>为什么要学：</b>本地Wan 14B计划以16fps生成，再填充中间帧提升到32fps。第8回的扩散模型也从噪声混合比例开始。</li><li><b>用在哪里：</b>使生成视频平滑（插值），判断噪声混入了多少。</li></ol>
+    <details><summary>本页出现的术语与缩写解释</summary><p style="margin:0">交叉淡化（将两个场景叠加混合）· 插值（通过计算填充中间值）· RIFE（直接求中间帧运动的神经网络）· SNR（信噪比，信号比噪声大多少）· dB（分贝，以10倍为单位的比例刻度）· ᾱ（alpha bar，原始图像保留的比例）</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登场人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>讲解。每一步用问题开场，以解释收尾</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手哈鲁"><b>助手哈鲁</b>在公式框中替读者提问。视频的第一位主角</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><b>果蝇研究员</b>从原理开始质疑，并提出实验</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><b>算盘宝</b>总是急于看结果，常常算错</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="实习生西娅"><b>实习生西娅</b>冷静地读出数字</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="实习生茉雅"><b>实习生茉雅</b>虽然慢，但仔细地核对结果</div></div>
+</section>
+
+<section id="why">
+  <h2>今日任务</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>从这里开始把箭头反过来。认识部分用过的光流和噪声，现在要用来生成视频了。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>中间场景？把前后两个场景各混一半不就行了吗？</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>各混一半的话，Haru会看起来像两个人重叠。像幽灵一样。</p></div>
+<div class="line "><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p><b>Haru</b>我会变成幽灵吗？</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>整体流程 — 今天要积累的顺序</h2>
+  <div class="box soft"><p style="margin:0">① 两个场景混合填充会产生鬼影 → ② 沿运动（光流）移动再填充则自然，并提升fps → ③ 用SNR测量噪声大小 → ④ 按设定比例混合原始图像与噪声。把④倒过来执行就是第8回的扩散模型。</p></div>
+  <nav class="toc box soft" aria-label="本话目录"><b>今日步骤</b><ol><li><a href="#s1">两个场景混合会产生鬼影</a></li><li><a href="#s2">沿运动移动填充，并提升fps</a></li><li><a href="#s3">用SNR测量混入了多少噪声</a></li><li><a href="#s4">按设定比例混合原始图像与噪声</a></li></ol>
+  <a href="#chars">→ 今日视频设计</a> · <a href="#code">→ 运行代码</a> · <a href="#kg">→ 知识索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">第1步</span><span class="badge">混合填充</span>
+  <h2>两个场景混合会产生鬼影</h2>
+  <p>博士展示左侧站立的Haru（A）和右侧站立的Haru（B）两个场景。“我们来制作中间场景吧。”最简单的方法是把两个场景<b>混合</b>。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题所在：</b>要把16fps视频提升到32fps，就需要在每两个场景之间生成一个新场景。</p><p><b>直接做会卡在哪里：</b>把两个场景各混一半，Haru会在左右两侧各以半透明出现两次（鬼影）。</p><p><b>简单来说：</b>必须知道物体“从哪里移动到哪里”，并沿着这条路径移动（第2步）。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">混合在数字上是什么意思？</p></div><p class="note" style="margin:0">用学校数学来看：加权平均</p><div class="eq">中间场景 = (1 − a) × A + a × B</div><table><tr><td>a</td><td>a为0则为A，为1则为B，0.5则为中间。</td></tr><tr><td>A, B</td><td>同一位置的亮度。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>A中Haru所在位置的亮度为200，B中同一位置是空背景20。</p><p>a = 0.5：0.5 × 200 + 0.5 × 20 = <b>110</b>。Haru变成了半透明。</p><p>B中Haru新出现的位置也是 0.5 × 20 + 0.5 × 200 = 110。半透明的Haru出现在两处。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">混合就是不移动Haru，而是在两处各放一半。</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻：</b>把两张照片叠加冲印，就成了一个人被拍了两次的幽灵照片。</div><div><b>在视频制作中：</b>视频编辑中的“溶解”转场就是这种混合。适合场景切换，但不适合用来填充运动。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>如果a取0.25，Haru会出现在哪里？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>四分之一处，一个Haru。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>混合不会移动位置。会看到深色Haru和浅色Haru。确认一下吧。</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="哈鲁"><p><b>Haru</b>左边75%的深色我，右边25%的浅色我。两个都在原位置。</p></div>
+</div>
+  <div class="panel" id="p1"><h4>实验——混合与移动的比较</h4><canvas id="c1" width="640" height="230"></canvas><div class="ctl"><label>中间位置 a <input type="range" id="a1" min="0" max="1" step="0.05" value="0.5"><output for="a1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">上：混合（交叉淡化）。下：沿运动移动。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>混合时Haru不移动，只是颜色深浅变化。</li><li>移动时Haru会随a实际改变位置。</li><li>要移动，就必须知道“移动多少、往哪里”，这就是第2回的光流。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_interp.mp4" poster="../../video/ep05_interp.jpg" controls muted loop playsinline preload="none"></video><div class="cap">上为混合（产生鬼影），下为沿运动移动。两者从相同的两个场景出发。</div></div></div>
+  
+  
+  <p class="limit"><b>注意：</b>如果运动非常小，混合与移动几乎没有区别。差异在运动大于物体本身尺寸时才明显。</p>
+  <div class="quiz" data-ok="0.5 × 180 + 0.5 × 60 = 120입니다." data-hint="두 값의 평균입니다."><div class="qq">随堂测验——A的亮度为180、B的同一位置为60时，a = 0.5混合结果是多少？</div><div class="opts"><button data-ok="0">60</button><button data-ok="1">120</button><button data-ok="0">180</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">第2步</span><span class="badge">沿运动填充</span>
+  <h2>沿运动移动填充，并提升fps</h2>
+  <p>这次使用光流。若Haru从A到B移动了340像素，中间场景就按该路径的<b>a比例</b>移动绘制。RIFE等神经网络会直接估计中间位置的运动。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题所在：</b>生成模型的fps低时计算较轻（第1回）。但fps低会显得卡顿。</p><p><b>直接做会卡在哪：</b>混合会产生鬼影，而单纯把同一场景重复两次，看起来仍然会卡顿。</p><p><b>简单来说：</b>计算前后场景的运动，并移动到中间位置绘制。被遮挡的部分从前后可见的一侧获取。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">把fps提高一倍，场景会变成多少张？</p></div><p class="note" style="margin:0">用学校数学来看：乘法</p><div class="eq">中间位置 = A位置 + a × 运动，   新帧数 = (原帧数 − 1) × 倍数 + 1</div><table><tr><td>运动</td><td>A到B的移动距离（光流）。</td></tr><tr><td>倍数</td><td>目标fps ÷ 原fps。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>Haru从40移动到380，共340像素。a = 0.25 → 40 + 0.25 × 340 = <b>125</b>。</p><p>Wan 14B视频：16fps，81张。提升到32fps时，(81 − 1) × 2 + 1 = <b>161张</b>。</p><p>每两张之间加一张，共新增80张。时长仍约5秒不变。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">保留末帧，只填充中间，所以是“−1，+1”。</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像漫画家在原画（关键画面）之间画上动画（中间画）。</div><div><b>在视频制作中：</b>在把本地Wan 14B的结果（16fps）提升到32fps时，计划使用RIFE等插帧。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>把16fps提升到24fps时，中间场景应该放在哪里？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>每两张之间放一张就行了吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>那样就变成32fps了。24 ÷ 16 = 1.5倍，所以中间位置会不均匀。来算一下吧。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="西娅"><p><b>西娅</b>24fps的新场景会落在原场景时间0、0.67、1.33、2…的位置上。很多位置都与原场景不重合。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>实验——提高fps的计算</h4><div class="ctl"><label>原fps <select id="sf2"><option>8</option><option>12</option><option selected>16</option><option>24</option></select></label><label>目标fps <select id="tf2"><option>24</option><option>30</option><option selected>32</option><option>48</option><option>60</option></select></label><label>原张数 <input type="range" id="nf2" min="9" max="161" step="4" value="81"><output for="nf2"></output></label></div><canvas id="c2" width="640" height="120"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">灰色刻度为原场景，青色刻度为目标fps的场景时刻（仅前1秒）。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>目标fps是原fps的整数倍时，原场景保持不变，只填充中间。</li><li>不是整数倍时，大部分场景都要重新生成，错误也会增多。因此16fps提升到32fps、24fps提升到48fps更为干净利落。</li><li>中间场景越多，被遮挡部分（如手臂后面的身体）越容易出现模糊。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意：</b>RIFE（2022）用神经网络直接估计中间时刻的运动，但对快速旋转或首次出现的物体（如打开门后看到的房间）处理得不好。</p>
+  <div class="quiz" data-ok="(25 − 1) × 2 + 1 = 49장입니다." data-hint="(원래 − 1) × 배수 + 1."><div class="qq">随堂测验——12fps的25张视频提升到24fps，会有多少张？</div><div class="opts"><button data-ok="0">48张</button><button data-ok="1">49张</button><button data-ok="0">50张</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">第3步</span><span class="badge">测量噪声</span>
+  <h2>用SNR测量混入了多少噪声</h2>
+  <p>西娅问：“这段视频很粗糙，能用数字说明粗糙程度吗？”用<b>SNR</b>测量信号（原图）比噪声大多少。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题所在：</b>生成模型从噪声开始，因此必须用数字知道“现在还剩多少噪声”。</p><p><b>直接做会卡在哪里：</b>只看噪声的大小，原图亮暗不同，同样的噪声感受也不同。</p><p><b>简单来说：</b>比较信号波动大小与噪声波动大小的比值。由于比值变化很大，用10倍为单位的刻度（dB）来表示。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">dB怎么计算？</p></div><p class="note" style="margin:0">用中学数学理解：常用对数</p><div class="eq">SNR(dB) = 10 × log₁₀(信号方差 ÷ 噪声方差)</div><table><tr><td>方差</td><td>波动幅度（标准差）的平方。</td></tr><tr><td>log₁₀</td><td>10连乘了几次。log₁₀ 100 = 2。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>信号波动50，噪声5：方差 2,500 ÷ 25 = 100 → 10 × log₁₀ 100 = <b>20dB</b>。</p><p>噪声50：2,500 ÷ 2,500 = 1 → 10 × log₁₀ 1 = <b>0dB</b>。信号与噪声一样大。</p><p>噪声100：2,500 ÷ 10,000 = 0.25 → 10 × log₁₀ 0.25 ≈ <b>−6dB</b>。噪声比信号还大。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">低于0dB，就意味着图像被淹没在噪声中。</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像在嘈杂的咖啡馆里，用数字记录能听清朋友声音的程度。</div><div><b>在视频制作中：</b>第8回的扩散模型从SNR极低的纯噪声（接近−∞）开始，逐步提高SNR来生成视频。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>噪声加倍，SNR会下降多少dB？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>加倍就是减半吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>方差是平方，所以是四倍。转换成dB后大约是多少，用滑块看看。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>Moa</b>噪声从25增加到50，即两倍，大约下降6dB。每加倍一次，下降6dB。</p></div>
+</div>
+  <div class="panel" id="p3"><h4>实验——噪声大小与SNR</h4><canvas id="c3" width="640" height="236"></canvas><div class="ctl"><label>噪声大小 σ <input type="range" id="ns3" min="0" max="120" step="5" value="25"><output for="ns3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">在西娅的图上加入了噪声。信号的波动是从图中直接测得的值。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>噪声每加倍，SNR大约下降6dB。</li><li>即使在0dB附近，人也能认出形状，但小的细节（发圈、瞳孔）会先消失。</li><li>扩散模型先生成大的形状、后生成小的细节，原因就在这里。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_noise.mp4" poster="../../video/ep05_noise.jpg" controls muted loop playsinline preload="none"></video><div class="cap">西娅的图上逐渐加入噪声后再逐渐减少。小的细节先消失，大的形状则保留得较久。</div></div></div>
+  
+  
+  <p class="limit"><b>注意：</b>这里使用的是逐像素独立叠加的均匀噪声（高斯噪声）。真实相机噪声或压缩噪声的形状不同。</p>
+  <div class="quiz" data-ok="log₁₀ 1,000 = 3, 10 × 3 = 30dB입니다." data-hint="1,000은 10을 세 번 곱한 값입니다."><div class="qq">随堂测验——信号方差 ÷ 噪声方差 = 1,000，那么SNR是多少？</div><div class="opts"><button data-ok="0">10dB</button><button data-ok="1">30dB</button><button data-ok="0">1,000dB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">第4步</span><span class="badge">噪声混合比例</span>
+  <h2>按设定比例混合原图与噪声</h2>
+  <p>现在准备把箭头完全反过来。先规定按<b>设定比例</b>把噪声混入原图的规则，之后就能反向跟随该规则，从噪声生成图像。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题所在：</b>如果随意加入噪声，之后倒推时就不知道加了多少。</p><p><b>直接做会卡在哪：</b>像步骤3那样只加噪声，整体亮度会越来越大，数值的大小会变得参差不齐。</p><p><b>简单说：</b>原图乘以√ᾱ，噪声乘以√(1−ᾱ)。两个权重的平方和始终为1，所以整体大小保持不变。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">为什么要乘平方根？</p></div><p class="note" style="margin:0">用高中数学看：平方根与勾股定理</p><div class="eq">混合后的图像 = √ᾱ × 原图 + √(1 − ᾱ) × 噪声</div><table><tr><td>ᾱ</td><td>原图保留的比例（1为原样，0为纯噪声）。</td></tr><tr><td>(√ᾱ)² + (√(1−ᾱ))²</td><td>ᾱ + (1 − ᾱ) = 1。整体波动大小保持一致。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>ᾱ = 0.81: √0.81 = 0.9, √0.19 ≈ 0.436.</p><p>原像素1.0，噪声−0.5：0.9 × 1.0 + 0.436 × (−0.5) ≈ 0.9 − 0.218 = <b>0.682</b>。</p><p>ᾱ = 0时，原图乘0，只剩噪声乘1，图像完全消失。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">知道混合比例，就能反过来算出原来的东西！</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像把水按固定比例混入颜料，之后按这个比例反算，就能知道原来颜料的量。</div><div><b>在视频制作中：</b>第8回的DDPM会把这个ᾱ在1,000步中从1逐渐降到接近0。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>如果ᾱ = 0.5，原图会保留一半吗？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>ᾱ是0.5，所以图像一半、噪声一半吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>权重是平方根。算一下√0.5吧。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="西娅"><p><b>西娅</b>√0.5 ≈ 0.707，所以图像权重和噪声权重都是0.707。不是一半，而是约71%。</p></div>
+</div>
+  <div class="panel" id="p4"><h4>实验——用ᾱ混合</h4><canvas id="c4" width="640" height="236"></canvas><div class="ctl"><label>ᾱ（原图保留的比例） <input type="range" id="ab4" min="0" max="1" step="0.01" value="0.81"><output for="ab4"></output></label></div><div class="out" id="o4"></div></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>ᾱ从1降到0时，图像会逐渐被噪声掩埋。大的形状保留得久，小的细节先消失。</li><li>两个权重的平方和为1，所以画面整体的波动大小始终不变。</li><li>把这个过程反过来，从噪声一步步向图像方向还原，就是第8回的扩散模型。</li></ol>
+  
+  
+  <div class="box plan"><span class="badge plan">计划用本地Wan制作</span><p style="margin:6px 0 0">第8回将在本地运行，按这个混合规则反向进行实际的视频生成（Wan 2.2）。现在只实验混合的方向。</p></div>
+  <p class="limit"><b>注意：</b>实际扩散模型是在缩小后的空间（潜在空间）中混合，而不是直接用像素（第8回步骤2）。</p>
+  <div class="quiz" data-ok="√0.36 = 0.6입니다. 잡음 무게는 √0.64 = 0.8입니다." data-hint="ᾱ의 제곱근입니다."><div class="qq">随堂测验——ᾱ = 0.36时，原图的权重是多少？</div><div class="opts"><button data-ok="0">0.36</button><button data-ok="1">0.6</button><button data-ok="0">0.8</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>今日视频设计 — 哈鲁、西娅、茉雅</h2>
+  <p>今天定下的是三人视频的<b>插帧基准</b>。</p>
+<div class="scroll"><table class="t"><tr><th>制作方法</th><th>原始</th><th>插值后</th><th>备注</th></tr>
+<tr><td>Wan 2.2 5B</td><td>24fps，121张</td><td>保持（如需要可为48fps，241张）</td><td>只按整数倍提升</td></tr>
+<tr><td>Wan 2.2 14B</td><td>16fps，81张</td><td>32fps，161张</td><td>新增80张中间帧</td></tr>
+<tr><td>Haru的Veo视频</td><td>24fps，192张</td><td>保持</td><td>已经很流畅</td></tr></table></div>
+<p class="note">像Haru这样大幅度运动的场景，插值时手臂、头发容易模糊，需要进一步确认（运动特征：第0回）。记录：characters/motion_design.json 的 interpolation。</p>
+</section>
+<section id="code">
+  <h2>运行代码 — 亲自运行本页的示例</h2>
+  <p>混合与移动的比较（ep05_interp）、噪声混合（ep05_noise）的核心内容。</p>
+  <pre><code>mix = cv2.addWeighted(A, 1 - a, B, a, 0)      # 第1步：混合（鬼影）
+x = 40 + a * 340                              # 第2步：沿运动移动
+frames_out = (81 - 1) * 2 + 1                 # 16fps → 32fps：161张
+snr_db = 10 * np.log10(signal.var() / noise.var())   # 第3步
+x_t = np.sqrt(ab) * x0 + np.sqrt(1 - ab) * eps        # 第4步</code></pre>
+  <p class="note">完整代码：<a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 笔记本准备中（notebooks/README.md）。</p>
+</section>
+<section id="terms">
+  <h2>术语整理</h2>
+  <div class="scroll"><table class="t"><tr><th>词语</th><th>含义</th></tr><tr><td><b>交叉淡化</b></td><td>按比例混合两个场景的转场。用于运动填充会产生鬼影。</td></tr><tr><td><b>插值</b></td><td>通过计算填充中间值。</td></tr><tr><td><b>RIFE</b></td><td>直接估计中间时刻运动、生成中间帧的神经网络（2022）。</td></tr><tr><td><b>SNR</b></td><td>信号方差 ÷ 噪声方差。通常以dB表示。</td></tr><tr><td><b>ᾱ</b></td><td>扩散模型中原图保留的比例。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>比喻汇总 — 以及比喻在哪里失效</h2>
+  <div class="scroll"><table class="t"><tr><th>比喻</th><th>这里不成立</th></tr><tr><td>混合就像重叠照片</td><td>照片是意外重叠，而混合是刻意按精确比例重叠。</td></tr><tr><td>原画与动画中间画</td><td>漫画家会重新画中间场景，而插值是移动前后场景的像素。没有的东西无法画出来。</td></tr><tr><td>往颜料里加水</td><td>颜料混合后无法还原，但噪声只要知道比例和噪声本身，就能通过计算分离出来。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>总结 — 通往下一话</h2>
+  <div class="scroll"><table class="t"><tr><th>步骤</th><th>一句话</th><th>公式·规则</th></tr><tr><td>1</td><td>混合会产生鬼影</td><td>(1 − a)A + aB</td></tr><tr><td>2</td><td>沿运动移动并按整数倍提升</td><td>(N − 1) × 倍数 + 1</td></tr><tr><td>3</td><td>用SNR测量噪声</td><td>10 log₁₀(信号方差 ÷ 噪声方差)</td></tr><tr><td>4</td><td>按设定比例混合</td><td>√ᾱ x₀ + √(1 − ᾱ) ε</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>从下一回开始进入创作部分。先按人为设定的规则（关键帧、缓动、骨架）让三人动起来。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>西娅</b>我想让动作慢慢、平滑一些。</p></div>
+</div>
+  <p><a href="../06_rule_based_motion/index.html">第6回 · 用规则让人物动起来 →</a></p>
+</section>
+<section id="refs">
+  <h2>作者简介与参考文献</h2>
+  <p>安相善 — 经济学博士，M-Robo 公司 CEO。撰写人工智能领域论文，并在研究生院授课。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a></p>
+  <ol><li>Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.</li><li>Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.</li><li>motion_ai_series 6-3 填充中间帧 — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html">链接</a></li></ol>
+  <p class="note">本页的数字是为帮助理解而设的<b>示例值</b>。视频均由 tools/make_videos.py 用代码生成，未使用他人或其他作品的视频。</p>
+</section>
+<section id="tip">
+  <h2>给教育者的 TIP</h2>
+  <h3>实施方案</h3><ol><li>30分钟：第1步·4万。并排观看两段视频。</li><li>60分钟：四个步骤。</li><li>作业：用手机视频在编辑应用中分别做溶解转场和慢动作（插值）进行对比。</li></ol>
+  <h3>常见误解</h3>
+  <div class="scroll"><table class="t"><tr><th>误解</th><th>实际上</th></tr><tr><td>各混一半就是中间场景</td><td>物体会在两处以半透明形式出现。</td></tr><tr><td>fps可以提升任意倍数</td><td>如果不是整数倍，大多数场景都必须重新生成。</td></tr><tr><td>ᾱ = 0.5时图像为一半</td><td>权重是√0.5 ≈ 0.71。</td></tr></table></div>
+  <h3>练习题（点击可展开答案）</h3><details><summary>噪声大小σ从10增加到40时，SNR下降多少dB？</summary><p style='margin:0'>方差变为16倍 → 10 × log₁₀ 16 ≈ 下降12dB。</p></details><details><summary>16fps、49张视频提升到48fps，会有多少张？</summary><p style='margin:0'>(49 − 1) × 3 + 1 = 145张。</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知识索引 — 在本页查找</h2>
+  <p class="note">分为概念（Concept）、方法（Method）、应用（Application）、比喻（Analogy）、开放问题（OpenQuestion）。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> 交叉淡化</li><li><span class="badge tag">Method</span> 运动插值（RIFE）</li><li><span class="badge tag">Concept</span> SNR与dB</li><li><span class="badge tag">Concept</span> 噪声混合比例 ᾱ</li><li><span class="badge tag">Application</span> Wan 16fps → 32fps 插值</li><li><span class="badge tag">Analogy</span> 原画与动画中间画</li><li><span class="badge tag">OpenQuestion</span> 需要画出没有的东西时该怎么办？</li></ul>
+</section>
+<section id="export">
+  <h2>本体·文献包 — 带走本页的知识</h2>
+  <p>以机器可读的格式下载本页的概念与参考文献。</p>
+  <p><button id="dl-json">下载 JSON-LD</button> <button id="dl-bib">下载 BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep05", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "噪声与中间帧", "isPartOf": {"@type": "CreativeWorkSeries", "name": "看视频的机器，做视频的机器"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "交叉淡化", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "运动插值（RIFE）", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "SNR与dB", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "噪声混合比例 ᾱ", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Wan 16fps → 32fps 插值", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "原画与动画中间画", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "需要画出没有的东西时该怎么办？", "additionalType": "OpenQuestion"}], "citation": ["Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.", "Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.", "motion_ai_series 6-3 填充中间帧"]}, "bib": "@misc{ref1,\n  note = {Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.}\n}\n@misc{ref2,\n  note = {Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-3 在帧之间填充},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise_inbetween__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "zh": "噪声"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance", "zh": "方差"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/snr-db", "type": "Concept", "label": {"ko": "신호 대 잡음비 (dB)", "en": "Signal-to-noise ratio"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#tip", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "data", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10 × log₁₀(신호 세기 ÷ 잡음 세기)"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/time-series", "type": "Topic", "label": {"ko": "시계열 예측", "en": "Time-series forecasting"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/snr-db", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#tip", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/shuffling"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/turnaround"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/snr-db","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"신호 대 잡음비 (dB)","@language":"ko"},{"@value":"Signal-to-noise ratio","@language":"en"}],"skos:definition":[{"@value":"10 × log₁₀(신호 세기 ÷ 잡음 세기)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#tip","lab:broader":[{"@id":"lab:topic/time-series"}],"skos:broader":[{"@id":"lab:topic/time-series"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/time-series","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시계열 예측","@language":"ko"},{"@value":"Time-series forecasting","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第5回 · 噪声与中间帧 — 看视频的机器，做视频的机器", "number": "06", "series": "会看视频的机器，会生成视频的机器 (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/shuffling", "lab:concept/variance", "lab:concept/diffusion", "lab:concept/turnaround"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/05_noise_inbetween/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>看视频的机器，做视频的机器 · 第5回 · v0.1（2026-12-19）· 文章 · 安相善（M-Robo 代表）</p>
+  <p>来源：Huang et al. (2022) RIFE、Ho et al. (2020) DDPM、信噪比（SNR）。数字为示例值，可用 tools/ 脚本重新计算。研究室角色插画 © 安相善。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

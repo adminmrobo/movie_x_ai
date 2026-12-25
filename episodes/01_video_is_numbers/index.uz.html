@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1-dars · Video — bu raqamlar — videoni ko‘radigan mashina, videoni yaratadigan mashina</title>
+<meta name="description" content="Pikselning RGB qiymati, fps, bir video asl hajmi, faqat o‘zgargan qismni saqlaydigan kodek prinsipini o‘zingiz hisoblab ko‘ring.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1-dars · Video — bu raqamlar">
+<meta property="og:description" content="Pikselning RGB qiymati, fps, bir video asl hajmi, faqat o‘zgargan qismni saqlaydigan kodek prinsipini o‘zingiz hisoblab ko‘ring.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep01.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="1-dars · Video — bu raqamlar — videoni ko‘radigan mashina, videoni yaratadigan mashina">
+<meta name="dc.title" content="1-dars · Video — bu raqamlar — videoni ko‘radigan mashina, videoni yaratadigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Videoni koʻradigan mashina, videoni yaratadigan mashina (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Videoni ko‘radigan mashina, videoni yaratadigan mashina</a> · 1-dars · <a href="../00_math_stats/index.html">← 0-dars</a> · <a href="../02_rule_based_seeing/index.html">2-dars →</a></div>
+  <h1>Video — raqamlar</h1>
+  <p class="sub">Piksel bitta — uchta raqam, 1 soniya — 24 rasm. Haru ishtirok etgan 8 soniyali video siqilishdan oldin necha megabayt ekanini va qanday qilib 2,6 MB ga kamayishini hisoblaymiz.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-19) · Asos: ITU-R BT.601 (yorqinlik og‘irliklari), H.264/AVC (ITU-T H.264)</p>
+  <p><span class="badge">1-dars</span><span class="badge live">Qoralama e‘lon qilindi</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep01.webp" alt="Porlagan piksel ekranida Sia qo‘lidagi chiroq bilan qizil, yashil, ko‘k nur tushiradi, Abacus Bot esa hisob-chotini sakratib hayron (chibi muqova, GPT tasviri)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Yangi kelganlar uchun — uch qatorli xulosa</h3>
+    <ol class="three"><li><b>Nima:</b> video aslida qanday raqamlardan tuzilganini (uch rang, soniyadagi kadrlar soni, eni va bo‘yi) birma-bir sanab ko‘ramiz.</li><li><b>Nima uchun kerak:</b> Video generatsiya modellari nega og'ir va sekin ekanini, nega ular ruxsat va uzunlikni kichraytirib sinaladi — bularning hammasi shu raqamlardan chiqadi.</li><li><b>Qayerda ishlatiladi:</b> Video generatsiya vositasida ruxsat, fps va uzunlikni tanlashda hamda natija faylini siqishda.</li></ol>
+    <details><summary>Bu sahifadagi so‘z va qisqartmalar izohi</summary><p style="margin:0">RGB (qizil·yashil·ko‘k) · fps (soniyadagi kadrlar soni) · ruxsat (gorizontal piksel × vertikal piksel) · kodek (videoni siqish va ochish qoidasi) · kalit kadr (sahnani to‘liq saqlaydigan kadr) · MB (megabayt, 1 000 000 bayt)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Qahramonlar</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><b>Doktor</b>har bosqichni savol bilan boshlab, izoh bilan yakunlaydi</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Yordamchi Haru"><b>Yordamchi Haru</b>formula qutisida o‘quvchi o‘rniga so‘raydi. Videoning birinchi qahramoni</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><b>Meva pashshasi tadqiqotchisi</b>avval prinsipni shubha ostiga qo‘yadi va tajriba taklif qiladi</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b>natijaga shoshiladi va tez-tez adashadi</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Stajyor Sia"><b>Stajyor Sia</b>raqamlarni xotirjam o‘qib beradi</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Stajyor Moa"><b>Stajyor Moa</b>sekin, lekin puxta natijalarni tekshiradi</div></div>
+</section>
+
+<section id="why">
+  <h2>Bugungi vazifa</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> O'tgan safar Haru Veo bilan yasagan 8 soniyali videoni ko'rgan edik. Fayl hajmi 2,6 MB edi.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 8 soniyada 2,6 MB bo'lsa, videoning haqiqiy hajmi shumi?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b> Siqilgan holatda shunday, ochilsa ancha katta bo'ladi. Raqamlarni birma-bir sanasak bilinadi.</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p><b>Haru</b> Mening videoim asl holida qancha katta ekanini sanab ko'ring!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Umumiy oqim — bugun yig‘iladigan tartib</h2>
+  <div class="box soft"><p style="margin:0">① Piksel uchta raqam → ② 1 soniya — ko'p rasm (fps) → ③ kenglik × balandlik × 3 × fps × soniya = asl hajm → ④ faqat o'zgargan qismni saqlab kichraytirish (kodek). ③ dagi raqamlar 8-darsda videoni nega «kichraytirib» yaratishning sababi bo'ladi.</p></div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi"><b>Bugungi bosqichlar</b><ol><li><a href="#s1">Piksel uchta raqam</a></li><li><a href="#s2">1 soniyani necha kadrga bo'lish harakatning silliqligini belgilaydi</a></li><li><a href="#s3">8 soniyali video siqishdan oldin 531 MB</a></li><li><a href="#s4">Faqat o'zgargan qismni saqlasak o'nlab marta kamayadi</a></li></ol>
+  <a href="#chars">→ Bugungi video loyihasi</a> · <a href="#code">→ Ishga tushiriladigan kod</a> · <a href="#kg">→ Bilimlar indeksi</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Piksel va rang</span>
+  <h2>Piksel uchta raqam</h2>
+  <p>Doktor Haruning pushti sochidagi bir nuqtaga ishora qiladi. «Bu nuqta raqamda nimaga teng?» Ekrandagi bitta nuqta — <b>qizil, yashil, ko'k yorug'ligi</b> uchta raqam. Har biri 0 dan 255 gacha.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> Mashina rangni «pushti» so'zi bilan emas, faqat raqamlar bilan biladi.</p><p><b>Oddiy usulda nima qiyin:</b> Rangni bitta raqam bilan yozsak, faqat yorqinlik qoladi, rang yo'qoladi.</p><p><b>Oddiy tilda:</b> Yorug'likning uchta rangi har biri raqam bilan yoziladi, odam ko'zi sezadigan yorqinlik esa uch raqamga turlicha og'irlik berib hisoblanadi.</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">Odam sezadigan yorqinlikni uchtasini oddiy o'rtachalasak bo'ladimi?</p></div><p class="note" style="margin:0">Oliy matematika bilan: og'irlikli o'rtacha</p><div class="eq">Yorqinlik Y = 0,299 × R + 0,587 × G + 0,114 × B</div><table><tr><td>R, G, B</td><td>Qizil·yashil·ko'k yorug'lik kuchi (0–255).</td></tr><tr><td>0.587</td><td>Odam ko'zi yashilga eng sezgir, shuning uchun uning og'irligi eng katta.</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>Sariq rang (R 255, G 200, B 0) ning yorqinligini topamiz.</p><p>0.299 × 255 = 76.2, 0.587 × 200 = 117.4, 0.114 × 0 = 0.</p><p>Yig'indi: <b>taxminan 194</b>. Oddiy o'rtacha (255 + 200 + 0) ÷ 3 = 152 bo'lib, haqiqiydan qorong'iroq chiqadi.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">Yashilga og'irlik katta, shuning uchun sariq yorqin ko'rinadi, ekan.</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> bo'yoq o'rniga uchta qo'l chiroqi (qizil, yashil, ko'k) kuchini sozlab devorga rang berishga o'xshaydi.</div><div><b>Video ishida</b> video siqishda yorqinlik (Y) batafsil, rang kamroq batafsil saqlanadi. Chunki ko'z yorqinlik o'zgarishiga ko'proq sezgir.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> Ko'kni 255 gacha ko'tarsak yorqinlik ancha oshadimi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 255 gacha ko'tardik, demak juda yorqin bo'lar.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b> Og'irlik 0,114 ekanini aytdik. Sirpanchiq bilan faqat ko'kni ko'taring.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> Qorong'idan faqat ko'kni 255 qilsak yorqinlik atigi 29 bo'ladi. Faqat yashilni ko'tarsak 150.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Tajriba — uch raqam bilan rang yasash</h4><canvas id="c1" width="640" height="120"></canvas><div class="ctl"><label>R <input type="range" id="r1" min="0" max="255" value="240"><output for="r1"></output></label><label>G <input type="range" id="g1" min="0" max="255" value="120"><output for="g1"></output></label><label>B <input type="range" id="b1" min="0" max="255" value="170"><output for="b1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Boshlang'ich qiymat Haruning pushti sochiga yaqin rang (misol qiymatlar).</p></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>Bir xil 255 bo'lsa ham, yashil yorqinlikni ko'proq, ko'k kamroq oshiradi.</li><li>Bitta rasm shunday uch raqamning kenglik × balandlik miqdoridagi to'plamidir.</li><li>Generatsiya modeli ham aslida shu raqamlarni yaratadi. Rang tarqalishi yoki bo'yalish xatolari ham shu raqamlardagi noto'g'ri qiymatlardir.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Diqqat:</b> Haqiqiy videoda ekranlar rangni turlicha ishlaydi (rang fazosi), yorqinlik og'irliklari ham standartlarga qarab biroz farq qiladi. Bu yerda eng keng ishlatiladigan BT.601 qiymatlari olindi.</p>
+  <div class="quiz" data-ok="0.587 × 255 ≈ 150입니다." data-hint="초록의 무게 0.587만 곱하면 됩니다."><div class="qq">Savol — (R 0, G 255, B 0) ning yorqinligi Y taxminan qancha?</div><div class="opts"><button data-ok="0">29</button><button data-ok="0">76</button><button data-ok="1">150</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Sekundiga kadrlar soni</span>
+  <h2>1 soniyani necha kadrga bo'lish harakatning silliqligini belgilaydi</h2>
+  <p>AbaBot so'raydi. «Video 1 soniyani necha kadr bilan to'ldirishi kerak?» Ko'p bo'lsa silliq, lekin raqamlar ham shuncha ko'payadi. Bu kadrlar soni <b>fps</b> deyiladi.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> Harakatlanayotgan sahnani bir nechta rasmga bo'lib ko'rsatish kerak.</p><p><b>Oddiy usulda nima qiyin:</b> Kadr kam bo'lsa sakrab-sakrab ko'rinadi, ko'p bo'lsa saqlanadigan raqamlar ko'payadi.</p><p><b>Oddiy tilda:</b> Maqsadga qarab tanlanadi. Kino odatda 24 kadr, generatsiya modellari 16 yoki 24 kadr bilan yaratadi va keyin oraliqlarni to'ldiradi (5-dars).</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">24 fps bo'lsa bitta kadr necha soniya ko'rinadi?</p></div><p class="note" style="margin:0">Oliy matematika bilan: bo'lish</p><div class="eq">Bitta kadr vaqti = 1000 ms ÷ fps</div><table><tr><td>ms</td><td>Millisekund. 1 soniya = 1000 ms.</td></tr><tr><td>fps</td><td>1 soniyada ko'rsatiladigan kadrlar soni.</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>24fps: 1000 ÷ 24 = <b>41.7ms</b>.</p><p>12fps: 1000 ÷ 12 = 83.3ms. 6fps: 166.7ms.</p><p>Wan 2.2 14B 16 fps (62,5 ms), 5B 24 fps (41,7 ms) bilan yaratadi.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">6 fps bo'lsa bitta kadr 0,17 soniya turadi. Shuning uchun sakrab ko'ringan ekan.</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> daftar chetiga chizilgan rasmlarni qanchalik tez varaqlasangiz, harakat shunchalik silliq ko'rinadi.</div><div><b>Video ishida</b> 16-bitli piksel animatsiyasi ataylab 8–12 fps qilinadi — «sakrab-sakrab» ko'rinishini berish uchun.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> 6 fps va 24 fps da to'p sakrashi qanchalik farq qiladi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> To'p bir xil sakraydi, farq bo'lmasa kerak.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b> Sakrash lahzasi kadrlar orasiga yashirinishi mumkin. O'zingiz o'zgartirib ko'ring.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b> 6 fps da yerga tegish kadri tez-tez tushib ketadi, shuning uchun to'p havoda sakragandek ko'rinadi.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Tajriba — bir xil harakat, boshqa fps</h4><div class="ctl" id="b2"><span>fps</span><button data-v="6">6</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="24" class="on">24</button><button data-v="60">60</button></div><canvas id="c2" width="640" height="200"></canvas><div class="out" id="o2"></div></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>fps past bo'lsa tez lahza (yerga tegish) kadrlar orasida qolib ketadi.</li><li>fps ni ikki baravar oshirsak, saqlanadigan rasm ham ikki baravar.</li><li>Shu sababli generatsiya modellari past fps bilan yaratadi va oraliq kadrlarni hisoblab to'ldirish usulini birga ishlatadi (5-dars).</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_fps.mp4" poster="../../video/ep01_fps.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Yuqoridan pastga: 6, 12, 24 fps. Bir xil to'p, kod bilan yasalgan 3 soniyali video.</div></div></div>
+  
+  
+  <p class="limit"><b>Diqqat:</b> Haqiqiy ko'z qanday fps da silliq ko'rishi harakat tezligi va ekran kattaligiga bog'liq.</p>
+  <div class="quiz" data-ok="1000 ÷ 16 = 62.5ms입니다." data-hint="1000을 fps로 나눕니다."><div class="qq">Savol — Wan 2.2 14B (16 fps) da bitta kadr necha ms ko'rinadi?</div><div class="opts"><button data-ok="0">41.7ms</button><button data-ok="1">62.5ms</button><button data-ok="0">83.3ms</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Video hajmi</span>
+  <h2>8 soniyali video siqishdan oldin 531 MB</h2>
+  <p>Endi Haruning Veo videosi (1280×720, 24 fps, 8 soniya)ni raqamlarda sanaymiz. <b>kenglik × balandlik × 3 rang × kadrlar soni</b>.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> Video generatsiya nega og'irligini bilish uchun qancha raqam ishlanishini bilish kerak.</p><p><b>Oddiy usulda nima qiyin:</b> Faqat bitta rasm hajmini o'ylasak, video qanchalik katta ekani sezilmaydi.</p><p><b>Oddiy tilda:</b> Bitta kadrdagi raqamlar soniga 1 soniyadagi kadrlar sonini, keyin soniyani ko'paytiramiz.</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">Faqat ko'paytirish kerakmi?</p></div><p class="note" style="margin:0">Oliy matematika bilan: ko'paytirish</p><div class="eq">Asl hajm (bayt) = kenglik × balandlik × 3 × fps × soniya</div><table><tr><td>3</td><td>R, G, B — uchta raqam. Har bir raqam 1 bayt (0–255).</td></tr><tr><td>fps × soniya</td><td>Jami kadrlar soni. 24 × 8 = 192 kadr.</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>Bitta kadr: 1280 × 720 × 3 = <b>2 764 800 bayt</b> (taxminan 2,8 MB).</p><p>1 soniya: 2 764 800 × 24 = 66 355 200 bayt. 8 soniya: × 8 = <b>530 841 600 bayt (taxminan 531 MB)</b>.</p><p>Haqiqiy fayl 2 647 444 bayt (taxminan 2,6 MB) edi. 531 MB ÷ 2,6 MB ≈ <b>200 marta</b> kichrayganini bildiradi.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">200 baravar kichraygani! Qanday qilib kichraytirilgan?</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> 192 rasmni siqmasdan yuborsak bir necha GB bo'ladi, lekin video fayl xuddi shu mazmunni bir necha MB da yuboradi.</div><div><b>Video ishida</b> mahalliy Wan sinovini 544×960, 2 soniyali qilib avval ishga tushirish sababi shu ko'paytirishda. Hajmni kamaytirsak, ishlanadigan raqamlar bir necha baravar kamayadi.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> Ruxsatni 1920×1080 ga oshirsak, hajm necha marta ortadi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 1920 — 1280 ning 1,5 baravari, demak 1,5 marta.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b> Kenglik va balandlik birgalikda o'sadi. Kalkulyator bilan tekshiring.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> 1,5 × 1,5 = 2,25 marta. 8 soniyada taxminan 1 194 MB ga chiqadi.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Tajriba — ruxsat, fps va uzunlik bilan asl hajmni hisoblash</h4><div class="ctl"><label>Ruxsat <select id="q3"><option value="1280x720" selected>1280×720 (Veo videosi Haru)</option><option value="1920x1080">1920×1080</option><option value="544x960">544×960 (mahalliy sinov)</option><option value="832x480">832×480</option></select></label><label>fps <input type="range" id="f3" min="8" max="60" step="1" value="24"><output for="f3"></output></label><label>Uzunlik <input type="range" id="e3" min="1" max="20" step="1" value="8" data-unit="초"><output for="e3"></output></label></div><canvas id="c3" width="640" height="150"></canvas><div class="out" id="o3"></div></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>Uzunlik va fps hajmni to'g'ri proporsiyada, ruxsat esa kenglik va balandlik ikki marta ko'paytirish orqali oshiradi.</li><li>Generatsiya modeli shu raqamlarning hammasini yaratishi kerak. Shuning uchun 8-darsdagi model videoni avval kichik fazoda yaratadi.</li><li>Mahalliy sinovda ruxsat va uzunlik kamaytiriladi, raqamlar bir necha marta tejaladi, keyin yoqqan natija kattaroq qilinadi.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Diqqat:</b> Bu yerda bitta rang 1 bayt deb sanaldi. Haqiqiy tahrir videosi 10 bit ishlatishi mumkin, siqilgan faylda esa rang kamroq batafsil saqlanadi.</p>
+  <div class="quiz" data-ok="길이에 비례하므로 절반, 약 265MB입니다." data-hint="초만 절반이 되었습니다."><div class="qq">Savol — 1280×720, 24 fps da uzunlikni 8 soniyadan 4 soniyaga kamaytirsak asl hajm qancha?</div><div class="opts"><button data-ok="0">Taxminan 133 MB</button><button data-ok="1">Taxminan 265 MB</button><button data-ok="0">Taxminan 531 MB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Kodek</span>
+  <h2>Faqat o'zgargan qismni saqlasak o'nlab marta kamayadi</h2>
+  <p>Moa so'raydi. «200 marta qanday kichraydi?» Sir — <b>qo'shni kadrlar deyarli bir xil</b>. Har bir necha kadrda bir marta to'liq saqlanadi, qolganlari faqat o'zgargan qismni yozadi.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> 192 kadrni hammasini to'liq saqlasak 531 MB bo'ladi.</p><p><b>Oddiy usulda nima qiyin:</b> Har kadrni alohida siqish (rasm siqish) ham kichraytiradi, lekin kadrlarning deyarli bir xilligidan foydalanmaydi.</p><p><b>Oddiy tilda:</b> Har necha kadrda kalit kadr to'liq saqlanadi, oraliqda esa oldingi kadrdan farqli bloklarning faqat o'zgarganlari yoziladi.</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">O'zgargan qismni saqlasak qancha kamayadi?</p></div><p class="note" style="margin:0">Oliy matematika bilan: nisbat</p><div class="eq">Saqlash hajmi ≈ kalit kadrlar soni + (qolgan kadrlar soni × o'zgarish nisbati)</div><table><tr><td>Kalit kadr</td><td>To'liq saqlanadigan sahna. Odatda har 1–2 soniyada bir kadr.</td></tr><tr><td>O'zgarish nisbati</td><td>Oldingi sahnadan farq qiladigan bloklarning ulushi.</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>8 soniya 192 kadr, kalit kadr 2 soniyada bir → 4 kadr. Qolgan 188 kadrda blokning 10% o'zgaradi, deylik.</p><p>Saqlash hajmi: 4 + 188 × 0,1 = 4 + 18,8 = <b>22,8 kadr miqdori</b>.</p><p>192 ÷ 22,8 ≈ <b>8,4 marta</b> kamaydi. Bunga har bir blokdagi raqamlarni yana kichraytirish qo'shilib, 200 martagacha boradi.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">Agar sahna deyarli o'zgarmasa, deyarli bepul saqlanadi ekan!</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> kundaligingizni har kuni boshidan yozmasdan, kechagidan farq qilgan narsalarni yozganingiz kabi.</div><div><b>Video ishida</b> generatsiya videosi yonib-o'chib porlasa, har kadrda bloklar o'zgarib fayl kattalashadi. Fayl hajmiga qarab miltillashni taxmin qilish mumkin.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> Butun ekran asta-sekin yorqinlashsa nima bo'ladi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Buyum o'sha-o'sha bo'lsa, hajmi ham o'zgarmasdir.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b> Yorqinlik o'zgarsa, barcha bloklar o'zgaradi. Yorug'lik tugmasini bosib ko'ring.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b> Chiroq yonsa o'zgargan ulush 100% bo'ladi va 8,4 marta kamaygan edi, endi 1 marta, hech narsa kamaymaydi.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Tajriba — o'zgargan bloklar kuchi</h4><canvas id="c4" width="640" height="200"></canvas><div class="ctl"><label>Harakatlanayotgan buyum kattaligi <input type="range" id="m4" min="0" max="60" step="1" value="10" data-unit="%"><output for="m4"></output></label><label>Kalit kadr oralig'i <input type="range" id="k4" min="1" max="8" step="1" value="2" data-unit="초"><output for="k4"></output></label><label><input type="checkbox" id="l4"> Butun ekran yorug'ligi o'zgarishi</label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">8 soniya 24 fps (192 kadr) asosida. Bloklarni yana kichraytirish bosqichi chiqarib tashlangan, misol qiymatlar.</p></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>Buyum kichik va ekran qo'zg'almas bo'lsa, saqlash hajmi ancha kamayadi.</li><li>Yorug'lik o'zgarsa yoki kamera silkinsa, barcha bloklar o'zgarib, siqish samarasi yo'qoladi.</li><li>2-darsdagi «harakatni topish» ham shu muammoga (yorug'lik o'zgarishi) duch keladi.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_codec.mp4" poster="../../video/ep01_codec.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Chapda asl sahna, o'ngda oldingi kadrdan farq qiladigan bloklar (to'q sariq chegara) yorqin ko'rinadi.</div></div></div>
+  
+  
+  <p class="limit"><b>Eslatma:</b> haqiqiy kodeklar (masalan, H.264) bloklarni to‘liq almashtirmaydi, balki «qayerdan ko‘chib kelgani»ni (harakat vektorini) ham saqlaydi va bu ancha samaraliroq. Bu yerda eng sodda shakl ko‘rsatilgan.</p>
+  <div class="quiz" data-ok="4 + 188 × 0.2 = 4 + 37.6 = 41.6장 분량입니다." data-hint="188에 0.2를 곱해 4를 더합니다."><div class="qq">Savol — 4 kalit kadr, qolgan 188 kadrning 20% o'zgarsa, saqlash hajmi necha kadr miqdori?</div><div class="opts"><button data-ok="0">22,8 kadr</button><button data-ok="1">41,6 kadr</button><button data-ok="0">192 kadr</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Bugungi video loyihasi — Haru, Sia va Moa</h2>
+  <p>Bugun uchta odam videosining <b>asosiy standarti</b> belgilandi.</p>
+<div class="scroll"><table class="t"><tr><th>Maqsad</th><th>Ruxsat</th><th>fps</th><th>Uzunlik</th><th>Asl hajm</th></tr>
+<tr><td>Haruning Veo videosi (allaqachon bor)</td><td>1280×720</td><td>24</td><td>8 soniya</td><td>Taxminan 531 MB</td></tr>
+<tr><td>Mahalliy sinov (Wan 5B)</td><td>544×960</td><td>24</td><td>Taxminan 5 soniya (121 kadr)</td><td>Taxminan 190 MB</td></tr>
+<tr><td>Mahalliy asosiy (Wan 14B)</td><td>544×960</td><td>16 → interpolyatsiya bilan 32</td><td>Taxminan 5 soniya (81 kadr)</td><td>Taxminan 127 MB</td></tr></table></div>
+<p class="note">544 × 960 × 3 × 121 = 189 573 120 bayt, 544 × 960 × 3 × 81 = 126 904 320 bayt. Yozuv: characters/motion_design.json v1 (standart).</p>
+</section>
+<section id="code">
+  <h2>Ishga tushiriladigan kod — bu sahifani o‘zingiz ishga tushiring</h2>
+  <p>O'zgargan bloklarni sanaydigan qismning (ep01_codec) asosiy kodi.</p>
+  <pre><code>for by in range(0, H, 16):            # 16×16 bloklarga bo'lamiz
+    for bx in range(0, W, 16):
+        a = frame[by:by+16, bx:bx+16].astype(int)
+        b = prev[by:by+16, bx:bx+16]
+        if abs(a - b).max() &gt; 12:        # ozgina bo'lsa ham o'zgargan bo'lsa
+            changed += 1                 # faqat shu blokni saqlaymiz
+raw = 1280 * 720 * 3 * 24 * 8          # 530 841 600 bayt</code></pre>
+  <p class="note">To‘liq kod: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab daftari tayyorlanmoqda (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Atamalar izohi</h2>
+  <div class="scroll"><table class="t"><tr><th>So‘z</th><th>Ma’nosi</th></tr><tr><td><b>Piksel</b></td><td>Rasmni tashkil etuvchi bitta nuqta. Rang uchun uchta raqam.</td></tr><tr><td><b>RGB</b></td><td>Qizil·yashil·ko'k yorug'lik kuchi. Har biri 0–255.</td></tr><tr><td><b>fps</b></td><td>1 soniyada ko'rsatiladigan kadrlar soni.</td></tr><tr><td><b>Ruxsat</b></td><td>Kenglik piksel soni × balandlik piksel soni.</td></tr><tr><td><b>Kodek</b></td><td>Videoni siqish (kodlash) va ochish (dekodlash) qoidasi.</td></tr><tr><td><b>Kalit kadr</b></td><td>Oldingi sahnaga qaramasdan to'liq saqlanadigan sahna.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>O‘xshatishlar to‘plami — va o‘xshatish qayerda xato qiladi</h2>
+  <div class="scroll"><table class="t"><tr><th>Oʻxshatish</th><th>Bu yerda xato qiladi</th></tr><tr><td>Piksel — uchta chiroq</td><td>Haqiqiy ekranda uchta kichik yorug'lik yonib turadi, lekin fayldagi raqamlar yorug'lik emas, kelishilgan qiymatlardir.</td></tr><tr><td>Kodek — o'zgarganini yozadigan kundalik</td><td>Haqiqiy kodek «qayerdan ko'chirilganini» ham yozib, ancha aqlli ishlaydi.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Xulosa — keyingi darsga</h2>
+  <div class="scroll"><table class="t"><tr><th>Bosqich</th><th>Bir qator</th><th>Formula / qoida</th></tr><tr><td>1</td><td>Piksel — uchta raqam</td><td>Y = 0.299R + 0.587G + 0.114B</td></tr><tr><td>2</td><td>fps silliqlikni belgilaydi</td><td>Bir kadr = 1000 ms ÷ fps</td></tr><tr><td>3</td><td>Asl hajm — ko'paytirish bilan</td><td>Kenglik × balandlik × 3 × fps × soniya</td></tr><tr><td>4</td><td>Faqat o'zgargan qismni saqlash</td><td>Kalit kadr + qolgani × o'zgarish nisbati</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b> Keyingi darsda o'zgargan qismni topish qoidasi bilan «nima harakatlanganini» bilib olamiz.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b> Yorug'lik o'zgarishi muammosi u yerda ham yana uchraydi.</p></div>
+</div>
+  <p><a href="../02_rule_based_seeing/index.html">2-dars · Odam yozgan qoidalar bilan ko'rish →</a></p>
+</section>
+<section id="refs">
+  <h2>Muallif haqida va adabiyotlar</h2>
+  <p>Ahn Sangsun — iqtisod fanlari doktori, M-Robo kompaniyasi rahbari. Sun’iy intellekt sohasida ilmiy maqolalar yozadi va magistraturada dars beradi. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a></p>
+  <ol><li>ITU-R BT.601 — Standart aniqlikdagi televidenie uchun rang kodlash — <a href="https://www.itu.int/rec/R-REC-BT.601">havola</a></li><li>ITU-T H.264 — Advanced video coding for generic audiovisual services — <a href="https://www.itu.int/rec/T-REC-H.264">havola</a></li><li>Wan 2.2 ochiq repozitoriysi (fps · ruxsat sozlamalari) — <a href="https://github.com/Wan-Video/Wan2.2">havola</a></li></ol>
+  <p class="note">Bu sahifadagi raqamlar tushunishga yordam beradigan <b>namunaviy qiymatlar</b>. Barcha videolar tools/make_videos.py kodi bilan yasalgan, odamlarning yoki boshqa asarlarning videolari ishlatilmagan.</p>
+</section>
+<section id="tip">
+  <h2>O‘qituvchi uchun maslahat</h2>
+  <h3>Dastur rejasi</h3><ol><li>30 daqiqa: 3-bosqichdagi ko'paytirishni o'quvchi telefon videosi bilan o'zingiz bajaring.</li><li>60 daqiqa: to'rt bosqich + ikkita video.</li><li>Vazifa: bir xil videoni yorug'lik o'zgaradigan va qo'zg'almas sahna bilan olib, fayl hajmlarini solishtiring.</li></ol>
+  <h3>Keng tarqalgan noto‘g‘ri tushunchalar</h3>
+  <div class="scroll"><table class="t"><tr><th>Noto‘g‘ri tushuncha</th><th>Haqiqatda</th></tr><tr><td>Ruxsatni 1,5 baravar oshirsak hajm ham 1,5 baravar</td><td>Kenglik va balandlik birga o'sadi, shuning uchun 2,25 baravar.</td></tr><tr><td>Fayl hajmi — videoning haqiqiy hajmi</td><td>Siqishdan oldin odatda o'nlab–yuzlab marta katta.</td></tr><tr><td>fps ni oshirish doim yaxshi</td><td>Raqamlar shuncha ko'payadi, yaratish va saqlash xarajati oshadi.</td></tr></table></div>
+  <h3>Tekshirish savollari (javobni ochish uchun bosing)</h3><details><summary>832×480, 16 fps, 5 soniyaning asl hajmi?</summary><p style='margin:0'>832 × 480 × 3 × 16 × 5 = 95 846 400 bayt (taxminan 96 MB).</p></details><details><summary>Bitta kadr 50 ms ko'rinsa, bu necha fps?</summary><p style='margin:0'>1000 ÷ 50 = 20fps.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+  <p class="note">Tushuncha (Concept) · usul (Method) · qo‘llanilishi (Application) · o‘xshatish (Analogy) · ochiq savol (OpenQuestion) bo‘yicha ajratilgan.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Tushuncha</span> RGB va yorqinlik og'irliklari</li><li><span class="badge tag">Tushuncha</span> fps va bitta kadr vaqti</li><li><span class="badge tag">Usul</span> Asl hajmni hisoblash</li><li><span class="badge tag">Usul</span> Kalit kadr va farqni saqlash</li><li><span class="badge tag">Qo'llanish</span> Mahalliy sinov uchun ruxsat tanlash</li><li><span class="badge tag">Taqqoslash</span> Faqat o'zgarganini yozadigan kundalik</li><li><span class="badge tag">Ochiq savol</span> Miltillashni fayl hajmi bilan o'lchash mumkinmi</li></ul>
+</section>
+<section id="export">
+  <h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+  <p>Bu sahifadagi tushunchalar va adabiyotlarni mashina o‘qiy oladigan formatda yuklab olasiz.</p>
+  <p><button id="dl-json">JSON-LD yuklab olish</button> <button id="dl-bib">BibTeX yuklab olish</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep01", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Video — raqamlar", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Videoni koʻradigan mashina, videoni yaratadigan mashina"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "RGB va yorqinlik og'irliklari", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "fps va bitta kadr vaqti", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Asl hajmni hisoblash", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Kalit kadr va farqni saqlash", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Mahalliy sinov uchun ruxsat tanlash", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Faqat o'zgarganini yozadigan kundalik", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Miltillashni fayl hajmi bilan o'lchash mumkinmi", "additionalType": "OpenQuestion"}], "citation": ["ITU-R BT.601 — Standart aniqlikdagi televidenie uchun rang kodlash", "ITU-T H.264 — Advanced video coding for generic audiovisual services", "Wan 2.2 ochiq repozitoriysi (fps · ruxsat sozlamalari)"]}, "bib": "@misc{ref1,\n  note = {ITU-R BT.601 — Standart aniqlikdagi televidenie uchun rang kodlash},\n  url = {https://www.itu.int/rec/R-REC-BT.601}\n}\n@misc{ref2,\n  note = {ITU-T H.264 — Advanced video coding for generic audiovisual services},\n  url = {https://www.itu.int/rec/T-REC-H.264}\n}\n@misc{ref3,\n  note = {Wan 2.2 ochiq repozitoriysi (fps · ruxsat sozlamalari)},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_video_is_numbers__index", "nodes": [{"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/video-generation", "type": "Concept", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "O'rtacha"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/video-generation", "type": "Topic", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/video-generation", "p": "lab:broader", "o": "lab:topic/video-generation", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/video-generation"},{"@id":"lab:concept/mean"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/video-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/video-generation"}],"skos:broader":[{"@id":"lab:topic/video-generation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/video-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "1-dars · Video — bu raqamlar — videoni ko‘radigan mashina, videoni yaratadigan mashina", "number": "02", "series": "Videoni koʻradigan mashina, videoni yaratadigan mashina (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/turnaround", "lab:concept/multi-head", "lab:concept/video-generation", "lab:concept/mean"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/01_video_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Videoni ko'radigan mashina, videoni yaratadigan mashina · 1-dars · v0.1 (2026-12-19) · matn · Ahn Sangsun (M-Robo kompaniyasi rahbari)</p>
+  <p>Manba: ITU-R BT.601 (yorqinlik og'irliklari), H.264/AVC (ITU-T H.264). Raqamlar misol qiymatlar, tools/ skriptlari bilan qayta hisoblash mumkin. Laboratoriya qahramonlari rasmi © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

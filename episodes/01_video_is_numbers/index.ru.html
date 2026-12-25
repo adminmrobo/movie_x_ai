@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выпуск 1 · Видео — это числа — Машина, которая смотрит видео, машина, которая создаёт видео</title>
+<meta name="description" content="Сами вычисляем RGB пикселя, fps, исходный размер видео и принцип кодека, который сохраняет только изменившиеся части.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Выпуск 1 · Видео — это числа">
+<meta property="og:description" content="Сами вычисляем RGB пикселя, fps, исходный размер видео и принцип кодека, который сохраняет только изменившиеся части.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep01.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Выпуск 1 · Видео — это числа — Машина, которая смотрит видео, машина, которая создаёт видео">
+<meta name="dc.title" content="Выпуск 1 · Видео — это числа — Машина, которая смотрит видео, машина, которая создаёт видео">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, которая смотрит видео, машина, которая создаёт видео</a> · Выпуск 1 · <a href="../00_math_stats/index.html">← Выпуск 0</a> · <a href="../02_rule_based_seeing/index.html">Выпуск 2 →</a></div>
+  <h1>Видео — это числа</h1>
+  <p class="sub">Один пиксель — три числа, одна секунда — 24 картинки. Считаем, сколько мегабайт занимает восьмисекундное видео с Ха-ру до сжатия и как оно сжимается до 2,6 МБ.</p>
+  <p class="by">Текст · Ан Сансон (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-19) · Основа: ITU-R BT.601 (веса яркости), H.264/AVC (ITU-T H.264)</p>
+  <p><span class="badge">Выпуск 1</span><span class="badge live">черновик опубликован</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep01.webp" alt="Сия, направляющая фонарик с красным, зелёным и синим светом на экран из светящихся пикселей, и АбаБот, подпрыгивающий со счётами от удивления (шибби-обложка, сгенерировано GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Для тех, кто пришёл впервые — три строки о сути</h3>
+    <ol class="three"><li><b>Что:</b> посчитаем, из каких чисел состоит видео на самом деле (три цвета, число кадров в секунду, размер по ширине и высоте), по одному.</li><li><b>Зачем это знать:</b> почему генеративные видео-модели тяжёлые и медленные, а тесты ведут в уменьшенном разрешении и на коротких роликах, — ответ содержится в этих числах.</li><li><b>Где это применяется:</b> при выборе разрешения, fps и длительности в инструментах генерации видео, а также при сжатии готовых файлов.</li></ol>
+    <details><summary>Словарь слов и сокращений этой страницы</summary><p style="margin:0">RGB (красный·зелёный·синий) · fps (кадров в секунду) · разрешение (ширина × высота в пикселях) · кодек (правило сжатия и распаковки видео) · ключевой кадр (кадр, сохранённый целиком) · МБ (мегабайт, 1 миллион байт)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Действующие лица</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><b>Доктор</b>объясняет, начиная и заканчивая каждый шаг вопросом и выводом</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Ассистент Ха-ру"><b>Ассистент Ха-ру</b>задаёт за читателя вопросы в окне с формулой. Первая героиня видео</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><b>Исследователь-дрозофила</b>сомневается в принципах и предлагает эксперименты</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><b>АбаБот</b>спешит с выводами и часто ошибается</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Стажёрка Сия"><b>Стажёрка Сия</b>спокойно зачитывает числа</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Стажёрка Моа"><b>Стажёрка Моа</b>медленно, но тщательно проверяет результаты</div></div>
+</section>
+
+<section id="why">
+  <h2>Задача на сегодня</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>В прошлый раз Хару показала 8-секундное видео, созданное Veo. Размер файла был 2,6 МБ.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>8 секунд и 2,6 МБ — значит, это и есть настоящий размер видео?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>После распаковки оно станет намного больше. Посчитайте каждое число — и увидите.</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p><b>Хару</b>Давайте сосчитаем, насколько большим на самом деле будет моё видео!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Общий ход — порядок на сегодня</h2>
+  <div class="box soft"><p style="margin:0">① Один пиксель — три числа → ② одна секунда — много кадров (fps) → ③ ширина × высота × 3 × fps × секунды = исходный размер → ④ сохраняем только изменившееся (кодек). Числа из ③ — причина, по которой в 8-м выпуске видео создаётся «уменьшенным».</p></div>
+  <nav class="toc box soft" aria-label="Оглавление шагов"><b>Шаги на сегодня</b><ol><li><a href="#s1">Один пиксель — это три числа</a></li><li><a href="#s2">Количество кадров в секунду определяет плавность движения</a></li><li><a href="#s3">8-секундное видео до сжатия весит 531 МБ</a></li><li><a href="#s4">Если сохранять только изменения, размер уменьшается в десятки раз</a></li></ol>
+  <a href="#chars">→ Дизайн видео на сегодня</a> · <a href="#code">→ Код</a> · <a href="#kg">→ Индекс знаний</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Шаг 1</span><span class="badge">Пиксель и цвет</span>
+  <h2>Один пиксель — это три числа</h2>
+  <p>Доктор указывает на точку розовых волос Хару. «Какие числа описывают эту точку?» Точка на экране — это <b>три значения интенсивности: красный, зелёный и синий</b>. Каждое от 0 до 255.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> машина не знает цвета как слова «розовый» — она работает только с числами.</p><p><b>Где легко застрять:</b> если записать цвет одним числом, останется только яркость, а оттенок пропадёт.</p><p><b>Проще говоря:</b> три основных цвета света записываются тремя числами, а воспринимаемая яркость считается как взвешенная сумма этих чисел.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Яркость, которую видит человек, — это просто среднее трёх чисел?</p></div><p class="note" style="margin:0">В школьной математике: взвешенное среднее</p><div class="eq">Яркость Y = 0,299 × R + 0,587 × G + 0,114 × B</div><table><tr><td>R, G, B</td><td>Интенсивности красного, зелёного и синего (0–255).</td></tr><tr><td>0.587</td><td>Глаз человека наиболее чувствителен к зелёному, поэтому его вес самый большой.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Найдём яркость жёлтого цвета (R 255, G 200, B 0).</p><p>0.299 × 255 = 76.2, 0.587 × 200 = 117.4, 0.114 × 0 = 0.</p><p>Сумма: <b>около 194</b>. Если просто усреднить (255 + 200 + 0) ÷ 3 = 152, получится темнее, чем на самом деле.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Зелёный имеет большой вес, поэтому жёлтый кажется ярким.</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> это как вместо краски управлять тремя фонариками (красный, зелёный, синий) и получать цвет на стене.</div><div><b>В видеоработе</b> при сжатии видео яркость (Y) записывается подробно, а цвет — менее подробно, потому что глаз более чувствителен к изменению яркости.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Если поднять синий до 255, яркость сильно вырастет?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Поднял на 255 — значит, станет очень ярким.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Вес синего, как вы видели, 0,114. Поднимите только синий ползунком.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>Если с чёрного поднять только синий до 255, яркость будет всего 29. А если только зелёный — 150.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Эксперимент — создание цвета из трёх чисел</h4><canvas id="c1" width="640" height="120"></canvas><div class="ctl"><label>R <input type="range" id="r1" min="0" max="255" value="240"><output for="r1"></output></label><label>G <input type="range" id="g1" min="0" max="255" value="120"><output for="g1"></output></label><label>B <input type="range" id="b1" min="0" max="255" value="170"><output for="b1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Начальные значения — цвет, близкий к розовым волосам Хару (пример).</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>При одинаковых 255 зелёный даёт гораздо больше яркости, синий — немного.</li><li>Одна картинка — это такие тройки чисел, собранные в ширина × высота.</li><li>Модели генерации тоже создают именно эти числа. Расплывание и «заливка» цветом — тоже ошибки в этих числах.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Важно:</b> в настоящих видео способ обработки цвета (цветовое пространство) различается, а веса яркости немного отличаются по стандартам. Здесь взяты значения BT.601, широко используемые.</p>
+  <div class="quiz" data-ok="0.587 × 255 ≈ 150입니다." data-hint="초록의 무게 0.587만 곱하면 됩니다."><div class="qq">Проверочный вопрос — чему примерно равна яркость Y для (R 0, G 255, B 0)?</div><div class="opts"><button data-ok="0">29</button><button data-ok="0">76</button><button data-ok="1">150</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Шаг 2</span><span class="badge">Кадров в секунду</span>
+  <h2>Количество кадров в секунду определяет плавность движения</h2>
+  <p>АбаБот спрашивает: «Сколько кадров нужно, чтобы заполнить одну секунду?» Чем больше, тем плавнее, но и чисел становится больше. Это число кадров называется <b>fps</b>.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> движущуюся сцену нужно показать как много картинок.</p><p><b>Где легко застрять:</b> мало кадров — движение дёргается, много — растёт объём данных.</p><p><b>Проще говоря:</b> выбирают под задачу. Кино обычно 24 кадра, генеративные модели — 16 или 24, а промежуточные кадры иногда добавляют позже (выпуск 5).</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">При 24 fps сколько миллисекунд показывается один кадр?</p></div><p class="note" style="margin:0">В школьной математике: деление</p><div class="eq">Время одного кадра = 1000 мс ÷ fps</div><table><tr><td>ms</td><td>миллисекунд. 1 секунда = 1000 мс.</td></tr><tr><td>fps</td><td>число кадров, показываемых за секунду.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>24fps: 1000 ÷ 24 = <b>41.7ms</b>.</p><p>12fps: 1000 ÷ 12 = 83.3ms. 6fps: 166.7ms.</p><p>Wan 2.2 14B работает на 16 fps (62,5 мс), 5B — на 24 fps (41,7 мс).</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">При 6 fps кадр держится 0,17 секунды. Вот почему было дёрганье.</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> рисунок на углу тетради становится плавнее, если перелистывать его быстрее.</div><div><b>В видеоработе</b> 16-битная пиксель-анимация специально делается на 8–12 fps, чтобы получить «дёрганый» эффект.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Чем отличаются 6 fps и 24 fps при подпрыгивании мяча?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Мяч подпрыгивает одинаково — разницы почти нет.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Момент отскока может спрятаться между кадрами. Попробуйте сами.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Ми́ла</b>При 6 fps кадр касания часто пропадает, и мяч кажется подпрыгивающим в воздухе.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Эксперимент — одно движение, разные fps</h4><div class="ctl" id="b2"><span>fps</span><button data-v="6">6</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="24" class="on">24</button><button data-v="60">60</button></div><canvas id="c2" width="640" height="200"></canvas><div class="out" id="o2"></div></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>При низком fps быстрый момент (касание пола) прячется между кадрами и исчезает.</li><li>Удвоив fps, вы удваиваете число картинок для хранения.</li><li>Поэтому генеративные модели работают на низком fps, а промежуточные кадры добавляют вычислением (выпуск 5).</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_fps.mp4" poster="../../video/ep01_fps.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Сверху вниз — один и тот же мяч при 6, 12 и 24 fps. Коротенькое 3-секундное видео, сделанное кодом.</div></div></div>
+  
+  
+  <p class="limit"><b>Важно:</b> fps, при котором глаз воспринимает движение как плавное, зависит от скорости движения и размера экрана.</p>
+  <div class="quiz" data-ok="1000 ÷ 16 = 62.5ms입니다." data-hint="1000을 fps로 나눕니다."><div class="qq">Проверочный вопрос — сколько миллисекунд показывается один кадр Wan 2.2 14B (16 fps)?</div><div class="opts"><button data-ok="0">41.7ms</button><button data-ok="1">62.5ms</button><button data-ok="0">83.3ms</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Шаг 3</span><span class="badge">Размер одного видео</span>
+  <h2>8-секундное видео до сжатия весит 531 МБ</h2>
+  <p>Посчитаем числа видео Veo от Хару (1280×720, 24 fps, 8 секунд): <b>ширина × высота × 3 цвета × число кадров</b>.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> чтобы понять, почему генерация видео тяжёлая, нужно знать объём чисел, с которыми она работает.</p><p><b>Где легко застрять:</b> если думать только о размере одной картинки, не получается почувствовать, насколько велико видео.</p><p><b>Проще говоря:</b> число значений в одном кадре умножаем на число кадров в секунду и на секунды.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Достаточно просто перемножить?</p></div><p class="note" style="margin:0">В школьной математике: умножение</p><div class="eq">Исходный размер (байты) = ширина × высота × 3 × fps × секунды</div><table><tr><td>3</td><td>Три числа R, G, B. Каждое число — 1 байт (0–255).</td></tr><tr><td>fps × секунды</td><td>общее число кадров. 24 × 8 = 192 кадра.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Один кадр: 1280 × 720 × 3 = <b>2 764 800 байт</b> (около 2,8 МБ).</p><p>1 секунда: 2 764 800 × 24 = 66 355 200 байт. 8 секунд: × 8 = <b>530 841 600 байт (около 531 МБ)</b>.</p><p>Реальный файл весил 2 647 444 байт (около 2,6 МБ). 531 МБ ÷ 2,6 МБ ≈ <b>в 200 раз</b> меньше.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">В 200 раз меньше! Как же его сжали?</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> 192 фото, отправленные без сжатия, займут несколько гигабайт, а видео с тем же содержимым передаётся в несколько мегабайт.</div><div><b>В видеоработе</b> локальные тесты Wan сначала запускают в 544×960 и 2 секунды — именно из-за этого умножения. Уменьшив размер, вы в разы сокращаете объём чисел.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Если поднять разрешение до 1920×1080, во сколько раз вырастет размер?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>1920 в 1,5 раза больше 1280, значит, в 1,5 раза.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Ширина и высота растут вместе. Проверьте калькулятором.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>1,5 × 1,5 = 2,25 раза. За 8 секунд это около 1194 МБ.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Эксперимент — расчёт исходного размера по разрешению, fps и длительности</h4><div class="ctl"><label>Разрешение <select id="q3"><option value="1280x720" selected>1280×720 (видео Veo Хару)</option><option value="1920x1080">1920×1080</option><option value="544x960">544×960 (локальный тест)</option><option value="832x480">832×480</option></select></label><label>fps <input type="range" id="f3" min="8" max="60" step="1" value="24"><output for="f3"></output></label><label>Длительность <input type="range" id="e3" min="1" max="20" step="1" value="8" data-unit="초"><output for="e3"></output></label></div><canvas id="c3" width="640" height="150"></canvas><div class="out" id="o3"></div></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Длительность и fps увеличивают размер пропорционально, а разрешение — дважды: по ширине и по высоте.</li><li>Модели генерации должны создать все эти числа. Поэтому модели из выпуска 8 создают видео сначала в уменьшенном пространстве.</li><li>Локальный тест уменьшает разрешение и длительность, экономя числа в разы, а понравившееся потом делается в полном размере.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Важно:</b> здесь цвет одного канала посчитан как 1 байт. В реальном видео иногда используется 10 бит и больше, а в сжатом файле цвет хранится менее подробно.</p>
+  <div class="quiz" data-ok="길이에 비례하므로 절반, 약 265MB입니다." data-hint="초만 절반이 되었습니다."><div class="qq">Проверочный вопрос — при 1280×720 и 24 fps, если сократить длительность с 8 до 4 секунд, каков исходный размер?</div><div class="opts"><button data-ok="0">около 133 МБ</button><button data-ok="1">около 265 МБ</button><button data-ok="0">около 531 МБ</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Шаг 4</span><span class="badge">Кодек</span>
+  <h2>Если сохранять только изменения, размер уменьшается в десятки раз</h2>
+  <p>Ми́ла спрашивает: «Как сжать в 200 раз?» Секрет в том, что <b>соседние кадры почти одинаковы</b>. Раз в несколько кадров сохраняем сцену целиком, а остальные записываем только изменения.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> если сохранять все 192 кадра целиком, получится 531 МБ.</p><p><b>Где легко застрять:</b> сжатие каждого кадра отдельно (как для фото) уменьшает размер, но не использует то, что кадры почти одинаковы.</p><p><b>Проще говоря:</b> каждые несколько кадров сохраняем ключевой кадр целиком, а между ними — только блоки, изменившиеся относительно предыдущего кадра.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Насколько уменьшится размер, если сохранять только изменения?</p></div><p class="note" style="margin:0">В школьной математике: доля</p><div class="eq">Объём хранения ≈ число ключевых кадров + (остальные кадры × доля изменившихся)</div><table><tr><td>ключевой кадр</td><td>сцена, сохраняемая целиком. Обычно один раз в 1–2 секунды.</td></tr><tr><td>доля изменений</td><td>доля блоков, отличающихся от предыдущей сцены.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>8 секунд, 192 кадра, ключевые кадры каждые 2 секунды → 4 кадра. Остальные 188 кадров: допустим, меняется 10 % блоков.</p><p>Объём: 4 + 188 × 0,1 = 4 + 18,8 = <b>22,8 кадра-эквивалента</b>.</p><p>192 ÷ 22,8 ≈ <b>в 8,4 раза</b> меньше. Добавив пересжатие блоков, получаем до 200 раз.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Если кадр почти не меняется, он почти бесплатно сохраняется!</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> дневник не переписывают каждый день заново, а записывают только то, что изменилось со вчера.</div><div><b>В видеоработе</b> если сгенерированное видео мерцает, каждый кадр меняет блоки, и файл растёт. По размеру файла можно предположить, есть ли мерцание.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Что будет, если весь кадр постепенно становится ярче?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b>Предметы те же — значит, и размер тот же.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Изменится яркость — изменятся все блоки. Нажмите кнопку освещения.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Ми́ла</b>Если включить свет, доля изменений станет 100 %, и вместо 8,4 раза получится 1 раз — ничего не сжимается.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Эксперимент — сила изменения блоков</h4><canvas id="c4" width="640" height="200"></canvas><div class="ctl"><label>Размер движущегося предмета <input type="range" id="m4" min="0" max="60" step="1" value="10" data-unit="%"><output for="m4"></output></label><label>Интервал ключевых кадров <input type="range" id="k4" min="1" max="8" step="1" value="2" data-unit="초"><output for="k4"></output></label><label><input type="checkbox" id="l4"> Изменение освещения всего кадра</label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Расчёт для 8 секунд при 24 fps (192 кадра). Пример без учёта пересжатия блоков.</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Если предмет мал, а камера неподвижна, объём хранения заметно уменьшается.</li><li>Если меняется освещение или дрожит камера, меняются все блоки, и эффект сжатия пропадает.</li><li>Задача «поиска движения» из выпуска 2 сталкивается с той же проблемой (изменение освещения).</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_codec.mp4" poster="../../video/ep01_codec.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Слева — исходная сцена, справа — только блоки, изменившиеся относительно предыдущего кадра (оранжевая рамка), выделены ярким.</div></div></div>
+  
+  
+  <p class="limit"><b>Обратите внимание:</b> настоящие кодеки (например, H.264) не заменяют блок целиком, а сохраняют и то, «откуда он переехал» (вектор движения), поэтому работают гораздо эффективнее. Здесь показана только самая простая форма.</p>
+  <div class="quiz" data-ok="4 + 188 × 0.2 = 4 + 37.6 = 41.6장 분량입니다." data-hint="188에 0.2를 곱해 4를 더합니다."><div class="qq">Проверочный вопрос — 4 ключевых кадра, и из остальных 188 изменяются 20 %. Каков объём хранения в кадрах?</div><div class="opts"><button data-ok="0">22,8 кадра</button><button data-ok="1">41,6 кадра</button><button data-ok="0">192 кадра</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Дизайн видео на сегодня — Ха-ру, Сия и Моа</h2>
+  <p>Сегодня мы определили <b>базовые параметры</b> видео для трёх героев.</p>
+<div class="scroll"><table class="t"><tr><th>Назначение</th><th>Разрешение</th><th>fps</th><th>Длительность</th><th>Исходный размер</th></tr>
+<tr><td>Видео Veo Хару (уже есть)</td><td>1280×720</td><td>24</td><td>8 секунд</td><td>около 531 МБ</td></tr>
+<tr><td>Локальный тест (Wan 5B)</td><td>544×960</td><td>24</td><td>около 5 секунд (121 кадр)</td><td>около 190 МБ</td></tr>
+<tr><td>Основной локальный (Wan 14B)</td><td>544×960</td><td>16 → интерполяция до 32</td><td>около 5 секунд (81 кадр)</td><td>около 127 МБ</td></tr></table></div>
+<p class="note">544 × 960 × 3 × 121 = 189 573 120 байт, 544 × 960 × 3 × 81 = 126 904 320 байт. Запись: characters/motion_design.json v1 (спецификация).</p>
+</section>
+<section id="code">
+  <h2>Код — запустите эту страницу сами</h2>
+  <p>Ключевая часть блока подсчёта изменившихся блоков (ep01_codec).</p>
+  <pre><code>for by in range(0, H, 16):            # делим на блоки 16×16
+    for bx in range(0, W, 16):
+        a = frame[by:by+16, bx:bx+16].astype(int)
+        b = prev[by:by+16, bx:bx+16]
+        if abs(a - b).max() &gt; 12:        # если хоть немного изменилось
+            changed += 1                 # сохраняем только этот блок
+raw = 1280 * 720 * 3 * 24 * 8          # 530 841 600 байт</code></pre>
+  <p class="note">Полный код: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab-блокнот готовится (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Словарь терминов</h2>
+  <div class="scroll"><table class="t"><tr><th>слово</th><th>значение</th></tr><tr><td><b>Пиксель</b></td><td>одна точка, из которых состоит картинка. Три числа цвета.</td></tr><tr><td><b>RGB</b></td><td>интенсивности красного, зелёного и синего. Каждое 0–255.</td></tr><tr><td><b>fps</b></td><td>число кадров, показываемых за секунду.</td></tr><tr><td><b>Разрешение</b></td><td>число пикселей по ширине × число пикселей по высоте.</td></tr><tr><td><b>Кодек</b></td><td>правило сжатия (кодирование) и распаковки (декодирование) видео.</td></tr><tr><td><b>Ключевой кадр</b></td><td>сцена, сохранённая целиком, без опоры на предыдущие кадры.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Собрание аналогий — и где они перестают работать</h2>
+  <div class="scroll"><table class="t"><tr><th>Аналогия</th><th>Где здесь ошибка</th></tr><tr><td>Пиксель — это три фонарика</td><td>На экране три маленьких огонька стоят рядом, но числа в файле — не свет, а условное значение.</td></tr><tr><td>Кодек — это дневник, где записано только изменившееся</td><td>Настоящие кодеки гораздо умнее: они записывают и то, «откуда» пришёл блок.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Итоги — к следующему выпуску</h2>
+  <div class="scroll"><table class="t"><tr><th>шаг</th><th>строка</th><th>формула / правило</th></tr><tr><td>1</td><td>Один пиксель — три числа</td><td>Y = 0.299R + 0.587G + 0.114B</td></tr><tr><td>2</td><td>fps определяет плавность</td><td>Один кадр = 1000 мс ÷ fps</td></tr><tr><td>3</td><td>Исходный размер считается умножением</td><td>ширина × высота × 3 × fps × секунды</td></tr><tr><td>4</td><td>Сохраняем только изменения</td><td>ключевой кадр + остальные × доля изменений</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>В следующем выпуске разберём, как по правилу находить изменившиеся участки и выяснять, что именно двигалось.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Проблема с изменением освещения появится и там.</p></div>
+</div>
+  <p><a href="../02_rule_based_seeing/index.html">Выпуск 2 · Видеть по правилам →</a></p>
+</section>
+<section id="refs">
+  <h2>Об авторе и ссылки</h2>
+  <p>Ан Сансон — доктор экономики, генеральный директор M-Robo. Пишет статьи по искусственному интеллекту и ведёт занятия в аспирантуре. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Об авторе</a></p>
+  <ol><li>ITU-R BT.601 — кодирование цвета в стандартной телевизионной четкости — <a href="https://www.itu.int/rec/R-REC-BT.601">ссылка</a></li><li>ITU-T H.264 — Advanced video coding for generic audiovisual services — <a href="https://www.itu.int/rec/T-REC-H.264">ссылка</a></li><li>Публичный репозиторий Wan 2.2 (настройки fps и разрешения) — <a href="https://github.com/Wan-Video/Wan2.2">ссылка</a></li></ol>
+  <p class="note">Числа на этой странице — <b>примерные значения</b> для понимания. Все видео созданы кодом tools/make_videos.py; люди и чужие работы не использовались.</p>
+</section>
+<section id="tip">
+  <h2>Советы для преподавателя</h2>
+  <h3>План занятия</h3><ol><li>30 минут: повторите умножение из шага 3 на видео с телефона.</li><li>60 минут: четыре шага + два видео.</li><li>Задание: снимите одно и то же видео — со сценой, где меняется освещение, и со сценой с неподвижным светом — и сравните размеры файлов.</li></ol>
+  <h3>Частые заблуждения</h3>
+  <div class="scroll"><table class="t"><tr><th>Заблуждение</th><th>На самом деле</th></tr><tr><td>Увеличили разрешение в 1,5 раза — размер тоже в 1,5 раза</td><td>Ширина и высота растут вместе, поэтому в 2,25 раза.</td></tr><tr><td>Размер файла — это настоящий размер видео</td><td>До сжатия обычно в десятки–сотни раз больше.</td></tr><tr><td>Повышение fps всегда полезно</td><td>Числа растут, поэтому растут затраты на генерацию и хранение.</td></tr></table></div>
+  <h3>Вопросы для проверки (нажмите, чтобы раскрыть ответ)</h3><details><summary>832×480, 16 fps, 5 секунд — исходный размер?</summary><p style='margin:0'>832 × 480 × 3 × 16 × 5 = 95 846 400 байт (около 96 МБ).</p></details><details><summary>Если один кадр показывается 50 мс, сколько fps?</summary><p style='margin:0'>1000 ÷ 50 = 20fps.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Указатель знаний — искать на этой странице</h2>
+  <p class="note">Разделено на: концепция (Concept) · метод (Method) · применение (Application) · аналогия (Analogy) · открытый вопрос (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Концепт</span> RGB и веса яркости</li><li><span class="badge tag">Концепт</span> fps и время кадра</li><li><span class="badge tag">Метод</span> расчёт исходного размера</li><li><span class="badge tag">Метод</span> ключевые кадры и разностное хранение</li><li><span class="badge tag">Применение</span> выбор разрешения для локального теста</li><li><span class="badge tag">Аналогия</span> дневник только с изменениями</li><li><span class="badge tag">Открытый вопрос</span> можно ли измерить мерцание по размеру файла</li></ul>
+</section>
+<section id="export">
+  <h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+  <p>Скачайте концепции и библиографию этой страницы в машиночитаемом формате.</p>
+  <p><button id="dl-json">Скачать JSON-LD</button> <button id="dl-bib">Скачать BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep01", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Видео — это числа", "isPartOf": {"@type": "CreativeWorkSeries", "name": "A machine that sees video, a machine that makes video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "RGB и веса яркости", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "fps и время кадра", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Расчёт исходного размера", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Ключевые кадры и разностное хранение", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Выбор разрешения для локального теста", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Дневник только с изменениями", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Можно ли измерить мерцание по размеру файла", "additionalType": "OpenQuestion"}], "citation": ["ITU-R BT.601 — кодирование цвета в стандартной телевизионной четкости", "ITU-T H.264 — Advanced video coding for generic audiovisual services", "Публичный репозиторий Wan 2.2 (настройки fps и разрешения)"]}, "bib": "@misc{ref1,\n  note = {ITU-R BT.601 — кодирование цвета в стандартной телевизионной четкости},\n  url = {https://www.itu.int/rec/R-REC-BT.601}\n}\n@misc{ref2,\n  note = {ITU-T H.264 — Advanced video coding for generic audiovisual services},\n  url = {https://www.itu.int/rec/T-REC-H.264}\n}\n@misc{ref3,\n  note = {Публичный репозиторий Wan 2.2 (настройки fps и разрешения)},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_video_is_numbers__index", "nodes": [{"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/video-generation", "type": "Concept", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "Среднее"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/video-generation", "type": "Topic", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/video-generation", "p": "lab:broader", "o": "lab:topic/video-generation", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/video-generation"},{"@id":"lab:concept/mean"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/video-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/video-generation"}],"skos:broader":[{"@id":"lab:topic/video-generation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/video-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Выпуск 1 · Видео — это числа — Машина, которая смотрит видео, машина, которая создаёт видео", "number": "02", "series": "Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/turnaround", "lab:concept/multi-head", "lab:concept/video-generation", "lab:concept/mean"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/01_video_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Видение машины, создание видео машиной · Выпуск 1 · v0.1 (2026-12-19) · Текст · Ан Сансун (генеральный директор M-Robo)</p>
+  <p>Источники: ITU-R BT.601 (веса яркости), H.264/AVC (ITU-T H.264). Числа — примерные, их можно пересчитать скриптами из tools/. Рисунки персонажей лаборатории © Ан Сансун.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

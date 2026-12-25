@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0話・映像を読む数学・統計 — 映像を見る機械、映像を作る機械</title>
+<meta name="description" content="映像を時間とともに変わる絵として見て、位置の関数・二つのフレームの差・平均とゆらぎ・マルコフ確率を自分で動かして試します。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="0話・映像を読む数学・統計">
+<meta property="og:description" content="映像を時間とともに変わる絵として見て、位置の関数・二つのフレームの差・平均とゆらぎ・マルコフ確率を自分で動かして試します。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep00.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="0話・映像を読む数学・統計 — 映像を見る機械、映像を作る機械">
+<meta name="dc.title" content="0話・映像を読む数学・統計 — 映像を見る機械、映像を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="動画を見る機械、動画を作る機械（movie_x_ai）">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">映像を見る機械、映像を作る機械</a> · 0話 ·  · <a href="../01_video_is_numbers/index.html">1話 →</a></div>
+  <h1>映像を読む数学・統計</h1>
+  <p class="sub">映像は時間とともに変わる絵です。位置を式で書き、二つの場面の差を測り、ゆらぎを平均で減らし、次の場面を確率で予想してみます。</p>
+  <p class="by">執筆 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>） · (株)M-Robo 代表 · v0.1（2026-12-19） · 基礎資料: 学校数学（三角関数・平均・確率）、マルコフ連鎖</p>
+  <p><span class="badge">0話</span><span class="badge live">初版公開</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep00.webp" alt="床の光る円に沿って走るハルと、黒板にその動きを波の曲線でなぞる博士（ちびキャラ表紙、GPT画像で生成）" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>はじめての方へ — 三行要約</h3>
+    <ol class="three"><li><b>何を:</b> 映像を扱うのに必要な数学四つ（時間による位置、差、平均とゆらぎ、次の場面の確率）を小さな数字で学びます。</li><li><b>なぜ知るのか:</b> 1話から8話まで出てくる方法はすべてこの四つの上に立っています。拡散モデルのノイズも、4段階のゆらぎの話から始まります。</li><li><b>どこで使うか:</b> 映像生成ツールで「動きが大きい・小さい」「ちらつく」「自然だ」を数字で判断するときに使います。</li></ol>
+    <details><summary>このページに出てくる言葉・略語の説明</summary><p style="margin:0">フレーム（映像の1枚）· fps（1秒あたりのフレーム数）· ピクセル（絵を作る点一つ）· MAD（平均絶対差、二つの絵がどれだけ違うか）· σ（シグマ、ゆらぎの大きさ）· マルコフ連鎖（直前の状態だけを見て次を決める確率の規則）</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登場人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>解説。段階ごとに質問で始め、解釈で締めます</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手ハル"><b>助手ハル</b>数式の箱で読者の代わりに尋ねます。映像の最初の主人公</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><b>ショウジョウバエ研究員</b>原理から疑い、実験を提案します</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><b>アバボット</b>結果を急ぎ、よく間違えます</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="インターンのシア"><b>インターンのシア</b>落ち着いて数字を読み上げます</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="インターンのモア"><b>インターンのモア</b>ゆっくりでも丁寧に結果を確かめます</div></div>
+</section>
+
+<section id="why">
+  <h2>今日の課題</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>今回のシリーズの目標は、ハル・シア・モアが動く映像を私たちの手で作ることです。その前に、機械が映像をどう<b>見分けるか</b>を順に見ていきましょう。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>映像なんて絵が何枚も並んだものでしょう？　すぐ作れますよ。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>何枚も並んでいるのは確かです。でもコマとコマの間で何が変わったかを測れないと、作るときに何を変えればいいかも分かりません。</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>じゃあ今日は、私が動くのを数字で書いてみる日ですね！</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>全体の流れ — 今日積む順番</h2>
+  <div class="box soft"><p style="margin:0">① 位置を時間の式で書く → ② 二つの場面がどれだけ違うか測る → ③ ゆらぎ（ノイズ）を平均で減らす → ④ 次の場面を確率で予想する。②は2話の動きの検出、③は5・8話のノイズ、④は7・8話の生成へつながります。</p></div>
+  <nav class="toc box soft" aria-label="段階の目次"><b>今日の段階</b><ol><li><a href="#s1">映像は時間とともに変わる絵である</a></li><li><a href="#s2">二つの場面がどれだけ違うかを数字一つで測る</a></li><li><a href="#s3">ゆれる明るさは何枚か平均すると静まる</a></li><li><a href="#s4">次の場面は確率で予想する</a></li></ol>
+  <a href="#chars">→ 今日の映像設計</a> · <a href="#code">→ 実行コード</a> · <a href="#kg">→ 知識索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">段階1</span><span class="badge">時間による位置</span>
+  <h2>映像は時間とともに変わる絵である</h2>
+  <p>博士が尋ねます。「ハルが円を描いて回っています。1.5秒後、ハルはどこにいるでしょう？」映像のすべての場面は、<b>時間tを入れると位置が出てくる式</b>で書けます。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> 映像を絵が何枚も並んだものとしてだけ見ると、コマとコマの関係が見えません。</p><p><b>うまくいかない場面:</b> シーンごとに位置を個別に書くと数字が多くなりすぎて、間のシーンも作れません。</p><p><b>簡単にいうと:</b> 位置を「時間を入れると答えが出る式」一つで書けば、どの時刻の場面でも計算できます。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">円を回る位置は、式でどう書くんですか？</p></div><p class="note" style="margin:0">学校の数学でいえば: 三角関数（cos、sin）</p><div class="eq">x(t) = 中心 x + 半径 × cos(2π t / 一周の時間)</div><table><tr><td>t</td><td>経過した時間（秒）。</td></tr><tr><td>半径</td><td>円の大きさ。ここでは70ピクセル。</td></tr><tr><td>一周の時間</td><td>ここでは2秒。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>中心 x = 120、半径 = 70、一周2秒とします。</p><p>t = 0秒 → cos 0 = 1 → x = 120 + 70 = <b>190</b>。t = 0.5秒 → cos(π/2) = 0 → x = <b>120</b>。</p><p>t = 1秒 → cos π = −1 → x = 120 − 70 = <b>50</b>。半周して反対側に来ました。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">時間を入れるだけで位置が出ますね。1.5秒なら cos(1.5π) = 0 なので、また中心の120に戻ります！</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b> 時計の針の先は「今何時か」が分かれば、どこにあるか決まります。</div><div><b>映像制作では</b> アニメーションツールのキーフレーム曲線がまさにこの式です。6回目で直接作ります。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>tを0.25秒ずつ増やすと、xはどう変わるでしょう？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>時間が一定に増えたのだから、xも一定に減るでしょう。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>スライダーで実際に動かしてみてください。中心の近くと端の近くで、変化量が同じかどうかを見ればよいです。</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="ハル"><p><b>ハル</b>0から0.25秒までは190から169.5へ20.5しか動かないのに、0.25から0.5秒までは49.5も動きます！</p></div>
+</div>
+  <div class="panel" id="p1"><h4>実験 — 時間を入れると位置が出てくる</h4><canvas id="c1" width="640" height="240"></canvas><div class="ctl"><label>時刻 t <input type="range" id="t1" min="0" max="4" step="0.05" value="0.5" data-unit="초"><output for="t1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">左は円の上のハル、右は時間によるx（青緑）とy（オレンジ）です。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>同じ時間の間隔でも、位置が変わる量は違います。円の端ではゆっくり、中心ではすばやく動きます。</li><li>ですから映像の動きは「どれだけ進んだか」よりも「時間とともにどう進んだか（曲線）」として見る必要があります。</li><li>生成モデルに「ゆっくり振り返る」と書くのも、結局はこの曲線の形を決める作業です。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep00_dot.mp4" poster="../../video/ep00_dot.jpg" controls muted loop playsinline preload="none"></video><div class="cap">円を回るハルと、時間によるx（青緑）・y（オレンジ）の曲線。コードで作った4秒の映像。</div></div></div>
+  
+  
+  <p class="limit"><b>注意点:</b> 実際の人の動きはこのような一つの式では書けません。ここでは原理を示すために、いちばん単純な円運動を選びました。</p>
+  <div class="quiz" data-ok="2초면 한 바퀴를 다 돌아 처음 자리(190)로 돌아옵니다." data-hint="cos(2π)는 cos 0과 같습니다."><div class="qq">確認クイズ — 一周2秒、半径70、中心120のとき、t = 2秒のxは？</div><div class="opts"><button data-ok="0">50</button><button data-ok="0">120</button><button data-ok="1">190</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">段階2</span><span class="badge">二つの場面の差</span>
+  <h2>二つの場面がどれだけ違うかを数字一つで測る</h2>
+  <p>今度はショウジョウバエ研究員が尋ねます。「直前の場面と今の場面、どれだけ変わりましたか？」目で見れば「少し」ですが、機械には<b>数字一つ</b>が必要です。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> 動きが大きかったか小さかったか、画面がちらついたかを機械が判断するには、差を数字で測る必要があります。</p><p><b>そのままでは詰まるところ:</b> ピクセル一つだけを比べると、偶然同じ色になった場所で間違えます。</p><p><b>簡単にいうと:</b> 同じ位置のピクセル同士の差を測り、その大きさの平均を取ります。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">差の平均はどう求めるんですか？</p></div><p class="note" style="margin:0">学校の数学でいえば: 絶対値と平均</p><div class="eq">MAD = (|a₁ − b₁| + |a₂ − b₂| + … + |a_N − b_N|) / N</div><table><tr><td>a, b</td><td>直前の場面と今の場面の、同じ位置の明るさ（0〜255）。</td></tr><tr><td>N</td><td>ピクセル数。</td></tr><tr><td>| |</td><td>絶対値。暗くなったのも明るくなったのも、同じ差として数えます。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>ピクセル4個の絵：直前の場面 [10, 10, 200, 10]、今の場面 [10, 200, 10, 10]。明るい点が一つの位置へ移動しました。</p><p>差: |0| + |−190| + |190| + |0| = <b>380</b>。</p><p>平均: 380 ÷ 4 = <b>95</b>。点が動かなかったなら0になります。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">明るい点が移ると、二つの位置が同時に変わりますね。消えた位置と、新しくできた位置です！</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b> 「間違い探し」で、違うところが多いほど二枚の絵は違います。</div><div><b>映像の作業では</b> 生成映像がちらつくかを調べるとき、前後のフレームのMADが急に跳ねる場所を探します。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>点が1ピクセル動くときと3ピクセル動くときで、MADは3倍になるでしょうか？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>当然3倍でしょう。3倍動いたのですから。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>点が重なっている間と、完全に離れた後に分けて考えたほうがよさそうです。スライダーで確かめましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>点の大きさが2ピクセルなら、2ピクセルを超えて動いた後はMADがそれ以上増えません。値がそのままです。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>実験 — 点を動かすとMADはどれだけ変わるか</h4><canvas id="c2" width="640" height="200"></canvas><div class="ctl"><label>動いた距離 <input type="range" id="d2" min="0" max="5" step="1" value="1" data-unit="픽셀"><output for="d2"></output></label><label>点の大きさ <input type="range" id="w2" min="1" max="3" step="1" value="2" data-unit="픽셀"><output for="w2"></output></label></div><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">8×8の絵。左が直前の場面、中央が今の場面、右が差です。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>点が自分の大きさより少ししか動かないと、重なった部分は差が0になるので、MADは小さく出ます。</li><li>点が自分の大きさより大きく動くと、MADはそこで止まります。MADは「どれだけ遠くへ」ではなく「どれだけ変わったか」を測るからです。</li><li>ですから距離まで測るには、2話のオプティカルフローが必要になります。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep00_diff.mp4" poster="../../video/ep00_diff.jpg" controls muted loop playsinline preload="none"></video><div class="cap">左は動くハル、右は直前の場面との差（明るいほど大きく変わった）。</div></div></div>
+  
+  
+  <p class="limit"><b>注意点:</b> 画面全体が明るくなるだけでもMADは大きくなります。動きと照明の変化は、MAD一つだけでは区別できません（2話の段階4）。</p>
+  <div class="quiz" data-ok="|−100| + |100| = 200, 픽셀 2개로 나누면 100입니다." data-hint="절댓값을 먼저 더하고 픽셀 수로 나눕니다."><div class="qq">確認クイズ — 明るさ [0, 100] の絵が [100, 0] になりました。MADは？</div><div class="opts"><button data-ok="0">0</button><button data-ok="0">50</button><button data-ok="1">100</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">段階3</span><span class="badge">平均とゆらぎ</span>
+  <h2>ゆれる明るさは何枚か平均すると静まる</h2>
+  <p>モアがいいます。「動かない壁なのに、映像ではざわざわ震えて見えます。」カメラのノイズが原因です。同じ位置を<b>何枚も平均</b>すると、震えは減ります。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> ノイズは場面ごとにばらばらに加わる小さなゆらぎです。止まっている場所まで動いて見えてしまいます。</p><p><b>うまくいかない場面:</b> 1枚だけ見ても、何が本当の明るさで何がノイズなのかはわかりません。</p><p><b>簡単にいうと:</b> 同じ位置を何枚も集めて平均すると、上に振れたものと下に振れたものが互いに打ち消し合います。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">何枚平均すると、ゆらぎが半分になりますか？</p></div><p class="note" style="margin:0">学校の数学でいえば: 平均と標準偏差</p><div class="eq">平均のゆらぎ = 一枚のゆらぎ σ ÷ √(枚数 k)</div><table><tr><td>σ</td><td>一枚のゆらぎの大きさ（標準偏差）。</td></tr><tr><td>k</td><td>平均した枚数。</td></tr><tr><td>√</td><td>平方根。4の平方根は2。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>一枚のゆらぎ σ = 20 とします。</p><p>4枚平均: 20 ÷ √4 = 20 ÷ 2 = <b>10</b>。</p><p>16枚平均: 20 ÷ √16 = 20 ÷ 4 = <b>5</b>。半分にするには枚数を4倍にする必要があります。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">ゆらぎを半分にするのに枚数を4倍にしなければならないのですね。タダではないのですね。</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b> 体重を毎日一回測るとばらつきますが、一週間の平均はずっと安定して見えます。</div><div><b>映像の作業では</b> 映像のノイズ除去ツールは前後のフレームを集めて平均します。その代わり、動いている部分はぼやけることがあります。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>ゆらぎ20のピクセルを16枚平均すると、どれだけ残るでしょう？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>16枚だから16分の1、1.25だけ残るでしょ。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>平方根が出てくるという話がありましたね。実験で標準偏差を直接測ってみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="モア"><p><b>モア</b>16枚平均のゆらぎが5あたりで出ています。1.25ではなく5です。</p></div>
+</div>
+  <div class="panel" id="p3"><h4>実験 — 平均する枚数を増やしてみる</h4><canvas id="c3" width="640" height="220"></canvas><div class="ctl"><label>一枚のゆらぎ σ <input type="range" id="g3" min="0" max="40" step="1" value="20"><output for="g3"></output></label><label>平均する枚数 k <input type="range" id="k3" min="1" max="64" step="1" value="4"><output for="k3"></output></label><button id="r3">引き直す</button></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">本当の明るさ120のピクセルを200回観測します。灰色の点は一枚、青緑の点は k枚の平均です。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>kを増やすほど青緑の点は120の近くに集まります。減る速さは √k に従います。</li><li>ノイズは取り除けない敵ではなく、平均で扱える対象です。</li><li>8話の拡散モデルは、この考えを逆にして、わざとノイズを混ぜてから逆向きに消していき、映像を作ります。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意点:</b> ここではノイズが場面ごとに互いに無関係だと仮定しました。実際のカメラのノイズは隣り合うピクセル同士で似ていることが多く、平均の効果はより小さくなることがあります。</p>
+  <div class="quiz" data-ok="√9 = 3이므로 30 ÷ 3 = 10입니다." data-hint="장 수의 제곱근으로 나눕니다."><div class="qq">確認クイズ — ゆらぎ σ = 30 のピクセルを9枚平均すると、ゆらぎは？</div><div class="opts"><button data-ok="0">3.3</button><button data-ok="1">10</button><button data-ok="0">15</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">段階4</span><span class="badge">次の場面の確率</span>
+  <h2>次の場面は確率で予想する</h2>
+  <p>アバボットが自信満々にいいます。「歩いているなら、次も歩きます！」たいていは当たりますが、いつも当たるわけではありません。次の動きを<b>確率</b>で書くと、「たいてい」を数字で言えます。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> 映像を作るには、次の場面に何が来るかを決める必要があります。</p><p><b>うまくいかない場面:</b> 「歩いた次も歩く」のように一つに決めてしまうと映像が単調になり、止まる瞬間や跳ねる瞬間を作れません。</p><p><b>簡単にいうと:</b> 今の動きごとに、次の動きの確率表を置きます。直前の状態だけを見て決めるこの規則を、マルコフ連鎖と呼びます。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">二歩先の確率は、どう求めるのですか？</p></div><p class="note" style="margin:0">学校の数学でいえば: 掛け算の法則と足し算の法則</p><div class="eq">P(二歩後に歩く) = Σ P(今 → 途中) × P(途中 → 歩く)</div><table><tr><td>P(A → B)</td><td>今Aのとき、次にBである確率。</td></tr><tr><td>Σ</td><td>途中に来うる動き（止まる・歩く・走る）をすべて足します。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>歩くから次へ: 止まる 0.2、歩く 0.7、走る 0.1。止まる → 歩く 0.2、走る → 歩く 0.4 です。</p><p>二歩後に歩く: 0.2 × 0.2 + 0.7 × 0.7 + 0.1 × 0.4 = 0.04 + 0.49 + 0.04。</p><p>合計: <b>0.57</b>。一歩後（0.7）より下がりました。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">一歩ずつ遠ざかるほど、「歩き続ける」はだんだん確かではなくなりますね。</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b> 今日雨なら明日も雨の確率は高いけれど、一週間後の天気は今日とほとんど関係ありません。</div><div><b>映像の作業では</b> 7・8話の生成モデルも、結局は「次に来る絵」の確率を学びます。ただし表ではなく、ニューラルネットワークで書きます。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>歩くところから出発して、10歩後にもまだ歩いている確率はいくらでしょう？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>0.7を10回掛ければいいんですよ。約0.03ですね!</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>途中で止まってまた歩く道もあります。表を実際に掛けてみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>10歩後は0.44あたりで、ほとんど変わりません。最初に何だったかを忘れてしまったのです。</p></div>
+</div>
+  <div class="panel" id="p4"><h4>実験 — 今の動きを選んで、何歩後を見るか</h4><div class="ctl" id="b4"><span>今の動き</span><button data-v="0">止まる</button><button data-v="1" class="on">歩く</button><button data-v="2">走る</button><label>歩数 <input type="range" id="n4" min="1" max="12" step="1" value="1"><output for="n4"></output></label></div><canvas id="c4" width="640" height="200"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">確率表（例示値）: 止まる → [0.8, 0.2, 0.0]、歩く → [0.2, 0.7, 0.1]、走る → [0.0, 0.4, 0.6]。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>一、二歩後は今の動きによく似ていますが、歩数が重なると出発点に関係なく同じ割合に集まります。</li><li>直前だけを見る規則は短い映像には使えますが、長い物語（最初は笑っていた人が最後も同じ人である）は守れません。</li><li>そこで生成モデルは、もっと長い前の部分も一緒に見る方法（4話のアテンション）を使います。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意点:</b> 動きは止まる・歩く・走るの三つだけに分けており、確率は例示値です。実際の動きははるかに多くの状態と連続的な姿勢からできています。</p>
+  <div class="quiz" data-ok="뛰기 줄 [0.0, 0.4, 0.6]의 두 번째 값입니다." data-hint="뛰기 줄에서 걷기 자리를 읽습니다."><div class="qq">確認クイズ — 走るから次に歩くになる確率は、表でいくつですか？</div><div class="opts"><button data-ok="0">0.0</button><button data-ok="1">0.4</button><button data-ok="0">0.6</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>今日の映像設計 — ハル・シア・モア</h2>
+  <p>今日決めたのは三人の<b>動きの性格(仮案)</b>です。voice_x_aiの声の雰囲気の仮案(ハルは明るく活発、シアは落ち着いてはっきり、モアは柔らかく照れ屋)を動きに置き換えました。</p>
+<div class="voice-cards">
+<div class="vc" style="border-color:var(--haru)"><img src="../../assets/chars/asst_smile.webp" alt="ハル"><b>ハル</b>速く大きく、終わりに少しはね返って行き過ぎる<br><span class="note">速度倍率 1.3（例示値）</span></div>
+<div class="vc" style="border-color:var(--sia)"><img src="../../assets/chars/sia_smile.webp" alt="シア"><b>シア</b>正確で無駄なく<br><span class="note">速度倍率 1.0（例示値）</span></div>
+<div class="vc" style="border-color:var(--moa)"><img src="../../assets/chars/moa_smile.webp" alt="モア"><b>モア</b>ゆっくりやわらかく、始まりと終わりを静かに<br><span class="note">速度倍率 0.7（例示値）</span></div>
+</div>
+<p class="note">記録: characters/motion_design.json v0。6話でこの性格をイージングの値へ変えます。</p>
+</section>
+<section id="code">
+  <h2>実行コード — このページを自分で動かしてみる</h2>
+  <p>このページの二つの映像（円を回るハル、フレームの差）を作るコードの要点です。numpyとOpenCVだけを使います。</p>
+  <pre><code>import math, cv2, numpy as np
+for i in range(96):                      # 24fps × 4秒
+    t = i / 24
+    x = 120 + 70 * math.cos(2 * math.pi * t / 2)   # 段階1の式
+    y = 135 + 70 * math.sin(2 * math.pi * t / 2)
+    # ... ハルの絵を (x, y) に貼り、一枚ずつ保存
+
+diff = cv2.absdiff(frame, prev)          # 段階2: 同じ位置の差
+mad = diff.mean()                        # 平均絶対差</code></pre>
+  <p class="note">全コード: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colabノートブックは準備中です（notebooks/README.md）。</p>
+</section>
+<section id="terms">
+  <h2>用語の整理</h2>
+  <div class="scroll"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td><b>フレーム</b></td><td>映像を作る絵一枚。</td></tr><tr><td><b>fps</b></td><td>1秒に表示するフレーム数。24fpsなら1秒に24枚。</td></tr><tr><td><b>MAD</b></td><td>平均絶対差。同じ位置の明るさの差の大きさを平均した値。</td></tr><tr><td><b>標準偏差 σ</b></td><td>値が平均からどれだけばらついているかを表す大きさ。</td></tr><tr><td><b>マルコフ連鎖</b></td><td>直前の状態だけを見て、次の状態の確率を決める規則。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>たとえのまとめ — そして、たとえが外れる点</h2>
+  <div class="scroll"><table class="t"><tr><th>比喩</th><th>ここで外れます</th></tr><tr><td>映像はめくる絵本</td><td>絵本はコマの間があいていますが、映像はコマの間の時間が一定で短いです（1話のfps）。</td></tr><tr><td>平均はゆらぎを消す消しゴム</td><td>動いている物まで一緒に消して、にじませてしまいます。</td></tr><tr><td>確率表は次の場面の予言書</td><td>直前しか見ないので、長い話は覚えていられません。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>まとめ — 次の話へ</h2>
+  <div class="scroll"><table class="t"><tr><th>段階</th><th>一言</th><th>式・規則</th></tr><tr><td>1</td><td>映像は時間を入れると場面が出てくる式である</td><td>x(t) = 中心 + r cos(2πt/T)</td></tr><tr><td>2</td><td>二つの場面の差はMAD一つで測る</td><td>MAD = Σ|a − b| / N</td></tr><tr><td>3</td><td>ゆらぎは平均で減る</td><td>σ ÷ √k</td></tr><tr><td>4</td><td>次の場面は確率で予想する</td><td>P(二歩) = Σ P × P</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>次の話では、絵一枚がちょうど何個の数字なのか、8秒の映像が何メガバイトになるのかを計算します。</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p><b>ハル</b>私が出ている8秒の映像が、数字でいくつ分か気になります！</p></div>
+</div>
+  <p><a href="../01_video_is_numbers/index.html">1話・映像は数字である →</a></p>
+</section>
+<section id="refs">
+  <h2>著者紹介と参考文献</h2>
+  <p>安相善 — 経済学博士、(株)M-Robo 代表。人工知能分野の論文を書き、大学院で講義をしています。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a></p>
+  <ol><li>Markov, A. A. (1906). Extension of the law of large numbers to dependent quantities.</li><li>ahnboat.xyz ラボサーバー — 確率・統計の解説 — <a href="https://ahnboat.xyz">リンク</a></li><li>voice_x_ai 0話 — 音を読む数学・統計 — <a href="https://adminmrobo.github.io/voice_x_ai/">リンク</a></li></ol>
+  <p class="note">このページの数字は理解を助けるための<b>例示値</b>です。映像はすべて tools/make_videos.py がコードで作ったもので、人や他の作品の映像は使っていません。</p>
+</section>
+<section id="tip">
+  <h2>教育者のためのTIP</h2>
+  <h3>運営案</h3><ol><li>30分：ステップ1・2だけを扱い、動画を2本いっしょに見ます。</li><li>60分: 四つの段階をすべて行い、クイズで締めます。</li><li>90分: 学生が自分のスマホ映像の前後フレームのMADを測る課題を加えます。</li></ol>
+  <h3>よくある誤解</h3>
+  <div class="scroll"><table class="t"><tr><th>誤解</th><th>実際には</th></tr><tr><td>距離が3倍なら差（MAD）も3倍になる</td><td>物の大きさより多く動くと、MADはそれ以上増えません。</td></tr><tr><td>平均すればノイズは枚数の分だけ減る</td><td>√（枚数）の分だけ減ります。</td></tr><tr><td>確率表さえあれば長い映像も自然になる</td><td>直前しか見ないので、長い流れは守れません。</td></tr></table></div>
+  <h3>確認問題（解説は押して開く）</h3><details><summary>半径50、一周4秒、中心100のとき、t = 1秒のxは？</summary><p style='margin:0'>cos(2π × 1/4) = cos(π/2) = 0 → x = 100.</p></details><details><summary>ゆらぎ12を4に減らすには、何枚平均すればよいですか？</summary><p style='margin:0'>12 ÷ √k = 4 → √k = 3 → k = 9枚。</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知識索引 — このページで探す</h2>
+  <p class="note">概念（Concept）・方法（Method）・応用（Application）・たとえ（Analogy）・開かれた問い（OpenQuestion）に分けました。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Concept</span> 時間による位置の関数</li><li><span class="badge tag">Method</span> 平均絶対差（MAD）</li><li><span class="badge tag">Concept</span> 標準偏差と √k の法則</li><li><span class="badge tag">Method</span> マルコフ連鎖</li><li><span class="badge tag">Application</span> 生成映像のちらつき検査</li><li><span class="badge tag">Analogy</span> 映像はめくる絵本</li><li><span class="badge tag">OpenQuestion</span> 長い映像で同じ人物をどう保つか</li></ul>
+</section>
+<section id="export">
+  <h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+  <p>このページの概念と参考文献を、機械が読める形式でダウンロードできます。</p>
+  <p><button id="dl-json">JSON-LDをダウンロード</button> <button id="dl-bib">BibTeXをダウンロード</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep00", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "映像を読む数学・統計", "isPartOf": {"@type": "CreativeWorkSeries", "name": "映像を見る機械、映像を作る機械"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "時間による位置の関数", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "平均絶対差（MAD）", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "標準偏差と √k の法則", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "マルコフ連鎖", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "生成映像のちらつき検査", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "映像はめくる絵本", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "長い映像で同じ人物をどう保つか", "additionalType": "OpenQuestion"}], "citation": ["Markov, A. A. (1906). Extension of the law of large numbers to dependent quantities.", "ahnboat.xyz ラボサーバー — 確率・統計の解説", "voice_x_ai 0話 — 音を読む数学・統計"]}, "bib": "@misc{ref1,\n  note = {Markov, A. A. (1906). Extension of the law of large numbers to dependent quantities.}\n}\n@misc{ref2,\n  note = {ahnboat.xyz ラボサーバー — 確率・統計の解説},\n  url = {https://ahnboat.xyz}\n}\n@misc{ref3,\n  note = {voice_x_ai 0話 — 音を読む数学・統計},\n  url = {https://adminmrobo.github.io/voice_x_ai/}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__00_math_stats__index", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "episodes__00_math_stats__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ja": "ノイズ"}, "page": "episodes__00_math_stats__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/markov-chain", "type": "Concept", "label": {"ko": "마르코프 연쇄", "en": "Markov chain", "ja": "マルコフ連鎖"}, "page": "episodes__00_math_stats__index", "anchor": "#terms", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다음 상태의 확률이 지금 상태에만 달려 있는 확률 과정."}}, {"id": "lab:concept/standard-deviation", "type": "Concept", "label": {"ko": "표준편차", "en": "standard deviation"}, "page": "episodes__00_math_stats__index", "anchor": "#terms", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__00_math_stats__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/hidden-state", "type": "Concept", "label": {"ko": "상태", "en": "Hidden state", "ja": "状態"}, "page": "episodes__00_math_stats__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__00_math_stats__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__00_math_stats__index", "anchor": "#o3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/mdp", "type": "Topic", "label": {"ko": "마르코프 결정 과정", "en": "Markov decision process"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/rnn", "type": "Topic", "label": {"ko": "순환 신경망", "en": "Recurrent neural network", "ja": "再帰型ニューラルネットワーク"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__00_math_stats__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/markov-chain", "p": "lab:broader", "o": "lab:topic/mdp", "anchor": "#terms", "confidence": "medium"}, {"s": "lab:concept/standard-deviation", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#terms", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/hidden-state", "p": "lab:broader", "o": "lab:topic/rnn", "anchor": "#s4", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#o3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"0회차 · 영상을 읽는 수학·통계 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/markov-chain"},{"@id":"lab:concept/standard-deviation"},{"@id":"lab:concept/turnaround"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/markov-chain","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"마르코프 연쇄","@language":"ko"},{"@value":"Markov chain","@language":"en"}],"skos:definition":[{"@value":"다음 상태의 확률이 지금 상태에만 달려 있는 확률 과정.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#terms","lab:broader":[{"@id":"lab:topic/mdp"}],"skos:broader":[{"@id":"lab:topic/mdp"}]},{"@id":"lab:concept/standard-deviation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준편차","@language":"ko"},{"@value":"standard deviation","@language":"en"}],"skos:definition":[{"@value":"데이터가 평균에서 보통 얼마나 떨어져 있는지 나타내는 폭. 표준화의 한 눈금.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#terms","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/hidden-state","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"상태","@language":"ko"},{"@value":"Hidden state","@language":"en"}],"skos:definition":[{"@value":"지금까지 읽은 것을 요약한 64칸짜리 숫자 묶음 h. 걸음마다 새로 계산되어 덮어써진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s4","lab:broader":[{"@id":"lab:topic/rnn"}],"skos:broader":[{"@id":"lab:topic/rnn"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#s2","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#o3","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/mdp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"마르코프 결정 과정","@language":"ko"},{"@value":"Markov decision process","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/rnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"순환 신경망","@language":"ko"},{"@value":"Recurrent neural network","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__00_math_stats__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "0話・映像を読む数学・統計 — 映像を見る機械、映像を作る機械", "number": "01", "series": "動画を見る機械、動画を作る機械（movie_x_ai）", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/mc-noise", "lab:concept/markov-chain", "lab:concept/standard-deviation", "lab:concept/turnaround"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/00_math_stats/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 0회차 · 영상을 읽는 수학·통계 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "0회차 · 영상을 읽는 수학·통계 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 0회차 · 영상을 읽는 수학·통계 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>映像を見る機械、映像を作る機械 · 0話 · v0.1（2026-12-19） · 執筆 · 安相善（(株)M-Robo 代表）</p>
+  <p>出典: 学校数学（三角関数・平均・確率）、マルコフ連鎖。数字は例示値で、tools/ のスクリプトで再計算できます。研究室のキャラクター画 © 安相善。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep00.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

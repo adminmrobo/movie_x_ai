@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第1话 · 视频是数字 — 看视频的机器，造视频的机器</title>
+<meta name="description" content="直接计算像素的 RGB、fps、一段视频的原始大小，以及只保存变化部分的编解码器原理。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第1话 · 视频是数字">
+<meta property="og:description" content="直接计算像素的 RGB、fps、一段视频的原始大小，以及只保存变化部分的编解码器原理。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep01.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第1话 · 视频是数字 — 看视频的机器，造视频的机器">
+<meta name="dc.title" content="第1话 · 视频是数字 — 看视频的机器，造视频的机器">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="会看视频的机器，会生成视频的机器 (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">看视频的机器，造视频的机器</a> · 第1话 · <a href="../00_math_stats/index.html">← 第0话</a> · <a href="../02_rule_based_seeing/index.html">第2话 →</a></div>
+  <h1>视频是数字</h1>
+  <p class="sub">一个像素是三个数字，1秒是24张画面。计算那段 8 秒的哈鲁视频在压缩前有多少兆字节，以及它如何被压缩到 2.6MB。</p>
+  <p class="by">撰文 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a>） · M-Robo 公司 CEO · v0.1（2026-12-19） · 参考资料：ITU-R BT.601（亮度权重）、H.264/AVC（ITU-T H.264）</p>
+  <p><span class="badge">第1话</span><span class="badge live">初稿公开</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep01.webp" alt="在发光的像素画面上，用手电筒照射红、绿、蓝光的西娅，以及拨动算盘、惊讶不已的算盘宝（Q版封面，GPT 图像生成）" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>写给初次阅读的你 — 三句话概要</h3>
+    <ol class="three"><li><b>学什么：</b>逐一数出视频实际由哪些数字构成（三个颜色值、每秒帧数、宽高尺寸）。</li><li><b>为什么要懂：</b>视频生成模型为什么又重又慢，为什么测试时要缩小分辨率和时长，这些都要从这组数字中得出。</li><li><b>用在哪里：</b>选择视频生成工具的分辨率、fps、时长时，以及压缩结果文件时都会用到。</li></ol>
+    <details><summary>本页出现的术语与缩写解释</summary><p style="margin:0">RGB（红·绿·蓝）· fps（每秒帧数）· 分辨率（宽像素 × 高像素）· 编解码器（压缩和还原视频的规则）· 关键帧（完整保存的画面）· MB（兆字节，100万字节）</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登场人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>讲解。每一步用问题开场，以解释收尾</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手哈鲁"><b>助手哈鲁</b>在公式框中替读者提问。视频的第一位主角</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><b>果蝇研究员</b>从原理开始质疑，并提出实验</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><b>算盘宝</b>总是急于看结果，常常算错</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="实习生西娅"><b>实习生西娅</b>冷静地读出数字</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="实习生茉雅"><b>实习生茉雅</b>虽然慢，但仔细地核对结果</div></div>
+</section>
+
+<section id="why">
+  <h2>今日任务</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>上一回我们看了小春用 Veo 生成的 8 秒视频，文件大小是 2.6MB。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>8 秒 2.6MB，那不就是视频的真实大小吗？</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>解压之后会大得多。把每个数字一个个数出来就知道了。</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p><b>小春</b>那我来数数我的视频原本有多大！</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>整体流程 — 今天要积累的顺序</h2>
+  <div class="box soft"><p style="margin:0">① 一个像素是三个数字 → ② 1 秒是多张画面（fps）→ ③ 宽 × 高 × 3 × fps × 秒 = 原始大小 → ④ 只保存变化的部分（编解码器）来变小。③ 的数字就是第 8 回为什么要“把视频缩小”再生成的原因。</p></div>
+  <nav class="toc box soft" aria-label="本话目录"><b>今日步骤</b><ol><li><a href="#s1">一个像素是三个数字</a></li><li><a href="#s2">1 秒分成几张画面决定运动的流畅度</a></li><li><a href="#s3">8 秒视频压缩前是 531MB</a></li><li><a href="#s4">只保存变化的部分能缩小几十倍</a></li></ol>
+  <a href="#chars">→ 今日视频设计</a> · <a href="#code">→ 运行代码</a> · <a href="#kg">→ 知识索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">步骤 1</span><span class="badge">像素与颜色</span>
+  <h2>一个像素是三个数字</h2>
+  <p>博士指着小春粉色头发上的一个点问：“这个点用数字怎么表示？”屏幕上的一个点是<b>红、绿、蓝三种亮度的三个数</b>，每个从 0 到 255。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>机器不认识“粉色”这个词，只处理数字。</p><p><b>直接做会卡在哪：</b>如果只用一个数字表示颜色，就只剩亮度，颜色会消失。</p><p><b>简单说：</b>把三种光的亮度各自记成数字，人眼感受到的亮度则按不同权重把三个数加起来计算。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">人感受到的亮度是把三个数直接平均吗？</p></div><p class="note" style="margin:0">用学校数学来看：加权平均</p><div class="eq">亮度 Y = 0.299 × R + 0.587 × G + 0.114 × B</div><table><tr><td>R, G, B</td><td>红、绿、蓝的亮度（0～255）。</td></tr><tr><td>0.587</td><td>人眼对绿色最敏感，所以权重最大。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>求黄色（R 255, G 200, B 0）的亮度。</p><p>0.299 × 255 = 76.2, 0.587 × 200 = 117.4, 0.114 × 0 = 0.</p><p>合计：<b>约 194</b>。如果直接平均 (255 + 200 + 0) ÷ 3 = 152，比实际感觉要暗。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">绿色权重大，所以黄色看起来很亮啊。</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像不用颜料，而是调节红、绿、蓝三盏手电筒的亮度，在墙上做出颜色。</div><div><b>在视频工作中：</b>视频压缩会精细地保存亮度（Y），颜色则较粗略，因为眼睛对亮度变化更敏感。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>把蓝色拉到 255，亮度会升高很多吗？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>蓝色已经拉到 255 了，应该会很亮吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>权重说是 0.114。用滑块只拉蓝色试试看。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="西娅"><p><b>西娅</b>从黑色只把蓝色拉到 255，亮度只有 29；只拉绿色就有 150。</p></div>
+</div>
+  <div class="panel" id="p1"><h4>实验 — 用三个数字调出颜色</h4><canvas id="c1" width="640" height="120"></canvas><div class="ctl"><label>R <input type="range" id="r1" min="0" max="255" value="240"><output for="r1"></output></label><label>G <input type="range" id="g1" min="0" max="255" value="120"><output for="g1"></output></label><label>B <input type="range" id="b1" min="0" max="255" value="170"><output for="b1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">初始值是接近小春粉色头发的颜色（示例值）。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>同样是 255，绿色提高的亮度多，蓝色提高的亮度少。</li><li>一张图就是这样的三个数字，按宽 × 高排列的集合。</li><li>生成模型最终也是在制作这些数字。颜色晕开或泛色的失败，也是这些数字出了错。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意：</b>实际视频处理的颜色空间各不相同，亮度权重也因标准而略有差异。这里采用最常用的 BT.601 数值。</p>
+  <div class="quiz" data-ok="0.587 × 255 ≈ 150입니다." data-hint="초록의 무게 0.587만 곱하면 됩니다."><div class="qq">小测验 — (R 0, G 255, B 0) 的亮度 Y 大约是多少？</div><div class="opts"><button data-ok="0">29</button><button data-ok="0">76</button><button data-ok="1">150</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">步骤 2</span><span class="badge">每秒张数</span>
+  <h2>1 秒分成几张画面决定运动的流畅度</h2>
+  <p>算盘宝问：“视频要用多少张画面来填满 1 秒？”张数越多越流畅，但数字也越多。这个张数叫 <b>fps</b>。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>要把动的场景拆成多张画面来展示。</p><p><b>直接做会卡在哪：</b>张数少会一卡一卡，张数多要保存的数字就会增加。</p><p><b>简单说：</b>按用途选择。电影通常是 24 张，生成模型常用 16 或 24 张，之后还可以在中间补帧（第 5 回）。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">24fps 时每张画面显示多少秒？</p></div><p class="note" style="margin:0">用学校数学来看：除法</p><div class="eq">一张的时间 = 1000ms ÷ fps</div><table><tr><td>ms</td><td>毫秒。1 秒 = 1000ms。</td></tr><tr><td>fps</td><td>1 秒显示的张数。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>24fps: 1000 ÷ 24 = <b>41.7ms</b>.</p><p>12fps: 1000 ÷ 12 = 83.3ms. 6fps: 166.7ms.</p><p>Wan 2.2 14B 以 16fps（62.5ms）生成，5B 以 24fps（41.7ms）生成。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">6fps 时每张停留 0.17 秒，难怪会一顿一顿的。</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像快速翻动笔记本角落里的画，张数越多，动作越流畅。</div><div><b>在视频工作中：</b>16 位像素动画会故意以 8～12fps 制作，以营造“一顿一顿”的风格。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>6fps 和 24fps，球弹跳的样子会差多少？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>球的弹跳是一样的，应该没什么差别吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>弹跳的瞬间可能落在两张之间。自己调一调看看。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>茉雅</b>6fps 时，着地的瞬间经常被跳过，所以球看起来像是在空中弹跳。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>实验 — 同样的运动，不同的 fps</h4><div class="ctl" id="b2"><span>fps</span><button data-v="6">6</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="24" class="on">24</button><button data-v="60">60</button></div><canvas id="c2" width="640" height="200"></canvas><div class="out" id="o2"></div></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>fps 低时，快速的瞬间（着地的瞬间）会藏在两张之间而消失。</li><li>如果把 fps 提高一倍，需要保存的画面也会翻倍。</li><li>所以生成模型通常用低 fps 制作，再用计算补上中间的画面（第 5 回）。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_fps.mp4" poster="../../video/ep01_fps.jpg" controls muted loop playsinline preload="none"></video><div class="cap">从上到下分别是 6、12、24fps 下的同一个弹跳球，用代码制作的 3 秒视频。</div></div></div>
+  
+  
+  <p class="limit"><b>注意：</b>人眼感觉流畅的 fps 取决于运动速度和画面大小。</p>
+  <div class="quiz" data-ok="1000 ÷ 16 = 62.5ms입니다." data-hint="1000을 fps로 나눕니다."><div class="qq">小测验 — Wan 2.2 14B（16fps）的一张画面显示多少毫秒？</div><div class="opts"><button data-ok="0">41.7ms</button><button data-ok="1">62.5ms</button><button data-ok="0">83.3ms</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">步骤 3</span><span class="badge">一段视频的大小</span>
+  <h2>8 秒视频压缩前是 531MB</h2>
+  <p>现在我们用数字数一数小春的 Veo 视频（1280×720、24fps、8 秒）。<b>宽 × 高 × 3 种颜色 × 张数</b>。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>要明白视频生成为什么这么重，就得知道要处理的数字有多少。</p><p><b>直接做会卡在哪：</b>只算一张图的大小，无法感受视频有多大。</p><p><b>简单说：</b>一张的数字个数，乘以 1 秒的张数，再乘以秒数。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">只要相乘就行吗？</p></div><p class="note" style="margin:0">用学校数学来看：乘法</p><div class="eq">原始大小（字节）= 宽 × 高 × 3 × fps × 秒</div><table><tr><td>3</td><td>R、G、B 三个数字。每个数字是 1 字节（0～255）。</td></tr><tr><td>fps × 秒</td><td>总张数。24 × 8 = 192 张。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>一张：1280 × 720 × 3 = <b>2,764,800 字节</b>（约 2.8MB）。</p><p>1 秒：2,764,800 × 24 = 66,355,200 字节。8 秒：× 8 = <b>530,841,600 字节（约 531MB）</b>。</p><p>实际文件是 2,647,444 字节（约 2.6MB）。531MB ÷ 2.6MB ≈ <b>缩小了约 200 倍</b>。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">压缩到 1/200！是怎么做到的？</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>192 张照片不压缩发送会有几 GB，但视频文件用几 MB 就能送出同样的内容。</div><div><b>在视频工作中：</b>本地 Wan 测试先用 544×960、2 秒来跑，原因就在这个乘法。缩小尺寸，要处理的数字就会成倍减少。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>分辨率提高到 1920×1080，大小会变成几倍？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>1920 是 1280 的 1.5 倍，所以是 1.5 倍。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>宽和高同时变大了。用计算器确认一下。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="西娅"><p><b>西娅</b>1.5 × 1.5 = 2.25 倍。8 秒的话会增加到约 1,194MB。</p></div>
+</div>
+  <div class="panel" id="p3"><h4>实验 — 用分辨率、fps、时长计算原始大小</h4><div class="ctl"><label>分辨率 <select id="q3"><option value="1280x720" selected>1280×720（Veo 小春视频）</option><option value="1920x1080">1920×1080</option><option value="544x960">544×960（本地测试）</option><option value="832x480">832×480</option></select></label><label>fps <input type="range" id="f3" min="8" max="60" step="1" value="24"><output for="f3"></output></label><label>时长 <input type="range" id="e3" min="1" max="20" step="1" value="8" data-unit="초"><output for="e3"></output></label></div><canvas id="c3" width="640" height="150"></canvas><div class="out" id="o3"></div></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>时长和 fps 按比例影响大小；分辨率则是宽和高两次相乘。</li><li>生成模型必须生成所有这些数字。所以第 8 回的模型会先在缩小后的空间里生成视频。</li><li>本地测试先缩小分辨率和时长，减少数字数量，满意后再放大生成。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意：</b>这里把每种颜色计为 1 字节。实际编辑视频有时用 10 位以上，压缩文件中颜色也会被粗略保存。</p>
+  <div class="quiz" data-ok="길이에 비례하므로 절반, 약 265MB입니다." data-hint="초만 절반이 되었습니다."><div class="qq">小测验 — 1280×720、24fps 下，时长从 8 秒减到 4 秒，原始大小是多少？</div><div class="opts"><button data-ok="0">约 133MB</button><button data-ok="1">约 265MB</button><button data-ok="0">约 531MB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">步骤 4</span><span class="badge">编解码器</span>
+  <h2>只保存变化的部分能缩小几十倍</h2>
+  <p>茉雅问：“200 倍是怎么缩小的？”秘诀是<b>相邻的画面几乎相同</b>。每隔几张完整保存一次，其余只记录变化的部分。</p>
+  <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>192 张全部完整保存就是 531MB。</p><p><b>直接做会卡住的地方：</b>如果把每一帧单独压缩（像照片压缩），确实会变小，但无法利用相邻帧几乎相同这一点。</p><p><b>简单说：</b>每隔几张完整保存一个关键帧，中间只保存与前一画面不同的块。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">只保存变化的部分能省多少？</p></div><p class="note" style="margin:0">用学校数学来看：比例</p><div class="eq">保存量 ≈ 关键帧数 + （其余张数 × 变化比例）</div><table><tr><td>关键帧</td><td>完整保存的画面。通常每 1～2 秒一张。</td></tr><tr><td>变化比例</td><td>与前一画面不同的块所占的比例。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>8 秒 192 张，关键帧每 2 秒一张 → 4 张。假设其余 188 张中只有 10% 的块变化。</p><p>保存量：4 + 188 × 0.1 = 4 + 18.8 = <b>22.8 张的量</b>。</p><p>192 ÷ 22.8 ≈ <b>缩小了 8.4 倍</b>。再加上对每个块再次缩小数字的步骤，就能达到 200 倍。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">画面几乎不变的话，保存的成本几乎为零！</p></div></div></div>
+  <div class="daily"><div><b>用日常来比喻</b>就像写日记时不是每天从头写，而是只记录和昨天不同的事。</div><div><b>在视频工作中</b>，生成视频如果闪烁，每个画面的块都会变化，文件就会变大。也可以通过文件大小来推测闪烁程度。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>如果整个画面慢慢变亮，会怎样？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="算盘宝"><p><b>算盘宝</b>物体没动，大小应该也不变吧。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>亮度变了，每个块都会不同。按一下灯光按钮看看。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="茉雅"><p><b>茉雅</b>开灯后变化比例变成 100%，原来 8.4 倍的压缩一下子变成 1 倍，一点都没缩小。</p></div>
+</div>
+  <div class="panel" id="p4"><h4>实验 — 变化块的强度</h4><canvas id="c4" width="640" height="200"></canvas><div class="ctl"><label>运动物体大小 <input type="range" id="m4" min="0" max="60" step="1" value="10" data-unit="%"><output for="m4"></output></label><label>关键帧间隔 <input type="range" id="k4" min="1" max="8" step="1" value="2" data-unit="초"><output for="k4"></output></label><label><input type="checkbox" id="l4"> 整个画面的灯光变化</label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">按 8 秒 24fps（192 张）计算。这是省略了块内再次缩小步骤后的示例值。</p></div>
+  <h3>实验中要观察的</h3>
+  <ol class="three"><li>物体小且画面固定时，保存量会大幅减少。</li><li>灯光变化或相机抖动时，所有块都会变化，压缩效果消失。</li><li>第 2 回的“寻找运动”也会遇到同样的问题（灯光变化）。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_codec.mp4" poster="../../video/ep01_codec.jpg" controls muted loop playsinline preload="none"></video><div class="cap">左边是原始场景，右边只亮出与前一画面不同的块（橙色边框）。</div></div></div>
+  
+  
+  <p class="limit"><b>注意：</b>实际编解码器（如 H.264）并不会整块替换，而是还会记录“从哪里移动过来”（运动矢量），效率高得多。这里只展示了最简单的形式。</p>
+  <div class="quiz" data-ok="4 + 188 × 0.2 = 4 + 37.6 = 41.6장 분량입니다." data-hint="188에 0.2를 곱해 4를 더합니다."><div class="qq">小测验 — 4 张关键帧，其余 188 张中 20% 变化，保存量是多少张的量？</div><div class="opts"><button data-ok="0">22.8 张</button><button data-ok="1">41.6 张</button><button data-ok="0">192 张</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>今日视频设计 — 哈鲁、西娅、茉雅</h2>
+  <p>今天确定的是三个人视频的<b>基本规格</b>。</p>
+<div class="scroll"><table class="t"><tr><th>用途</th><th>分辨率</th><th>fps</th><th>时长</th><th>原始大小</th></tr>
+<tr><td>小春 Veo 视频（已有）</td><td>1280×720</td><td>24</td><td>8 秒</td><td>约 531MB</td></tr>
+<tr><td>本地测试（Wan 5B）</td><td>544×960</td><td>24</td><td>约 5 秒（121 张）</td><td>约 190MB</td></tr>
+<tr><td>本地正片（Wan 14B）</td><td>544×960</td><td>16 → 插帧到 32</td><td>约 5 秒（81 张）</td><td>约 127MB</td></tr></table></div>
+<p class="note">544 × 960 × 3 × 121 = 189,573,120 字节，544 × 960 × 3 × 81 = 126,904,320 字节。记录：characters/motion_design.json v1（规格）。</p>
+</section>
+<section id="code">
+  <h2>运行代码 — 亲自运行本页的示例</h2>
+  <p>这是计算变化块的部分（ep01_codec）的核心。</p>
+  <pre><code>for by in range(0, H, 16):            # 按 16×16 块划分
+    for bx in range(0, W, 16):
+        a = frame[by:by+16, bx:bx+16].astype(int)
+        b = prev[by:by+16, bx:bx+16]
+        if abs(a - b).max() &gt; 12:        # 哪怕有一点变化
+            changed += 1                 # 只保存这个块
+raw = 1280 * 720 * 3 * 24 * 8          # 530,841,600 字节</code></pre>
+  <p class="note">完整代码：<a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab 笔记本准备中（notebooks/README.md）。</p>
+</section>
+<section id="terms">
+  <h2>术语整理</h2>
+  <div class="scroll"><table class="t"><tr><th>词语</th><th>含义</th></tr><tr><td><b>像素</b></td><td>组成图像的一个点。三个颜色数字。</td></tr><tr><td><b>RGB</b></td><td>红、绿、蓝的亮度。每个 0～255。</td></tr><tr><td><b>fps</b></td><td>1 秒显示的张数。</td></tr><tr><td><b>分辨率</b></td><td>宽像素数 × 高像素数。</td></tr><tr><td><b>编解码器</b></td><td>压缩（编码）和还原（解码）视频的规则。</td></tr><tr><td><b>关键帧</b></td><td>不参考前面的画面、完整保存的画面。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>比喻汇总 — 以及比喻在哪里失效</h2>
+  <div class="scroll"><table class="t"><tr><th>比喻</th><th>这里不成立</th></tr><tr><td>像素是三盏手电筒</td><td>实际屏幕上是三个紧挨着的小光点，但文件里的数字不是光，而是约定好的值。</td></tr><tr><td>编解码器是只记录变化的日记</td><td>实际的编解码器更聪明，还会记录“从哪里移过来”。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>总结 — 通往下一话</h2>
+  <div class="scroll"><table class="t"><tr><th>步骤</th><th>一句话</th><th>公式·规则</th></tr><tr><td>1</td><td>一个像素是三个数字</td><td>Y = 0.299R + 0.587G + 0.114B</td></tr><tr><td>2</td><td>fps 决定流畅度</td><td>一张 = 1000ms ÷ fps</td></tr><tr><td>3</td><td>原始大小用乘法算</td><td>宽 × 高 × 3 × fps × 秒</td></tr><tr><td>4</td><td>只保存变化的部分</td><td>关键帧 + 其余 × 变化比例</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>下一回我们将用规则找出“什么东西动了”。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>灯光变化的问题，到那时还会再遇到。</p></div>
+</div>
+  <p><a href="../02_rule_based_seeing/index.html">第 2 回 · 用人定的规则去看 →</a></p>
+</section>
+<section id="refs">
+  <h2>作者简介与参考文献</h2>
+  <p>安相善 — 经济学博士，M-Robo 公司 CEO。撰写人工智能领域论文，并在研究生院授课。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a></p>
+  <ol><li>ITU-R BT.601 — 标准清晰度电视的颜色编码 — <a href="https://www.itu.int/rec/R-REC-BT.601">链接</a></li><li>ITU-T H.264 — Advanced video coding for generic audiovisual services — <a href="https://www.itu.int/rec/T-REC-H.264">链接</a></li><li>Wan 2.2 公开仓库（fps·分辨率设置）— <a href="https://github.com/Wan-Video/Wan2.2">链接</a></li></ol>
+  <p class="note">本页的数字是为帮助理解而设的<b>示例值</b>。视频均由 tools/make_videos.py 用代码生成，未使用他人或其他作品的视频。</p>
+</section>
+<section id="tip">
+  <h2>给教育者的 TIP</h2>
+  <h3>实施方案</h3><ol><li>30 分钟：用学生手机视频亲自计算步骤 3 的乘法。</li><li>60 分钟：四个步骤 + 两段视频。</li><li>作业：把同一段视频分别拍成灯光变化的场景和固定的场景，比较文件大小。</li></ol>
+  <h3>常见误解</h3>
+  <div class="scroll"><table class="t"><tr><th>误解</th><th>实际上</th></tr><tr><td>分辨率提高 1.5 倍，大小也是 1.5 倍</td><td>宽和高同时增大，是 2.25 倍。</td></tr><tr><td>文件大小就是视频的真实大小</td><td>压缩前通常要大几十到几百倍。</td></tr><tr><td>提高 fps 总是好的</td><td>数字也随之增加，生成和保存的成本都会增大。</td></tr></table></div>
+  <h3>练习题（点击可展开答案）</h3><details><summary>832×480、16fps、5 秒的原始大小是多少？</summary><p style='margin:0'>832 × 480 × 3 × 16 × 5 = 95,846,400 字节（约 96MB）。</p></details><details><summary>一张显示 50ms，是多少 fps？</summary><p style='margin:0'>1000 ÷ 50 = 20fps.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知识索引 — 在本页查找</h2>
+  <p class="note">分为概念（Concept）、方法（Method）、应用（Application）、比喻（Analogy）、开放问题（OpenQuestion）。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Concept</span> RGB 与亮度权重</li><li><span class="badge tag">Concept</span> fps 与一张的时间</li><li><span class="badge tag">Method</span> 计算原始大小</li><li><span class="badge tag">Method</span> 关键帧与差异保存</li><li><span class="badge tag">Application</span> 本地测试如何选分辨率</li><li><span class="badge tag">Analogy</span> 只记录变化的日记</li><li><span class="badge tag">OpenQuestion</span> 能否用文件大小衡量闪烁</li></ul>
+</section>
+<section id="export">
+  <h2>本体·文献包 — 带走本页的知识</h2>
+  <p>以机器可读的格式下载本页的概念与参考文献。</p>
+  <p><button id="dl-json">下载 JSON-LD</button> <button id="dl-bib">下载 BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep01", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "视频是数字", "isPartOf": {"@type": "CreativeWorkSeries", "name": "看视频的机器，做视频的机器"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "RGB 与亮度权重", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "fps 与一张的时间", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "计算原始大小", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "关键帧与差异保存", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "本地测试如何选分辨率", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "只记录变化的日记", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "能否用文件大小衡量闪烁", "additionalType": "OpenQuestion"}], "citation": ["ITU-R BT.601 — 标准清晰度电视的颜色编码", "ITU-T H.264 — Advanced video coding for generic audiovisual services", "Wan 2.2 公开仓库（fps·分辨率设置）"]}, "bib": "@misc{ref1,\n  note = {ITU-R BT.601 — 标准清晰度电视的颜色编码},\n  url = {https://www.itu.int/rec/R-REC-BT.601}\n}\n@misc{ref2,\n  note = {ITU-T H.264 — Advanced video coding for generic audiovisual services},\n  url = {https://www.itu.int/rec/T-REC-H.264}\n}\n@misc{ref3,\n  note = {Wan 2.2 公开仓库（fps·分辨率设置）},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_video_is_numbers__index", "nodes": [{"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/video-generation", "type": "Concept", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "zh": "平均值"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/video-generation", "type": "Topic", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/video-generation", "p": "lab:broader", "o": "lab:topic/video-generation", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/video-generation"},{"@id":"lab:concept/mean"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/video-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/video-generation"}],"skos:broader":[{"@id":"lab:topic/video-generation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/video-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第1话 · 视频是数字 — 看视频的机器，造视频的机器", "number": "02", "series": "会看视频的机器，会生成视频的机器 (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/turnaround", "lab:concept/multi-head", "lab:concept/video-generation", "lab:concept/mean"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/01_video_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>看视频的机器，生成视频的机器 · 第 1 回 · v0.1（2026-12-19）· 文章 · 安相善（M-Robo 公司 CEO）</p>
+  <p>出处：ITU-R BT.601（亮度权重）、H.264/AVC（ITU-T H.264）。数字为示例值，可用 tools/ 脚本重新计算。实验室角色插画 © 安相善。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

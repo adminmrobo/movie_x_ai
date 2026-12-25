@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1 · Video is Numbers — The Machine That Sees Video, The Machine That Makes It</title>
+<meta name="description" content="We directly compute a pixel's RGB, the fps, the original size of a video, and the principle of codecs that store only the changed parts.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Lesson 1 · Video is Numbers">
+<meta property="og:description" content="We directly compute a pixel's RGB, the fps, the original size of a video, and the principle of codecs that store only the changed parts.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep01.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Lesson 1 · Video is Numbers — The Machine That Sees Video, The Machine That Makes It">
+<meta name="dc.title" content="Lesson 1 · Video is Numbers — The Machine That Sees Video, The Machine That Makes It">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="A machine that sees video, a machine that makes video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">The Machine That Sees Video, The Machine That Makes It</a> · Lesson 1 · <a href="../00_math_stats/index.html">← Lesson 0</a> · <a href="../02_rule_based_seeing/index.html">Lesson 2 →</a></div>
+  <h1>Video is numbers</h1>
+  <p class="sub">One pixel is three numbers, one second is 24 pictures. We calculate how many megabytes an 8-second video with Haru in it would be before compression, and how it shrinks to 2.6MB.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author bio</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19) · Reference material: ITU-R BT.601 (brightness weights), H.264/AVC (ITU-T H.264)</p>
+  <p><span class="badge">Lesson 1</span><span class="badge live">Draft released</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep01.webp" alt="Sia shining a flashlight in red, green, and blue onto a glowing pixel screen, and AbaBot surprised while flicking an abacus bead (chibi cover, generated with GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>For first-time readers: three-line summary</h3>
+    <ol class="three"><li><b>What:</b> We count, one by one, what numbers video is actually made of (three colors, frames per second, width and height).</li><li><b>Why learn this:</b> The numbers here explain why video generation models are so heavy and slow, and why we test at reduced resolution and length.</li><li><b>Where it's used:</b> When choosing a video generator's resolution, fps, and length, and when compressing the output file.</li></ol>
+    <details><summary>Glossary of terms and abbreviations on this page</summary><p style="margin:0">RGB (red, green, blue) · fps (frames per second) · resolution (width × height in pixels) · codec (the rules for compressing and decompressing video) · keyframe (a scene saved in full) · MB (megabyte, 1 million bytes)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Characters</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><b>Doctor</b> Explanation. Each step opens with a question and closes with interpretation.</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Assistant Haru"><b>Assistant Haru</b> Asks on the reader's behalf inside formula boxes. The first protagonist of the video.</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><b>Fruit Fly Researcher</b> Doubts the principle first and proposes experiments.</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> Rushes to the result and often gets it wrong.</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Intern Sia"><b>Intern Sia</b> Reads the numbers calmly.</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Intern Moa"><b>Intern Moa</b> Slow but meticulous in checking results.</div></div>
+</section>
+
+<section id="why">
+  <h2>Today's task</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> In the last episode, Haru made an 8-second video with Veo. The file was 2.6 MB.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 8 seconds at 2.6 MB, so that's the video's real size, right?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> Once it's decompressed it'll be much bigger. Count the numbers one by one and you'll see.</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b> Let me count how big my video really is!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Overall flow: what we'll build today</h2>
+  <div class="box soft"><p style="margin:0">① One pixel is three numbers → ② one second is many frames (fps) → ③ width × height × 3 × fps × seconds = original size → ④ store only the changed parts (codec). The numbers in ③ are why, in episode 8, we make videos 'in reduced form'.</p></div>
+  <nav class="toc box soft" aria-label="Step table of contents"><b>Today's steps</b><ol><li><a href="#s1">One pixel is three numbers</a></li><li><a href="#s2">How many frames per second sets the smoothness of motion</a></li><li><a href="#s3">An 8-second video is 531 MB before compression</a></li><li><a href="#s4">Storing only the changed parts shrinks it dozens of times</a></li></ol>
+  <a href="#chars">→ Today's video design</a> · <a href="#code">→ Run the code</a> · <a href="#kg">→ Knowledge index</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Pixels and color</span>
+  <h2>One pixel is three numbers</h2>
+  <p>The Doctor points at one dot of Haru's pink hair. "What is this dot as numbers?" A dot on the screen is <b>three intensities: red, green, and blue</b>, each from 0 to 255.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> A machine doesn't know the word 'pink'. It only handles numbers.</p><p><b>Where it breaks if you do it naively:</b> If you write color as a single number, you keep brightness and lose the hue.</p><p><b>In plain terms:</b> Write each of the three primary light intensities as a number, then compute the brightness humans perceive by weighting the three numbers differently.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Do I just average the three to get how bright something looks?</p></div><p class="note" style="margin:0">In school math: a weighted average</p><div class="eq">Brightness Y = 0.299 × R + 0.587 × G + 0.114 × B</div><table><tr><td>R, G, B</td><td>Intensities of red, green, and blue (0 to 255).</td></tr><tr><td>0.587</td><td>Human eyes are most sensitive to green, so its weight is the largest.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>Compute the brightness of yellow (R 255, G 200, B 0).</p><p>0.299 × 255 = 76.2, 0.587 × 200 = 117.4, 0.114 × 0 = 0.</p><p>Sum: <b>about 194</b>. A plain average, (255 + 200 + 0) ÷ 3 = 152, looks darker than it really does.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">So yellow looks bright because green carries a big weight.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> it's like making colors on a wall by adjusting three flashlights (red, green, blue) instead of using paint.</div><div><b>In video work</b> compression stores brightness (Y) in detail and color less finely, because the eye is more sensitive to changes in brightness.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> If I push blue all the way to 255, will it get much brighter?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> It goes to 255, so it should be very bright.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> I said its weight is 0.114. Slide only blue up.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> From black, raising only blue to 255 gives a brightness of just 29. Raising only green gives 150.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Experiment — making color from three numbers</h4><canvas id="c1" width="640" height="120"></canvas><div class="ctl"><label>R <input type="range" id="r1" min="0" max="255" value="240"><output for="r1"></output></label><label>G <input type="range" id="g1" min="0" max="255" value="120"><output for="g1"></output></label><label>B <input type="range" id="b1" min="0" max="255" value="170"><output for="b1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">The starting values are a color close to Haru's pink hair (example values).</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>Even at 255, green adds much more brightness; blue adds little.</li><li>A picture is these three numbers, repeated across width × height.</li><li>Generative models also end up producing these numbers. Colors that bleed or wash out are mistakes in these numbers.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Caution:</b> Real video handles color differently depending on the color space, and the brightness weights differ slightly between standards. Here we used the widely used BT.601 values.</p>
+  <div class="quiz" data-ok="0.587 × 255 ≈ 150입니다." data-hint="초록의 무게 0.587만 곱하면 됩니다."><div class="qq">Quiz — what is the brightness Y of (R 0, G 255, B 0), approximately?</div><div class="opts"><button data-ok="0">29</button><button data-ok="0">76</button><button data-ok="1">150</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Frames per second</span>
+  <h2>How many frames per second sets the smoothness of motion</h2>
+  <p>AbaBot asks: "How many frames should fill one second of video?" More is smoother, but the numbers grow with it. This frame count is called <b>fps</b>.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> To show a moving scene you have to split it into many still pictures.</p><p><b>Where it breaks if you do it naively:</b> Too few frames look choppy; too many mean more numbers to store.</p><p><b>In plain terms:</b> Pick by purpose. Film is usually 24, and generative models often make 16 or 24 and fill in between later (episode 5).</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">At 24 fps, how many seconds is each frame shown?</p></div><p class="note" style="margin:0">In school math: division</p><div class="eq">Time per frame = 1000 ms ÷ fps</div><table><tr><td>ms</td><td>milliseconds. 1 second = 1000 ms.</td></tr><tr><td>fps</td><td>frames shown per second.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>24fps: 1000 ÷ 24 = <b>41.7ms</b>.</p><p>12fps: 1000 ÷ 12 = 83.3ms. 6fps: 166.7ms.</p><p>Wan 2.2 14B makes 16 fps (62.5 ms); 5B makes 24 fps (41.7 ms).</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">At 6 fps, each frame sits for 0.17 seconds, so that's why it looked choppy.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> flipping a doodle in the corner of a notebook faster makes the motion smoother.</div><div><b>In video work</b> 16-bit pixel animation is often deliberately made at 8 to 12 fps to get that 'choppy charm'.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> How different will a ball bouncing look at 6 fps versus 24 fps?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The ball bounces the same way, so there shouldn't be much difference.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> The moment of the bounce can hide between frames. Try changing it yourself.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b> At 6 fps the moments when it touches the floor keep getting skipped, so the ball looks like it bounces in mid-air.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Experiment — same motion, different fps</h4><div class="ctl" id="b2"><span>fps</span><button data-v="6">6</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="24" class="on">24</button><button data-v="60">60</button></div><canvas id="c2" width="640" height="200"></canvas><div class="out" id="o2"></div></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>At low fps, fast moments (the instant of touching the floor) hide between frames and disappear.</li><li>Double the fps and you need twice as many pictures to store.</li><li>So generative models work at low fps and also use computation to fill in the in-between frames (episode 5).</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_fps.mp4" poster="../../video/ep01_fps.jpg" controls muted loop playsinline preload="none"></video><div class="cap">From top to bottom, the same ball was rendered at 6, 12, and 24 fps. A 3-second video made with code.</div></div></div>
+  
+  
+  <p class="limit"><b>Caution:</b> The fps at which real eyes perceive smooth motion depends on the speed of the motion and the screen size.</p>
+  <div class="quiz" data-ok="1000 ÷ 16 = 62.5ms입니다." data-hint="1000을 fps로 나눕니다."><div class="qq">Quiz — how many ms is one frame of Wan 2.2 14B (16 fps)?</div><div class="opts"><button data-ok="0">41.7ms</button><button data-ok="1">62.5ms</button><button data-ok="0">83.3ms</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Size of a whole video</span>
+  <h2>An 8-second video is 531 MB before compression</h2>
+  <p>Now let's count Veo's video for Haru (1280×720, 24 fps, 8 seconds) in numbers. It's <b>width × height × 3 colors × frame count</b>.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> To see why video generation is heavy, you need to know how much data it handles.</p><p><b>Where it breaks if you do it naively:</b> Thinking only about the size of one picture gives no sense of how big the video is.</p><p><b>In plain terms:</b> Multiply one frame's count of numbers by the frames per second, and then by the seconds.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Do I just multiply?</p></div><p class="note" style="margin:0">In school math: multiplication</p><div class="eq">Original size (bytes) = width × height × 3 × fps × seconds</div><table><tr><td>3</td><td>Three numbers: R, G, B. Each number is 1 byte (0 to 255).</td></tr><tr><td>fps × seconds</td><td>Total frame count. 24 × 8 = 192 frames.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>One frame: 1280 × 720 × 3 = <b>2,764,800 bytes</b> (about 2.8 MB).</p><p>One second: 2,764,800 × 24 = 66,355,200 bytes. Eight seconds: × 8 = <b>530,841,600 bytes (about 531 MB)</b>.</p><p>The actual file was 2,647,444 bytes (about 2.6 MB). 531 MB ÷ 2.6 MB ≈ <b>200 times</b> smaller.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">200 times smaller! How did you shrink it that much?</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> sending 192 photos uncompressed would be several GB, but a video file carries the same content in a few MB.</div><div><b>In video work</b> the reason we first run the local Wan test at 544×960 for 2 seconds is this multiplication. Shrinking the size cuts the amount of numbers to handle by many times.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> If I raise the resolution to 1920×1080, how many times bigger will it be?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 1920 is 1.5 times 1280, so 1.5 times.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> Both width and height grow together. Check with a calculator.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b> 1.5 × 1.5 = 2.25 times. For 8 seconds it grows to about 1,194 MB.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Experiment — compute original size from resolution, fps, and length</h4><div class="ctl"><label>Resolution <select id="q3"><option value="1280x720" selected>1280×720 (Veo video for Haru)</option><option value="1920x1080">1920×1080</option><option value="544x960">544×960 (local test)</option><option value="832x480">832×480</option></select></label><label>fps <input type="range" id="f3" min="8" max="60" step="1" value="24"><output for="f3"></output></label><label>Length <input type="range" id="e3" min="1" max="20" step="1" value="8" data-unit="초"><output for="e3"></output></label></div><canvas id="c3" width="640" height="150"></canvas><div class="out" id="o3"></div></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>Length and fps scale size proportionally; resolution scales it by multiplying width and height.</li><li>A generative model has to produce all of these numbers. That's why the model in episode 8 creates video in a space that's first shrunk.</li><li>The local test cuts resolution and length to save many numbers, then makes only the ones you like at full size.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Caution:</b> Here we counted each color as 1 byte. Real editing video sometimes uses 10 bits or more, and compressed files store color less finely.</p>
+  <div class="quiz" data-ok="길이에 비례하므로 절반, 약 265MB입니다." data-hint="초만 절반이 되었습니다."><div class="qq">Quiz — at 1280×720 and 24 fps, if the length drops from 8 seconds to 4 seconds, what is the original size?</div><div class="opts"><button data-ok="0">About 133 MB</button><button data-ok="1">About 265 MB</button><button data-ok="0">About 531 MB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Codec</span>
+  <h2>Storing only the changed parts shrinks it dozens of times</h2>
+  <p>Moa asks: "How do you shrink it 200 times?" The secret is that <b>neighboring frames are almost the same</b>. Store a full frame only every few frames, and for the rest store just what changed.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> Storing all 192 frames in full comes to 531 MB.</p><p><b>Where it breaks if you do it naively:</b> Compressing each picture alone (like photo compression) shrinks it somewhat, but can't use the fact that frames are nearly identical.</p><p><b>In plain terms:</b> Store a keyframe in full every few frames, and between them store only the blocks that differ from the previous frame.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How much does storing only the changes actually save?</p></div><p class="note" style="margin:0">In school math: ratios</p><div class="eq">Storage ≈ keyframe count + (remaining frame count × fraction changed)</div><table><tr><td>Keyframe</td><td>A frame stored in full. Typically one every 1 to 2 seconds.</td></tr><tr><td>Fraction changed</td><td>The fraction of blocks that differ from the previous frame.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>8 seconds, 192 frames, keyframes every 2 seconds → 4 frames. Suppose 10% of the blocks change in the other 188 frames.</p><p>Storage: 4 + 188 × 0.1 = 4 + 18.8 = <b>22.8 frame-equivalents</b>.</p><p>192 ÷ 22.8 ≈ <b>8.4 times</b> smaller. Adding a step that shrinks the numbers within each block gets you to 200 times.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">If the picture barely changes, it's almost free to store!</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> it's like not rewriting your diary from scratch every day, but only noting what changed since yesterday.</div><div><b>In video work</b> if generated video flickers, every block changes each frame and the file grows. You can even guess at the flicker from the file size.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> If the whole frame gets slightly brighter, what happens?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> The objects don't move, so the size should stay the same.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> When brightness changes, every block changes. Press the lighting button.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b> Turn on the lights and the fraction changed becomes 100%, so the 8.4× we had becomes 1×. Not a bit smaller.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Experiment — how strongly blocks change</h4><canvas id="c4" width="640" height="200"></canvas><div class="ctl"><label>Size of the moving object <input type="range" id="m4" min="0" max="60" step="1" value="10" data-unit="%"><output for="m4"></output></label><label>Keyframe interval <input type="range" id="k4" min="1" max="8" step="1" value="2" data-unit="초"><output for="k4"></output></label><label><input type="checkbox" id="l4"> Overall lighting change on the frame</label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">8 seconds, 24 fps (192 frames). Example values computed without the per-block size reduction step.</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>When the object is small and the camera is fixed, storage shrinks a lot.</li><li>If the lighting changes or the camera shakes, every block changes and the compression benefit disappears.</li><li>The 'finding motion' in episode 2 runs into the same problem (lighting changes).</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_codec.mp4" poster="../../video/ep01_codec.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Left: the original scene. Right: only the blocks that differ from the previous frame (orange outlines) shown brightly.</div></div></div>
+  
+  
+  <p class="limit"><b>Heads up:</b> Real codecs (H.264 and others) don't swap out whole blocks. They also store "where each block was moved from" (a motion vector), which makes them far more efficient. Here we showed only the simplest form.</p>
+  <div class="quiz" data-ok="4 + 188 × 0.2 = 4 + 37.6 = 41.6장 분량입니다." data-hint="188에 0.2를 곱해 4를 더합니다."><div class="qq">Quiz — with 4 keyframes and 20% of the other 188 frames changed, what's the storage in frame-equivalents?</div><div class="opts"><button data-ok="0">22.8 frame-equivalents</button><button data-ok="1">41.6 frame-equivalents</button><button data-ok="0">192 frames</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Today's video design: Haru, Sia, and Moa</h2>
+  <p>Today we set the <b>basic spec</b> for the three people's videos.</p>
+<div class="scroll"><table class="t"><tr><th>Use</th><th>Resolution</th><th>fps</th><th>Length</th><th>Original size</th></tr>
+<tr><td>Haru's Veo video (already exists)</td><td>1280×720</td><td>24</td><td>8 seconds</td><td>About 531 MB</td></tr>
+<tr><td>Local test (Wan 5B)</td><td>544×960</td><td>24</td><td>About 5 seconds (121 frames)</td><td>About 190 MB</td></tr>
+<tr><td>Local main piece (Wan 14B)</td><td>544×960</td><td>16 → 32 with interpolation</td><td>About 5 seconds (81 frames)</td><td>About 127 MB</td></tr></table></div>
+<p class="note">544 × 960 × 3 × 121 = 189,573,120 bytes, 544 × 960 × 3 × 81 = 126,904,320 bytes. Record: characters/motion_design.json v1 (spec).</p>
+</section>
+<section id="code">
+  <h2>Run code: try this page yourself</h2>
+  <p>This is the core of the part that counts changed blocks (ep01_codec).</p>
+  <pre><code>for by in range(0, H, 16):            # split into 16×16 blocks
+    for bx in range(0, W, 16):
+        a = frame[by:by+16, bx:bx+16].astype(int)
+        b = prev[by:by+16, bx:bx+16]
+        if abs(a - b).max() &gt; 12:        # if even a little changed
+            changed += 1                 # store only this block
+raw = 1280 * 720 * 3 * 24 * 8          # 530,841,600 bytes</code></pre>
+  <p class="note">Full code: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · The Colab notebook is in preparation (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Glossary</h2>
+  <div class="scroll"><table class="t"><tr><th>Term</th><th>Meaning</th></tr><tr><td><b>Pixel</b></td><td>One dot that makes up a picture. Three color numbers.</td></tr><tr><td><b>RGB</b></td><td>Red, green, and blue intensities. Each 0 to 255.</td></tr><tr><td><b>fps</b></td><td>frames shown per second.</td></tr><tr><td><b>Resolution</b></td><td>Width in pixels × height in pixels.</td></tr><tr><td><b>Codec</b></td><td>The rules for compressing (encoding) and decompressing (decoding) video.</td></tr><tr><td><b>Keyframe</b></td><td>A frame stored in full without referring to previous frames.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Collection of analogies, and where they break down</h2>
+  <div class="scroll"><table class="t"><tr><th>Analogy</th><th>Where it breaks down</th></tr><tr><td>A pixel is three flashlights</td><td>A real screen has three small lights side by side, but the numbers in the file aren't light; they're an agreed-upon value.</td></tr><tr><td>A codec is a diary that records only what changed</td><td>Real codecs are smarter still, recording even 'where it was copied from'.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Summary: on to the next lesson</h2>
+  <div class="scroll"><table class="t"><tr><th>Step</th><th>One line</th><th>Formula / rule</th></tr><tr><td>1</td><td>One pixel is three numbers</td><td>Y = 0.299R + 0.587G + 0.114B</td></tr><tr><td>2</td><td>fps sets the smoothness</td><td>One frame = 1000 ms ÷ fps</td></tr><tr><td>3</td><td>Original size by multiplication</td><td>width × height × 3 × fps × seconds</td></tr><tr><td>4</td><td>Store only the changes</td><td>keyframe + remaining × fraction changed</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b> In the next episode we'll look at 'what moved' using rules for finding changed parts.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b> The lighting problem will meet us again there.</p></div>
+</div>
+  <p><a href="../02_rule_based_seeing/index.html">Episode 2 · Seeing with human-made rules →</a></p>
+</section>
+<section id="refs">
+  <h2>Author bio and references</h2>
+  <p>Ahn Sangsun — PhD in Economics, CEO of M-Robo Inc. Publishes papers in artificial intelligence and teaches at graduate school. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Author bio</a></p>
+  <ol><li>ITU-R BT.601 — Color coding for standard-definition television — <a href="https://www.itu.int/rec/R-REC-BT.601">link</a></li><li>ITU-T H.264 — Advanced video coding for generic audiovisual services — <a href="https://www.itu.int/rec/T-REC-H.264">link</a></li><li>Wan 2.2 public repository (fps and resolution settings) — <a href="https://github.com/Wan-Video/Wan2.2">link</a></li></ol>
+  <p class="note">The numbers on this page are <b>example values</b> to aid understanding. All videos were made in code by tools/make_videos.py; no footage of people or other works was used.</p>
+</section>
+<section id="tip">
+  <h2>Tips for educators</h2>
+  <h3>Session plans</h3><ol><li>30 minutes: do the step 3 multiplication yourself with a student's phone video.</li><li>60 minutes: all four steps plus two videos.</li><li>Assignment: film the same clip once with a changing light and once with a fixed scene, and compare file sizes.</li></ol>
+  <h3>Common misconceptions</h3>
+  <div class="scroll"><table class="t"><tr><th>Misconception</th><th>In reality</th></tr><tr><td>Raising resolution by 1.5× raises size by 1.5×</td><td>Width and height grow together, so it's 2.25×.</td></tr><tr><td>File size is the video's real size</td><td>Before compression it's usually tens to hundreds of times bigger.</td></tr><tr><td>Raising fps is always better</td><td>The numbers grow by that much, so the cost of generation and storage rises.</td></tr></table></div>
+  <h3>Check questions (click to expand the answers)</h3><details><summary>What is the original size of 832×480, 16 fps, 5 seconds?</summary><p style='margin:0'>832 × 480 × 3 × 16 × 5 = 95,846,400 bytes (about 96 MB).</p></details><details><summary>If one frame is shown for 50 ms, what is the fps?</summary><p style='margin:0'>1000 ÷ 50 = 20fps.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Knowledge index — look things up on this page</h2>
+  <p class="note">Divided into Concept, Method, Application, Analogy, and OpenQuestion.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Concept</span> RGB and brightness weights</li><li><span class="badge tag">Concept</span> fps and time per frame</li><li><span class="badge tag">Method</span> Computing original size</li><li><span class="badge tag">Method</span> Keyframes and storing differences</li><li><span class="badge tag">Application</span> Choosing resolution for the local test</li><li><span class="badge tag">Analogy</span> A diary that records only what changed</li><li><span class="badge tag">OpenQuestion</span> Can flicker be measured by file size?</li></ul>
+</section>
+<section id="export">
+  <h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+  <p>Download the concepts and references of this page in machine-readable formats.</p>
+  <p><button id="dl-json">Download JSON-LD</button> <button id="dl-bib">Download BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep01", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Video is numbers", "isPartOf": {"@type": "CreativeWorkSeries", "name": "A Machine That Sees Video, A Machine That Makes Video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "RGB and brightness weights", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "fps and time per frame", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Computing original size", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Keyframes and storing differences", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Choosing resolution for the local test", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "A diary that records only what changed", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Can flicker be measured by file size?", "additionalType": "OpenQuestion"}], "citation": ["ITU-R BT.601 — Color coding for standard-definition television", "ITU-T H.264 — Advanced video coding for generic audiovisual services", "Wan 2.2 public repository (fps and resolution settings)"]}, "bib": "@misc{ref1,\n  note = {ITU-R BT.601 — Color coding for standard-definition television},\n  url = {https://www.itu.int/rec/R-REC-BT.601}\n}\n@misc{ref2,\n  note = {ITU-T H.264 — Advanced video coding for generic audiovisual services},\n  url = {https://www.itu.int/rec/T-REC-H.264}\n}\n@misc{ref3,\n  note = {Wan 2.2 public repository (fps and resolution settings)},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_video_is_numbers__index", "nodes": [{"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/video-generation", "type": "Concept", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/video-generation", "type": "Topic", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/video-generation", "p": "lab:broader", "o": "lab:topic/video-generation", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/video-generation"},{"@id":"lab:concept/mean"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/video-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/video-generation"}],"skos:broader":[{"@id":"lab:topic/video-generation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/video-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Lesson 1 · Video is Numbers — The Machine That Sees Video, The Machine That Makes It", "number": "02", "series": "A machine that sees video, a machine that makes video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/turnaround", "lab:concept/multi-head", "lab:concept/video-generation", "lab:concept/mean"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/01_video_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>A Machine That Sees Video, A Machine That Makes Video · Episode 1 · v0.1 (2026-12-19) · Text · Ahn Sangsun (CEO, M-Robo Inc.)</p>
+  <p>Sources: ITU-R BT.601 (brightness weights), H.264/AVC (ITU-T H.264). Numbers are example values and can be recomputed with the scripts in tools/. Lab character art © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

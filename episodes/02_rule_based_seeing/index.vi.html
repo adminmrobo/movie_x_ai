@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 2 · Nhìn bằng quy tắc do con người đặt ra — Máy nhìn video, máy tạo video</title>
+<meta name="description" content="Chạy trực tiếp phép trừ khung, ngưỡng, trừ nền bằng trung vị và luồng quang học Lucas-Kanade, rồi xem bằng số giới hạn của quy tắc dễ vỡ trước thay đổi ánh sáng.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bài 2 · Nhìn bằng quy tắc do con người đặt ra">
+<meta property="og:description" content="Chạy trực tiếp phép trừ khung, ngưỡng, trừ nền bằng trung vị và luồng quang học Lucas-Kanade, rồi xem bằng số giới hạn của quy tắc dễ vỡ trước thay đổi ánh sáng.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep02.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bài 2 · Nhìn bằng quy tắc do con người đặt ra — Máy nhìn video, máy tạo video">
+<meta name="dc.title" content="Bài 2 · Nhìn bằng quy tắc do con người đặt ra — Máy nhìn video, máy tạo video">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy xem video, máy tạo video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy nhìn video, máy tạo video</a> · Bài 2 · <a href="../01_video_is_numbers/index.html">← Bài 1</a> · <a href="../03_learning_to_see/index.html">Bài 3 →</a></div>
+  <h1>Nhìn bằng quy tắc do người đặt ra</h1>
+  <p class="sub">Tìm pixel thay đổi, trừ nền, luồng quang học. Dùng chỉ quy tắc do con người đặt để tìm 'cái gì đã di chuyển đi đâu', và xem quy tắc sụp đổ thế nào khi ánh sáng thay đổi.</p>
+  <p class="by">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1 (2026-12-19) · Tài liệu tham khảo: Horn & Schunck (1981), Lucas & Kanade (1981), trừ nền bằng trung vị</p>
+  <p><span class="badge">Bài 2</span><span class="badge live">Bản nháp công khai</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep02.webp" alt="Sia đi trước máy quay cố định, màn hình chỉ thấy hình bóng trắng, còn nhà nghiên cứu Ruồi giấm chỉ mây ngoài cửa sổ (thay đổi ánh sáng) (ảnh bìa chibi, tạo bằng GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Dành cho người mới — tóm tắt ba dòng</h3>
+    <ol class="three"><li><b>Làm gì:</b> Chạy thử ba cách tìm chuyển động bằng quy tắc do con người đặt mà không cần học (phép trừ khung, trừ nền, luồng quang học).</li><li><b>Vì sao cần biết:</b> Phát hiện chuyển động của CCTV, nén video và tạo khung giữa (bài 5) đều bắt nguồn từ các quy tắc này.</li><li><b>Dùng để làm gì:</b> Đo độ lớn chuyển động của video tạo sinh, hoặc khi lấp khung giữa bằng tính toán.</li></ol>
+    <details><summary>Giải thích từ và viết tắt xuất hiện trong trang này</summary><p style="margin:0">Ngưỡng τ (tau, mức thay đổi được coi là chuyển động nếu vượt qua) · Trung vị (giá trị ở giữa khi xếp thứ tự) · Luồng quang học (mũi tên thể hiện từng pixel đã di chuyển đi đâu) · Iₓ (lượng độ sáng đổi khi đi ngang) · Iₜ (lượng độ sáng đổi theo thời gian)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Nhân vật</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><b>Tiến sĩ</b> giải thích. Mỗi bước mở bằng câu hỏi và đóng bằng diễn giải.</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Trợ lý Hạ"><b>Trợ lý Hạ</b> hỏi thay độc giả trong ô công thức. Nhân vật chính của video.</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><b>Nhà nghiên cứu ruồi giấm</b> nghi ngờ từ nguyên lý và đề xuất thí nghiệm.</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> vội kết luận từ kết quả và thường sai.</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Thực tập sinh Sia"><b>Thực tập sinh Sia</b> đọc số một cách điềm tĩnh.</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Thực tập sinh Moa"><b>Thực tập sinh Moa</b> chậm nhưng kiểm tra kết quả kỹ lưỡng.</div></div>
+</section>
+
+<section id="why">
+  <h2>Bài tập hôm nay</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Ở bài 1 chúng ta đã đếm 'khối thay đổi'. Hôm nay đi xa hơn một bước: dùng quy tắc để tìm cái gì đã di chuyển đến đâu.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Chỗ thay đổi chẳng phải là chỗ đã chuyển động sao? Đơn giản thôi mà.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Ánh sáng thay đổi thì cả màn hình đổi, vậy là toàn màn hình đã chuyển động à?</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Hôm nay em sẽ thử bằng đoạn em đi bộ.</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Mạch chính — thứ tự sẽ học hôm nay</h2>
+  <div class="box soft"><p style="margin:0">① Phân tách pixel thay đổi bằng ngưỡng → ② Tìm nền riêng rồi trừ đi → ③ Coi độ sáng không đổi, tìm 'đi đâu' bằng mũi tên (luồng quang học) → ④ Khi ánh sáng thay đổi thì cả ba quy tắc đều sụp đổ. Giới hạn ở bước ④ là lý do ở bài 3 ta học từ dữ liệu.</p></div>
+  <nav class="toc box soft" aria-label="Mục lục các bước"><b>Các bước hôm nay</b><ol><li><a href="#s1">Chỉ coi pixel thay đổi nhiều là chuyển động</a></li><li><a href="#s2">Tìm nền riêng rồi trừ đi thì vật thể còn lại nguyên khối</a></li><li><a href="#s3">Coi độ sáng không đổi, chỉ đổi vị trí thì biết được 'đi đâu'</a></li><li><a href="#s4">Chỉ cần ánh sáng đổi nhẹ là cả màn hình thành chuyển động</a></li></ol>
+  <a href="#chars">→ Thiết kế video hôm nay</a> · <a href="#code">→ Mã chạy</a> · <a href="#kg">→ Chỉ mục tri thức</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Phép trừ khung</span>
+  <h2>Chỉ coi pixel thay đổi nhiều là chuyển động</h2>
+  <p>Tiến sĩ hỏi: "Trong video Sia đi bộ, có thể tô trắng riêng chỗ chuyển động không?" Chỉ cần thêm một <b>ngưỡng</b> vào phép trừ ở bài 0.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Hình ảnh luôn có nhiễu nhỏ nên ngay cả chỗ đứng yên, hiệu cũng khác 0.</p><p><b>Chỗ dễ vướng khi làm thẳng:</b> Chỉ cần chênh lệch dù nhỏ cũng bị coi là chuyển động, nên cả màn hình nhấp nháy như đang chuyển động.</p><p><b>Nói đơn giản:</b> Chỉ coi là chuyển động khi chênh lệch vượt ngưỡng τ. Chọn τ lớn hơn nhiễu và nhỏ hơn chuyển động thật.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Ngưỡng được chọn thế nào?</p></div><p class="note" style="margin:0">Theo toán học trường học: bất đẳng thức</p><div class="eq">Chuyển động = |độ sáng hiện tại − độ sáng trước| > τ</div><table><tr><td>τ</td><td>Ngưỡng. Thay đổi vượt mức này thì là chuyển động.</td></tr><tr><td>Nhiễu</td><td>Rung của chỗ đứng yên. Ở đây khoảng ±10.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Chọn τ = 25. Pixel đầu Sia đi qua: 120 → 160, chênh 40 > 25 → <b>chuyển động</b>.</p><p>Pixel tường bị nhiễu rung: 200 → 210, chênh 10 < 25 → <b>đứng yên</b>.</p><p>Nhiễu rung ngược chiều (190 → 210) chênh 20. Nếu chọn τ nhỏ hơn 20 thì tường cũng bị coi là chuyển động.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Vậy τ phải lớn hơn hai lần biên độ rung của nhiễu.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> ở phòng yên tĩnh, tiếng thì thầm cũng nghe được, còn ở phòng ồn chỉ nghe được tiếng lớn trên một mức nhất định.</div><div><b>Trong công việc video</b> khi đánh giá 'chuyển động quá nhỏ' của video tạo sinh bằng số, người ta dùng tỉ lệ pixel vượt ngưỡng.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu đặt τ rất thấp thì sao?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Bắt được cả chuyển động nhỏ thì chắc chính xác hơn chứ.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Nhiễu cũng bị bắt hết. Thử hạ ngưỡng xem nền trắng ra sao.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Với nhiễu 6, hạ τ xuống 10 thì hơn 20% nền bị coi là chuyển động đấy ạ.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Thử nghiệm — ngưỡng và nhiễu</h4><canvas id="c1" width="640" height="200"></canvas><div class="ctl"><label>Ngưỡng τ <input type="range" id="th1" min="2" max="80" step="1" value="25"><output for="th1"></output></label><label>Mức nhiễu <input type="range" id="nz1" min="0" max="20" step="1" value="6"><output for="nz1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Trái: khung trước. Giữa: khung hiện tại (hình tròn chuyển sang phải). Phải: pixel bị coi là chuyển động (màu trắng).</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Nếu τ quá thấp thì nhiễu bị coi là chuyển động, còn quá cao thì bỏ sót chuyển động thật.</li><li>Và những chỗ màu đồng đều như giữa hình tròn, dù có chuyển động thì chênh lệch cũng không có, nên chỉ bắt được mép.</li><li>Vì vậy để biết 'cái gì đã di chuyển' một cách trọn vẹn, cần tìm nền riêng (bước 2).</li></ol>
+  
+  
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> Giả định nhiễu trải đều trên mọi cảnh. Chỗ tối nhiễu lớn hơn, nên một τ duy nhất khó xử lý toàn màn hình.</p>
+  <div class="quiz" data-ok="차이 25는 30보다 작으므로 정지로 봅니다." data-hint="차이를 구해 τ와 비교합니다."><div class="qq">Câu hỏi kiểm tra — Với τ = 30, pixel đổi độ sáng từ 90 → 115 là gì?</div><div class="opts"><button data-ok="0">Chuyển động</button><button data-ok="1">Đứng</button><button data-ok="0">Không xác định</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Trừ nền</span>
+  <h2>Tìm nền riêng rồi trừ đi thì vật thể còn lại nguyên khối</h2>
+  <p>Lần này giả sử máy quay cố định. Nếu biết <b>nền</b> lúc không có người đi qua, trừ nền khỏi cảnh hiện tại sẽ được nguyên hình người.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Bước 1 chỉ bắt được mép vật thể so với khung trước.</p><p><b>Chỗ dễ vướng khi làm thẳng:</b> Nếu lấy nền là một cảnh duy nhất thì người đi qua tình cờ lúc đó cũng bị lẫn vào nền.</p><p><b>Nói đơn giản:</b> Lấy giá trị giữa (trung vị) của độ sáng cùng một vị trí qua nhiều cảnh làm nền. Vật thể đi qua thoáng qua không đổi được giá trị giữa.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Anh không nói đến trung bình, sao lại là giá trị ở giữa?</p></div><p class="note" style="margin:0">Nhìn theo toán học ở trường: trung bình và trung vị</p><div class="eq">Nền = trung vị của N độ sáng cùng một vị trí</div><table><tr><td>Trung vị</td><td>Giá trị ở giữa khi xếp hàng. 9 số thì là số thứ năm.</td></tr><tr><td>Trung bình</td><td>Cộng tất cả rồi chia cho số lượng.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>9 pixel tường: [100, 101, 99, 100, 230, 231, 100, 98, 102]. Ở khung thứ 5 và 6, Sia đi qua (230, 231).</p><p>Trung bình: tổng 1161 ÷ 9 = <b>129</b>. Vì Sia mà nó sáng lên 29.</p><p>Trung vị: xếp hàng được 98, 99, 100, 100, <b>100</b>, 101, 102, 230, 231 → giá trị ở giữa là <b>100</b>. Đúng độ sáng thật của tường.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Dù có hai giá trị nhảy vọt, giá trị ở giữa vẫn không hề xê dịch!</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> chiều cao trung bình của cả lớp sẽ tăng chỉ vì có một cầu thủ bóng rổ, nhưng chiều cao của học sinh ở giữa hầu như không đổi.</div><div><b>Trong làm video</b> tính năng xóa người đi ngang qua trong biên tập video, chỉ giữ lại quãng đường trống, chính là nền trung vị này.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu Sia đứng yên ở cùng một chỗ trong 5 trên 9 khung thì sao?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Trung vị vững chắc, nên vẫn ra bức tường thôi.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Nếu quá một nửa thì giá trị ở giữa sẽ đổi. Tăng số khung đã đi qua lên xem.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Từ khung thứ 5, trung vị đổi thành độ sáng của tôi. Tôi thành nền mất rồi.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Thí nghiệm — nền trung bình và nền trung vị</h4><canvas id="c2" width="640" height="210"></canvas><div class="ctl"><label>Số khung Sia đứng yên <input type="range" id="ob2" min="0" max="9" step="1" value="2" data-unit="장"><output for="ob2"></output></label></div><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">9 pixel tường cùng vị trí. Thanh xám là tường (khoảng 100), thanh hồng là Sia (khoảng 230).</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Nếu vật chỉ có trong dưới một nửa cảnh thì trung vị vẫn giữ được nền.</li><li>Trung bình thì chỉ cần vật đi qua một khung cũng bị kéo theo.</li><li>Nhưng vật đứng lâu hoặc ánh sáng đổi dần thì trung vị cũng không ngăn được.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_detect.mp4" poster="../../video/ep02_detect.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Bên trái cảnh gốc, giữa là hiệu khung (bước 1), bên phải là trừ nền (bước 2). Giữa chừng ánh sáng sáng lên một chút.</div></div></div>
+  
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> nếu máy quay di chuyển thì chính nền thay đổi từng cảnh và không dùng trực tiếp phương pháp này được.</p>
+  <div class="quiz" data-ok="줄 세우면 49, 50, 51, 52, 200 → 가운데 51입니다." data-hint="크기순으로 줄 세웁니다."><div class="qq">Quiz kiểm tra — trung vị của [50, 52, 200, 51, 49] là bao nhiêu?</div><div class="opts"><button data-ok="0">50</button><button data-ok="1">51</button><button data-ok="0">80.4</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Luồng quang học</span>
+  <h2>Độ sáng giữ nguyên, chỉ vị trí dịch chuyển, nên ta có được 'đi đâu'</h2>
+  <p>Nhà nghiên cứu Ruồi giấm hỏi: "Biết là có di chuyển rồi, nhưng sang phải bao nhiêu pixel?" Phương pháp tìm câu trả lời là <b>luồng quang học</b>. Ghi lại hướng và khoảng cách di chuyển bằng mũi tên cho từng pixel.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Bước 1·2 chỉ cho biết 'có di chuyển/không'. Muốn tạo khung trung gian thì cần 'bao nhiêu, đi đâu'.</p><p><b>Chỗ bị kẹt nếu làm thẳng:</b> Nếu ghép từng điểm cùng màu một cách riêng lẻ, ở vùng có nhiều màu giống nhau dễ ghép nhầm.</p><p><b>Nói đơn giản:</b> giả định rằng dù vật có di chuyển, độ sáng của điểm đó vẫn không đổi. Khi đó có thể tính quãng đường di chuyển từ độ nghiêng độ sáng theo phương ngang và mức thay đổi theo thời gian.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Hai độ sáng mà ra được khoảng cách thế nào?</p></div><p class="note" style="margin:0">Nhìn theo toán học ở trường: phương trình bậc nhất</p><div class="eq">Iₓ × u + Iₜ = 0  →  u = −Iₜ ÷ Iₓ</div><table><tr><td>Iₓ</td><td>Lượng độ sáng thay đổi khi sang phải 1 pixel.</td></tr><tr><td>Iₜ</td><td>Lượng độ sáng thay đổi ở cùng vị trí sau một khung.</td></tr><tr><td>u</td><td>Quãng đường sang phải (pixel).</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Độ sáng giảm 10 mỗi pixel khi đi sang phải (Iₓ = −10). Độ nghiêng giữ nguyên, chỉ vị trí dịch đi.</p><p>Sau một khung, cùng vị trí sáng thêm 20 (Iₜ = +20). Nghĩa là phần sáng hơn (bên trái) đã đến chỗ này.</p><p>u = −Iₜ ÷ Iₓ = −20 ÷ (−10) = <b>2 pixel</b>. Độ nghiêng đã dịch sang phải 2 pixel.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Độ nghiêng càng dốc thì cùng một chuyển động Iₜ càng lớn.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> trong phòng tối, nhìn mép ánh đèn pin đã dịch trên tường bao nhiêu là biết tay đã di chuyển bao nhiêu.</div><div><b>Trong làm video</b> việc tạo khung trung gian ở bài 5 (như RIFE) vẽ lại bằng cách dịch pixel theo luồng quang học.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Thật sự di chuyển 6 pixel thì phép tính này có đúng không?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Có công thức rồi thì bao nhiêu pixel cũng đúng chứ.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Công thức này được xây dựng với giả định là 'di chuyển ít'. Tăng quãng đường lên xem.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Modo</b>Với độ rộng dốc 4 pixel thì 1 pixel gần đúng, nhưng 6 pixel thì phép tính ra nhỏ hơn thực tế.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Thí nghiệm — dịch độ dốc độ sáng và tính khoảng cách</h4><canvas id="c3" width="640" height="220"></canvas><div class="ctl"><label>Quãng đường di chuyển thực tế <input type="range" id="sh3" min="0" max="10" step="0.5" value="2" data-unit="픽셀"><output for="sh3"></output></label><label>Độ rộng dốc <input type="range" id="ew3" min="1" max="10" step="0.5" value="4" data-unit="픽셀"><output for="ew3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Màu xám là khung trước, xanh lam là độ sáng khung hiện tại. u được tính bằng mọi điểm trong cửa sổ (Lucas-Kanade, bản 1 chiều).</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Khi chuyển động nhỏ hơn độ rộng dốc, phép tính gần đúng với thực tế.</li><li>Khi chuyển động lớn, giả định 'di chuyển ít' sẽ sai. Vì vậy công cụ thực tế thu nhỏ hình để giảm chuyển động lớn trước khi tính.</li><li>Ở vùng màu đều (Iₓ = 0) thì không tính được. Chuyển động trên tường trắng không hiện ra.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_flow.mp4" poster="../../video/ep02_flow.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Vẽ luồng quang học (mũi tên cam) trên họa tiết xoay chậm. Ở giữa gần như không động, ngoài rìa mũi tên dài hơn.</div></div></div>
+  
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> giả định độ sáng không đổi sẽ hỏng khi ánh sáng thay đổi hoặc bóng đi qua (bước 4). Trong hai chiều thực tế cần giải đồng thời cả Iᵧ.</p>
+  <div class="quiz" data-ok="u = −15 ÷ (−5) = 3픽셀입니다." data-hint="u = −Iₜ ÷ Iₓ."><div class="qq">Quiz kiểm tra — nếu Iₓ = −5, Iₜ = +15 thì u bằng bao nhiêu?</div><div class="opts"><button data-ok="0">−3 pixel</button><button data-ok="1">3 pixel</button><button data-ok="0">75 pixel</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Giới hạn của quy tắc</span>
+  <h2>Chỉ cần ánh sáng đổi một chút là cả khung hình thành chuyển động</h2>
+  <p>Modo lo lắng nói: "Mây bay qua làm phòng sáng lên một chút, mà cả khung hình hiện trắng xóa." Vì cả ba quy tắc đều coi 'chênh lệch độ sáng = chuyển động'.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> trong video thực tế, ánh sáng, bóng và máy rung xuất hiện liên tục.</p><p><b>Chỗ bị kẹt nếu làm thẳng:</b> tăng τ thì tránh được thay đổi ánh sáng nhưng cũng bỏ sót chuyển động thật.</p><p><b>Nói đơn giản:</b> thay vì người thêm quy tắc cho từng trường hợp, cho máy xem nhiều ví dụ và tự học 'cái gì là chuyển động' (bài 3).</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Ánh sáng sáng lên bao nhiêu % thì cả nền thành chuyển động?</p></div><p class="note" style="margin:0">Nhìn theo toán học ở trường: tỉ lệ và bất đẳng thức</p><div class="eq">Chênh lệch nền = độ sáng nền × tỉ lệ sáng thêm  >  τ ?</div><table><tr><td>Độ sáng nền</td><td>Ở đây là 200.</td></tr><tr><td>τ</td><td>Giống bước 1 là 25.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Sáng thêm 12%: 200 × 0.12 = 24 < 25 → 겨우 정지로 남습니다.</p><p>Sáng thêm 15%: 200 × 0.15 = <b>30 > 25</b> → cả nền bị nhận là chuyển động.</p><p>Để giữ τ = 25 thì nơi có độ sáng 200 không được sáng thêm quá 12.5%. 25 ÷ 200 = 0.125.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Nền càng sáng thì càng dễ bị ánh sáng ảnh hưởng.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống như bật đèn phòng thì đèn cảm biến chuyển động cũng bật theo.</div><div><b>Trong làm video</b> 'nhấp nháy' trong video tạo ra là ánh sáng rung lên từng cảnh. Kiểm tra chuyển động dựa trên quy tắc sẽ cho cả khung hình là chuyển động.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Tăng τ lên 40 thì có giải quyết được không?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Vậy ánh sáng không bị bắt nữa là xong chứ gì.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Chuyển động thật có chênh lệch nhỏ hơn 40 cũng sẽ biến mất. Cùng xem cả hai nhé.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Với τ 40 thì chịu được sáng thêm 20%, nhưng đầu của Sia ở bước 1 (chênh 40) cũng nằm sát ngưỡng.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Thí nghiệm — thay đổi ánh sáng và ngưỡng</h4><canvas id="c4" width="640" height="170"></canvas><div class="ctl"><label>Thay đổi ánh sáng <input type="range" id="li4" min="0" max="30" step="1" value="12" data-unit="%"><output for="li4"></output></label><label>Ngưỡng τ <input type="range" id="ta4" min="5" max="60" step="1" value="25"><output for="ta4"></output></label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Xem cùng lúc ba nền có độ sáng khác nhau (80, 140, 200) và vật chuyển động (chênh 40).</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Nơi càng sáng thì cùng tỉ lệ thay đổi ánh sáng càng tạo chênh lệch lớn.</li><li>Dù chọn τ nào thì rất khó đồng thời 'bỏ qua ánh sáng, bắt chuyển động' ở mọi nơi.</li><li>Để vượt giới hạn này, ở bài 3 ta học 'hình dáng giống chuyển động' từ dữ liệu ví dụ.</li></ol>
+  
+  <div class="ai-judge"><h4>Kết quả AI, dùng luôn được không? — Điểm chuyển động của video tạo ra</h4><p>Đo 'độ lớn chuyển động' của video tạo ra bằng chênh lệch khung thì thấy rất cao. Có thể kết luận là động tác lớn không?</p><details><summary>Xem đáp án</summary><p style="margin:0">Chưa đâu. Khi cả cảnh nhấp nháy hoặc ánh sáng rung lên, chênh lệch khung cũng tăng. Hãy xem thêm chênh lệch ở mép khung hình (nền); nếu nền cũng lớn thì nghi ngờ nhấp nháy trước.</p></details></div>
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> máy quay thật có chức năng tự cân bằng độ sáng (bù phơi sáng) nên thay đổi ánh sáng còn phức tạp hơn.</p>
+  <div class="quiz" data-ok="100 × 0.25 = 25이므로 25%를 넘으면 잡힙니다." data-hint="τ ÷ 배경 밝기."><div class="qq">Quiz kiểm tra — với độ sáng nền 100, τ = 25, thay đổi ánh sáng bao nhiêu thì nền bắt đầu bị nhận là chuyển động?</div><div class="opts"><button data-ok="0">Trên 12.5%</button><button data-ok="1">Trên 25%</button><button data-ok="0">Trên 50%</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Thiết kế video hôm nay — Hạ, Sia, Moa</h2>
+  <p>Hôm nay chốt <b>mức độ chuyển động</b> của động tác ba người. Dù đều là 'vẫy tay' nhưng Haru vẫy to, Moa vẫy nhỏ, nên ghi lại mục tiêu theo tỉ lệ pixel vượt ngưỡng (τ = 25).</p>
+<div class="scroll"><table class="t"><tr><th>Nhân vật</th><th>Mục tiêu tỉ lệ pixel chuyển động (ví dụ)</th><th>Nghĩa</th></tr>
+<tr><td>Haru</td><td>12~18%</td><td>Vẫy tay to, cả người cũng lắc</td></tr>
+<tr><td>Sia</td><td>6~10%</td><td>Chỉ đúng mức cần thiết</td></tr>
+<tr><td>Moa</td><td>3~6%</td><td>Nhỏ và mềm mại</td></tr></table></div>
+<p class="note">Video tạo ở bài 8 sẽ được kiểm tra theo mức này. Nếu tỉ lệ chuyển động ở mép khung vượt 2% thì nghi ngờ nhấp nháy trước (bước 4). Ghi chép: characters/motion_design.json.</p>
+</section>
+<section id="code">
+  <h2>Mã chạy — tự chạy trang này</h2>
+  <p>Đây là phần cốt lõi chạy ba quy tắc (chênh lệch khung, trừ nền, luồng quang học) bằng OpenCV.</p>
+  <pre><code>g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+move1 = cv2.absdiff(g, prev) &gt; 25                 # Bước 1: chênh lệch khung &gt; τ
+bg = np.median(frames, axis=0)                    # Bước 2: nền trung vị
+move2 = cv2.absdiff(g, bg.astype(np.uint8)) &gt; 25
+flow = cv2.calcOpticalFlowFarneback(prev, g, None,
+          0.5, 3, 15, 3, 5, 1.2, 0)               # Bước 3: luồng quang học (dx, dy)</code></pre>
+  <p class="note">Mã đầy đủ: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Sổ tay Colab đang chuẩn bị (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Giải thích thuật ngữ</h2>
+  <div class="scroll"><table class="t"><tr><th>Từ</th><th>Nghĩa</th></tr><tr><td><b>Ngưỡng τ</b></td><td>Tiêu chí: thay đổi vượt mức này thì coi là chuyển động.</td></tr><tr><td><b>Trung vị</b></td><td>Giá trị ở giữa khi xếp hàng. Ít bị lay bởi giá trị nhảy vọt.</td></tr><tr><td><b>Trừ nền</b></td><td>Phương pháp lấy cảnh khi không có vật rồi trừ khỏi cảnh hiện tại.</td></tr><tr><td><b>Luồng quang học</b></td><td>Bộ mũi tên thể hiện hướng và khoảng cách di chuyển của từng pixel.</td></tr><tr><td><b>Giả định độ sáng giữ nguyên</b></td><td>Điểm xuất phát của luồng quang học: dù vật di chuyển thì độ sáng của điểm đó không đổi.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Tập hợp ví dụ — và chỗ ví dụ sai</h2>
+  <div class="scroll"><table class="t"><tr><th>Phép ví</th><th>Chỗ sai ở đây</th></tr><tr><td>Đèn cảm biến chuyển động</td><td>Cảm biến thật còn nhìn nhiệt (hồng ngoại) nên ít bị đánh lừa bởi thay đổi ánh sáng hơn.</td></tr><tr><td>Đèn pin bám theo mép</td><td>Trên tường đều không có mép thì không có gì để bám theo.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Tổng kết — sang chương sau</h2>
+  <div class="scroll"><table class="t"><tr><th>Bước</th><th>Một dòng</th><th>Công thức·quy tắc</th></tr><tr><td>1</td><td>Chỉ pixel thay đổi nhiều mới là chuyển động</td><td>|Iₜ − Iₜ₋₁| > τ</td></tr><tr><td>2</td><td>Trừ nền trung vị</td><td>Nền = trung vị</td></tr><tr><td>3</td><td>Giả định độ sáng giữ nguyên để tính khoảng cách</td><td>u = −Iₜ ÷ Iₓ</td></tr><tr><td>4</td><td>Sụp đổ trước thay đổi ánh sáng</td><td>Độ sáng nền × tỉ lệ > τ</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Thay vì tiếp tục thêm quy tắc, ta cho xem thật nhiều ví dụ để máy tự tìm 'hình dạng giống chuyển động'.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Cuối cùng cũng là mạng nơ-ron rồi!</p></div>
+</div>
+  <p><a href="../03_learning_to_see/index.html">Bài 3 · Nhìn bằng dữ liệu →</a></p>
+</section>
+<section id="refs">
+  <h2>Giới thiệu tác giả và tài liệu tham chiếu</h2>
+  <p>Ahn Sangsun — Tiến sĩ kinh tế học, Giám đốc điều hành M-Robo. Viết bài báo về trí tuệ nhân tạo và giảng dạy ở cao học. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a></p>
+  <ol><li>Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.</li><li>Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.</li><li>Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.</li><li>motion_ai_series 5-1 CCTV vứt rác — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html">Liên kết</a></li></ol>
+  <p class="note">Các con số trên trang này là <b>giá trị ví dụ</b> để giúp hiểu. Tất cả video đều do tools/make_videos.py tạo bằng mã, không dùng video của người hay tác phẩm khác.</p>
+</section>
+<section id="tip">
+  <h2>Gợi ý cho người giảng dạy</h2>
+  <h3>Kế hoạch</h3><ol><li>30 phút: bước 1·2 và một video.</li><li>60 phút: cả bốn bước. Dùng hộp phán đoán ở bước 4 làm chủ đề thảo luận.</li><li>Bài tập: so sánh tỉ lệ chênh lệch khung của video quay gần cửa sổ và video trong nhà.</li></ol>
+  <h3>Hiểu lầm thường gặp</h3>
+  <div class="scroll"><table class="t"><tr><th>Hiểu lầm</th><th>Thực tế là</th></tr><tr><td>Nơi thay đổi chính là nơi chuyển động</td><td>Ánh sáng, bóng và nhiễu cũng tạo ra chỗ thay đổi.</td></tr><tr><td>Nền trung bình là đủ</td><td>Bị kéo theo vật đi qua thoáng qua. Trung vị vững chắc hơn.</td></tr><tr><td>Luồng quang học bắt được cả chuyển động lớn</td><td>Vì giả định chuyển động nhỏ, chuyển động lớn phải xử lý riêng bằng cách thu nhỏ hình.</td></tr></table></div>
+  <h3>Bài tập kiểm tra (nhấn để mở lời giải)</h3><details><summary>Trung bình và trung vị của [10, 12, 11, 250, 9, 10, 11] là bao nhiêu?</summary><p style='margin:0'>Tổng 313 ÷ 7 ≈ 44.7; trung vị sau khi xếp hàng 9, 10, 10, 11, 11, 12, 250 là số ở giữa: 11.</p></details><details><summary>Iₓ = 8, Iₜ = −24 thì u bằng bao nhiêu?</summary><p style='margin:0'>u = −(−24) ÷ 8 = 3 pixel.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+  <p class="note">Chia thành Khái niệm (Concept) · Phương pháp (Method) · Ứng dụng (Application) · Ví dụ (Analogy) · Câu hỏi mở (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> Chênh lệch khung và ngưỡng</li><li><span class="badge tag">Method</span> Trừ nền trung vị</li><li><span class="badge tag">Method</span> Luồng quang học Lucas-Kanade</li><li><span class="badge tag">Concept</span> Giả định độ sáng giữ nguyên</li><li><span class="badge tag">Application</span> Kiểm tra nhấp nháy của video sinh ra</li><li><span class="badge tag">Analogy</span> Đèn cảm biến chuyển động</li><li><span class="badge tag">OpenQuestion</span> Làm sao tách thay đổi ánh sáng khỏi chuyển động?</li></ul>
+</section>
+<section id="export">
+  <h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+  <p>Tải về khái niệm và tài liệu tham khảo của trang này ở dạng máy đọc được.</p>
+  <p><button id="dl-json">Tải JSON-LD</button> <button id="dl-bib">Tải BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep02", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Nhìn bằng quy tắc do người đặt ra", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Máy nhìn video, máy tạo video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Chênh lệch khung và ngưỡng", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Trừ nền trung vị", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Luồng quang học Lucas-Kanade", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Giả định độ sáng giữ nguyên", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Kiểm tra nhấp nháy của video sinh ra", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Đèn cảm biến chuyển động", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Làm sao tách thay đổi ánh sáng khỏi chuyển động?", "additionalType": "OpenQuestion"}], "citation": ["Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.", "Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.", "Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.", "motion_ai_series 5-1 CCTV vứt rác"]}, "bib": "@misc{ref1,\n  note = {Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.}\n}\n@misc{ref2,\n  note = {Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.}\n}\n@misc{ref3,\n  note = {Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.}\n}\n@misc{ref4,\n  note = {motion_ai_series 5-1 CCTV vứt rác},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_seeing__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Nhiễu"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#o4", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#p2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#o4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/multi-head"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p2","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#o4","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bài 2 · Nhìn bằng quy tắc do con người đặt ra — Máy nhìn video, máy tạo video", "number": "03", "series": "Máy xem video, máy tạo video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/mean", "lab:concept/turnaround", "lab:concept/vector-2d", "lab:concept/multi-head"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/02_rule_based_seeing/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Máy nhìn video, máy tạo video · Bài 2 · v0.1 (2026-12-19) · Bài viết · Ahn Sangsun (Giám đốc M-Robo)</p>
+  <p>Nguồn: Horn & Schunck (1981), Lucas & Kanade (1981), trừ nền (lọc trung vị). Các số là ví dụ và có thể tính lại bằng script trong tools/. Hình nhân vật lab © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

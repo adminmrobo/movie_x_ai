@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chương 6 · Di chuyển theo quy tắc — Máy xem video, máy tạo video</title>
+<meta name="description" content="Trực tiếp di chuyển khung chính (keyframe) tweening, đường cong easing và động học thuận (góc khớp → vị trí đầu ngón tay), rồi định tính cách chuyển động của ba nhân vật bằng giá trị easing.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 6 · Di chuyển theo quy tắc">
+<meta property="og:description" content="Trực tiếp di chuyển khung chính (keyframe) tweening, đường cong easing và động học thuận (góc khớp → vị trí đầu ngón tay), rồi định tính cách chuyển động của ba nhân vật bằng giá trị easing.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep06.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 6 · Di chuyển theo quy tắc — Máy xem video, máy tạo video">
+<meta name="dc.title" content="Chương 6 · Di chuyển theo quy tắc — Máy xem video, máy tạo video">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy xem video, máy tạo video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy xem video, máy tạo video</a> · Chương 6 · <a href="../05_noise_inbetween/index.html">← Chương 5</a> · <a href="../07_neural_motion/index.html">Chương 7 →</a></div>
+  <h1>Di chuyển theo quy tắc</h1>
+  <p class="sub">Hai khung chính và quy tắc lấp khoảng giữa, easing tăng rồi giảm tốc, khung xương xác định đầu ngón tay bằng góc khớp. Chỉ bằng quy tắc do người định, Haru, Sia và Moa có tính cách chuyển động khác nhau.</p>
+  <p class="by">Viết bởi · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1(2026-12-19) · Tài liệu tham khảo: Lasseter (1987) các nguyên lý hoạt hình, Penner (2002) hàm easing, Động học thuận (Forward Kinematics)</p>
+  <p><span class="badge">Chương 6</span><span class="badge live">Bản nháp công khai</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep06.webp" alt="Haru (nhảy nhót), Sia (đi thẳng) và Moa (đi chậm) bước trên ba đường thẳng với nhịp khác nhau, phía sau là hình người khớp xương (ảnh bìa chibi, tạo bằng GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Dành cho người mới — tóm tắt ba dòng</h3>
+    <ol class="three"><li><b>Nội dung:</b> Bước đầu tiên của việc tạo ra chuyển động — không dùng mạng nơ-ron, chỉ dùng quy tắc do người định (khung chính, easing, khung xương) để làm nhân vật chuyển động.</li><li><b>Vì sao cần biết:</b> Hoạt hình theo quy tắc chính xác và nhẹ nhưng tốn nhiều công sức. Chính sự vất vả đó đưa chúng ta sang mạng nơ-ron ở Chương 7 và 8.</li><li><b>Dùng ở đâu:</b> Khi viết prompt cho video sinh ra như "quay đầu chậm" hay "nảy nhót", bạn biết câu đó tương ứng với đường cong nào.</li></ol>
+    <details><summary>Giải thích từ và viết tắt xuất hiện trong trang này</summary><p style="margin:0">Khung chính (keyframe, khung cảnh quan trọng) · Tweening (tính toán để lấp các khung chính) · Easing (đường cong tốc độ tăng rồi giảm) · Động học thuận (tính vị trí đầu ngón tay từ góc khớp) · Overshoot (vượt qua đích rồi quay lại)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Nhân vật</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><b>Tiến sĩ</b> giải thích. Mỗi bước mở bằng câu hỏi và đóng bằng diễn giải.</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Trợ lý Hạ"><b>Trợ lý Hạ</b> hỏi thay độc giả trong ô công thức. Nhân vật chính của video.</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><b>Nhà nghiên cứu ruồi giấm</b> nghi ngờ từ nguyên lý và đề xuất thí nghiệm.</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> vội kết luận từ kết quả và thường sai.</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Thực tập sinh Sia"><b>Thực tập sinh Sia</b> đọc số một cách điềm tĩnh.</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Thực tập sinh Moa"><b>Thực tập sinh Moa</b> chậm nhưng kiểm tra kết quả kỹ lưỡng.</div></div>
+</section>
+
+<section id="why">
+  <h2>Bài tập hôm nay</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Giờ đến lúc tạo ra. Ta bắt đầu từ cách cổ điển nhất — hoạt hình theo quy tắc, nơi người định "từ đây đến kia trong bao nhiêu giây".</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Chỉ cần điểm đầu và điểm cuối, khoảng giữa cứ đi đều tốc độ là xong, đúng không?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Tốc độ đều trông như máy móc. Người ta khi xuất phát thì chậm, khi tới đích cũng chậm lại.</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Hôm nay ba đứa mình đi cùng một đường nhưng mỗi người một kiểu nhé!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Mạch chính — thứ tự sẽ học hôm nay</h2>
+  <div class="box soft"><p style="margin:0">① Lấp khoảng giữa hai khung chính với tốc độ đều (tweening) → ② Đổi thành tăng rồi giảm tốc (easing) → ③ Xác định đầu tay chân bằng góc khớp (khung xương) → ④ Cho ba nhân vật tính cách chuyển động khác nhau. Bước ④ tốn công nhất, và nó dẫn tới mạng nơ-ron ở Chương 7.</p></div>
+  <nav class="toc box soft" aria-label="Mục lục các bước"><b>Các bước hôm nay</b><ol><li><a href="#s1">Chỉ cần định hai cảnh, phần giữa được tính toán tự động</a></li><li><a href="#s2">Chậm lúc xuất phát và tới đích, chuyển động trông sống động</a></li><li><a href="#s3">Hai góc khớp xác định vị trí đầu ngón tay</a></li><li><a href="#s4">Cùng một đường, ba người đi mỗi kiểu</a></li></ol>
+  <a href="#chars">→ Thiết kế video hôm nay</a> · <a href="#code">→ Mã chạy</a> · <a href="#kg">→ Chỉ mục tri thức</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Khung chính</span>
+  <h2>Chỉ cần định hai cảnh, phần giữa được tính toán tự động</h2>
+  <p>Tiến sĩ nói: "Haru đi từ 40 đến 400 trong 1,2 giây." Chỉ cần định hai <b>khung chính</b> — điểm đầu và điểm cuối, phần giữa để máy tính.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Với 24fps và 1,2 giây, có 29 khung hình. Vẽ tay từng khung thì rất lâu.</p><p><b>Chỗ hay vướng:</b> Nếu chỉ vẽ các khoảnh khắc quan trọng mà bỏ trống phần giữa, video sẽ bị giật.</p><p><b>Nói đơn giản:</b> Đổi thời điểm t thành tỉ lệ 0–1, rồi lấp khoảng giữa điểm đầu và điểm cuối theo tỉ lệ đó (giống phép "di chuyển" ở Chương 5).</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Vị trí của cảnh giữa tính thế nào?</p></div><p class="note" style="margin:0">Theo toán lớp học: hàm bậc nhất</p><div class="eq">vị trí(t) = đầu + (cuối − đầu) × (t ÷ thời gian)</div><table><tr><td>t</td><td>Thời gian đã trôi qua (giây).</td></tr><tr><td>t ÷ thời gian</td><td>tỉ lệ từ 0 đến 1.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>đầu 40, cuối 400, thời gian 1,2 giây.</p><p>t = 0,3 giây: tỉ lệ 0,3 ÷ 1,2 = 0,25 → 40 + 360 × 0,25 = <b>130</b>.</p><p>Với 24fps, số khung là 1,2 × 24 = 28,8 → tới khung cuối là <b>29 khung</b>. Trong đó người chỉ định 2 khung.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chỉ cần định 2 trong 29 khung thôi, nhẹ nhàng hơn nhiều.</p></div></div></div>
+  <div class="daily"><div><b>Ví dụ đời thường:</b> Giống như chỉ cần biết điểm xuất phát và điểm đến, bản đồ dẫn đường sẽ tự vẽ đường giữa.</div><div><b>Trong làm video:</b> Tính năng keyframe của phần mềm hoạt hình (như Blender), và tính năng "khung đầu – khung cuối" của Veo, Flow đều theo ý tưởng này.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu rút thời gian xuống 0,6 giây, khoảng cách giữa các cảnh sẽ thay đổi thế nào?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Cùng quãng đường mà đi trong nửa thời gian thì khoảng cách gấp đôi, đúng không?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Chắc vậy. Nhưng kiểm tra cả số khung hình nữa đi.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Haru"><p><b>Haru</b>0,6 giây thì có 15 khung, khoảng cách giữa các cảnh tăng từ 12,5 lên 25 — gấp đôi. Nên trông nhanh hơn đúng như vậy.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Thử nghiệm — Lấp đầy bằng hai khung chính</h4><canvas id="c1" width="640" height="150"></canvas><div class="ctl"><label>Thời gian <input type="range" id="du1" min="0.4" max="3" step="0.1" value="1.2" data-unit="초"><output for="du1"></output></label><label>fps <select id="fp1"><option>12</option><option selected>24</option></select></label><label>Thời điểm t <input type="range" id="tt1" min="0" max="1" step="0.01" value="0.25"><output for="tt1"></output>(tỉ lệ)</label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Ô vuông màu cam là khung chính (cảnh do người định), chấm xám là cảnh tính toán ra.</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Khoảng cách giữa các cảnh đều nhau, nên lúc xuất phát và tới đích trông cứng nhắc.</li><li>Thời gian càng ngắn thì khoảng cách giữa các cảnh càng lớn, nên trông nhanh hơn.</li><li>Thu hẹp khoảng cách ở đầu và cuối là việc của easing ở bước tiếp theo.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Lưu ý:</b> Chuyển động thực tế không chỉ là một vị trí, mà nhiều góc của tay chân cùng thay đổi (Bước 3).</p>
+  <div class="quiz" data-ok="비율 0.5 ÷ 2 = 0.25, 200 × 0.25 = 50입니다." data-hint="먼저 비율을 구합니다."><div class="qq">Câu hỏi nhanh — Đầu 0, cuối 200, thời gian 2 giây: vị trí tại t = 0,5 giây là bao nhiêu?</div><div class="opts"><button data-ok="0">25</button><button data-ok="1">50</button><button data-ok="0">100</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Easing</span>
+  <h2>Chậm lúc xuất phát và tới đích, chuyển động trông sống động</h2>
+  <p>Đúng như nhận xét của Nhà nghiên cứu Ruồi giấm, người ta xuất phát chậm, tăng tốc rồi lại chậm dần khi dừng. Chỉ cần cho một <b>đường cong</b> tác động lên tỉ lệ thời gian. Đường cong này gọi là easing.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Tốc độ đều trông như robot.</p><p><b>Chỗ hay vướng:</b> Nếu chỉnh vị trí từng cảnh bằng tay thì khó tạo ra đường cong mượt.</p><p><b>Nói đơn giản:</b> Chọn một đường cong biến tỉ lệ thời gian 0–1 thành tỉ lệ tiến độ 0–1. Chỉ hình dạng đường cong đã thay đổi tính cách chuyển động.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Thế nào là tác động đường cong?</p></div><p class="note" style="margin:0">Theo toán lớp học: hàm bậc ba</p><div class="eq">tiến độ = 4t³ (t < 0.5일 때),  1 − (−2t + 2)³ ÷ 2 (t ≥ 0.5일 때)</div><table><tr><td>t</td><td>tỉ lệ thời gian (0–1).</td></tr><tr><td>tiến độ</td><td>tỉ lệ quãng đường đã đi (0–1).</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Nếu tốc độ đều thì tại t = 0,25 tiến độ cũng là 0,25 (25%).</p><p>Easing bậc ba: 4 × 0,25³ = 4 × 0,015625 = <b>0,0625 (6,25%)</b>. Vẫn đang xuất phát chậm.</p><p>Tại t = 0,5: 4 × 0,125 = <b>0,5</b>. Ở giữa bắt kịp, sau đó chậm dần khi dừng.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Thời gian đã qua một phần tư mà mới đi được 6% quãng đường — nên mới xuất phát nhẹ nhàng như vậy.</p></div></div></div>
+  <div class="daily"><div><b>Ví dụ đời thường:</b> Thang máy xuất phát và dừng đều nhẹ nhàng nên người đi không bị giật mình.</div><div><b>Trong làm video:</b> Đường cong "overshoot (back)" vượt qua đích một chút rồi quay lại, tạo cảm giác nảy nhót. Dùng cho tính cách chuyển động của Haru.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Đường cong overshoot vượt đích bao nhiêu?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Đích là 1 nên không thể vượt được 1 chứ?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Vẽ đồ thị là biết. Chọn đường overshoot xem nào.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Lên đến đỉnh 1,10 rồi quay về 1. Vượt đích 10%.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Thử nghiệm — Chọn đường cong easing</h4><div class="ctl" id="ez2"><span>Đường cong</span><button data-v="linear">Đều</button><button data-v="sine">Sin</button><button data-v="cubic" class="on">Bậc 3</button><button data-v="back">Vượt</button></div><canvas id="c2" width="640" height="220"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">Bên trái là đồ thị tỉ lệ thời gian (ngang) và tỉ lệ tiến độ (dọc), bên phải là điểm di chuyển theo đường cong đó.</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Độ dốc đường cong là tốc độ tại thời điểm đó. Đầu và cuối nằm phẳng nghĩa là xuất phát và dừng chậm.</li><li>Đường overshoot vượt 1 rồi quay lại nên trông linh hoạt và đàn hồi.</li><li>Những từ "mềm mại", "nảy nhót" trong prompt sinh video thực chất là đang đòi hỏi đường cong như thế này.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_easing.mp4" poster="../../video/ep06_easing.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Từ trên xuống: Haru (overshoot, 1,2 giây), Sia (bậc 3, 1,6 giây), Moa (sin, 2,4 giây). Cùng quãng đường nhưng đi theo các đường cong khác nhau.</div></div></div>
+  
+  
+  <p class="limit"><b>Lưu ý:</b> Easing chỉ thay đổi cảm giác lúc xuất phát và dừng. Cách chân di chuyển khi đi phải định riêng (Bước 3).</p>
+  <div class="quiz" data-ok="4 × 0.5³ = 4 × 0.125 = 0.5입니다." data-hint="4t³에 0.5를 넣습니다."><div class="qq">Câu hỏi nhanh — Với easing bậc 3, tại t = 0,5 tiến độ là bao nhiêu?</div><div class="opts"><button data-ok="0">0.0625</button><button data-ok="1">0.5</button><button data-ok="0">0.875</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Khung xương</span>
+  <h2>Hai góc khớp xác định vị trí đầu ngón tay</h2>
+  <p>Giờ đến tay. Nếu dịch chuyển trực tiếp đầu ngón tay, cánh tay sẽ dài ra hoặc ngắn lại. Thay vào đó, nếu định <b>góc vai và khuỷu tay</b>, đầu ngón tay sẽ tự đi theo mà độ dài cánh tay không đổi.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Nếu chỉ dịch đầu ngón tay, cánh tay sẽ giãn như cao su — hình ảnh kỳ quặc.</p><p><b>Chỗ hay vướng:</b> Nếu chỉnh hình dạng tay từng cảnh bằng tay, độ dài sẽ dần sai lệch.</p><p><b>Nói đơn giản:</b> Giữ độ dài xương cố định, chỉ thay đổi góc khớp. Tính vị trí đầu ngón tay từ góc khớp gọi là động học thuận.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Làm sao tìm đầu ngón tay từ hai góc?</p></div><p class="note" style="margin:0">Theo toán lớp học: hàm lượng giác</p><div class="eq">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),   y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</div><table><tr><td>L₁, L₂</td><td>Độ dài cánh tay trên và dưới. Ở đây là 30 và 25.</td></tr><tr><td>θ₁</td><td>Góc vai.</td></tr><tr><td>θ₂</td><td>Góc gập khuỷu tay (so với cánh tay trên).</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>θ₁ = 30°, θ₂ = 60° → θ₁ + θ₂ = 90°.</p><p>x = 30 × cos 30° + 25 × cos 90° = 30 × 0.866 + 0 ≈ <b>25.98</b>.</p><p>y = 30 × sin 30° + 25 × sin 90° = 15 + 25 = <b>40</b>. Đầu ngón tay ở (25,98, 40).</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Chỉ đổi góc mà độ dài cánh tay không bao giờ thay đổi nhỉ.</p></div></div></div>
+  <div class="daily"><div><b>Ví dụ đời thường:</b> Giống như gập hai khớp của đèn bàn, chỗ bóng đèn sẽ đi tới đâu đã được quyết định.</div><div><b>Trong làm video:</b> Hình người que khớp xương (13 điểm khớp) của loạt Động tác AI và việc điều chỉnh tư thế (tham chiếu pose) trong video sinh ra đều dùng khung xương này.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Duỗi khuỷu tay 0°, đầu ngón tay cách vai bao xa?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>30 + 25 = 55. Dễ mà.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Đúng rồi. Vậy gập hẳn 180° thì sao? Tự làm thử đi.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>0° thì 55, 180° thì 30 − 25 = 5. Đầu ngón tay chỉ nằm trong khoảng 5 đến 55 từ vai thôi.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Thử nghiệm — Di chuyển cánh tay bằng góc khớp</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>Góc vai θ₁ <input type="range" id="ta3" min="-180" max="180" step="1" value="30" data-unit="°"><output for="ta3"></output></label><label>Góc khuỷu θ₂ <input type="range" id="tb3" min="0" max="170" step="1" value="60" data-unit="°"><output for="tb3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Cánh tay trên 30, cánh tay dưới 25 (vẽ phóng đại 1,9 lần). Vòng xám là vùng đầu ngón tay có thể với tới.</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Dù đổi góc thế nào, độ dài xương vẫn không đổi.</li><li>Đầu ngón tay chỉ có thể nằm giữa hai vòng tròn (5 đến 55). Tư thế nằm ngoài vùng này không thể vẽ được.</li><li>Mạng sinh ra khi kéo giãn hay bẻ cong tay một cách kỳ quặc là vì không biết quy tắc khung xương này.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_rig.mp4" poster="../../video/ep06_rig.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Cánh tay hai khớp đang lắc lư. Đường xám là quỹ đạo của đầu ngón tay.</div></div></div>
+  
+  
+  <p class="limit"><b>Lưu ý:</b> Cơ thể thật khớp xoay trong không gian 3 chiều, và mỗi khớp có giới hạn góc riêng. Ở đây chỉ xử lý một cánh tay 2 chiều.</p>
+  <div class="quiz" data-ok="두 뼈가 모두 오른쪽으로 펴져 30 + 25 = 55입니다." data-hint="cos 0° = 1, sin 0° = 0."><div class="qq">Câu hỏi nhanh — L₁ = 30, L₂ = 25, θ₁ = 0°, θ₂ = 0°: đầu ngón tay ở đâu?</div><div class="opts"><button data-ok="1">(55, 0)</button><button data-ok="0">(30, 25)</button><button data-ok="0">(5, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Tính cách chuyển động</span>
+  <h2>Cùng một đường, ba người đi mỗi kiểu</h2>
+  <p>Giờ đổi tính cách chuyển động đã định ở Chương 0 thành số. Haru đi <b>nhanh với đường overshoot</b>, Sia đi <b>chính xác với đường bậc 3</b>, Moa đi <b>chậm với đường sin</b>.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Nếu ba người chuyển động giống hệt nhau thì chỉ nhìn chuyển động không biết ai là ai.</p><p><b>Chỗ hay vướng:</b> Nếu vẽ tay từng cảnh một cách khác nhau thì tính cách của cùng một người cũng sẽ dao động giữa các video.</p><p><b>Nói đơn giản:</b> Mỗi người có đường cong easing và thời gian riêng, và mọi chuyển động đều được lấp bằng các giá trị đó.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Thời gian khác nhau thì chênh lệch bao nhiêu?</p></div><p class="note" style="margin:0">Theo toán học trường học: tỉ lệ</p><div class="eq">Tiến độ ở cùng thời điểm = easing(thời gian đã qua ÷ thời gian)</div><table><tr><td>Haru</td><td>Overshoot, 1,2 giây.</td></tr><tr><td>Sia</td><td>Bậc 3, 1,6 giây.</td></tr><tr><td>Moa</td><td>Sin, 2,4 giây.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Sau khi xuất phát 0,6 giây.</p><p>Haru: 0,6 ÷ 1,2 = 0,5 → đường overshoot ≈ <b>1,09</b> (đã vượt đích 9%). Sia: 0,6 ÷ 1,6 = 0,375 → 4 × 0,375³ ≈ <b>0,21</b>.</p><p>Moa: 0,6 ÷ 2,4 = 0,25 → đường sin (1 − cos 45°) ÷ 2 ≈ <b>0,15</b>. Cùng một thời điểm, Haru đã vượt đích và đang quay lại, còn Moa vừa mới xuất phát.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Cùng 0,6 giây mà khác nhau thế này — nhìn chuyển động là biết ai đang đi!</p></div></div></div>
+  <div class="daily"><div><b>Ví dụ đời thường:</b> Cùng leo một cầu thang, trẻ con nhảy lên, người lớn đều đều, người già chậm rãi. Nhìn bước chân là biết ai.</div><div><b>Trong làm video:</b> Bảng này là căn cứ để đưa vào prompt video sinh ra những từ chuyển động khác nhau theo từng người (bouncy / precise / slow and gentle).</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu cho cả ba cùng một đường cong thì sẽ trông thế nào?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Dù cùng đường cong nhưng hình dạng cơ thể khác nhau thì chắc không sao chứ?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Bấm nút "Cùng một kiểu" để so sánh ngay đi.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Haru"><p><b>Haru</b>Cùng một kiểu thì ba đứa giống như đội robot. Phải đúng tính cách của mình mới là mình chứ!</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Thử nghiệm — Tính cách chuyển động của ba người</h4><div class="ctl" id="mo4"><button data-v="own" class="on">Theo tính cách</button><button data-v="same">Cùng một kiểu (bậc 3, 1,6 giây)</button></div><canvas id="c4" width="640" height="250"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Giá trị tính cách chuyển động (ví dụ): Haru overshoot 1,2 giây, Sia bậc 3 1,6 giây, Moa sin 2,4 giây. Cứ 4 giây lại xuất phát một lần.</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Chỉ đổi thời gian và đường cong là ba người đã chuyển động như ba người khác nhau.</li><li>Khi đã định các giá trị này, có thể gán cùng một tính cách cho mọi chuyển động.</li><li>Nhưng mỗi động tác đều phải do người định khung chính và góc khớp, nên tốn nhiều công. Việc để máy học từ ví dụ để làm việc này là nội dung của Chương 7.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Lưu ý:</b> Tính cách chuyển động không chỉ thể hiện bằng đường cong tốc độ. Tư thế, độ rung của cơ thể và biểu cảm cũng phải thay đổi cùng nhau.</p>
+  <div class="quiz" data-ok="1.2 ÷ 2.4 = 0.5, 사인 곡선은 가운데에서 0.5입니다." data-hint="시간 비율 0.5를 사인 곡선에 넣습니다."><div class="qq">Câu hỏi nhanh — Moa (sin, 2,4 giây) sau 1,2 giây đã đi được tỉ lệ bao nhiêu?</div><div class="opts"><button data-ok="0">0.25</button><button data-ok="1">0.5</button><button data-ok="0">0.91</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Thiết kế video hôm nay — Hạ, Sia, Moa</h2>
+  <p>Hôm nay, bản nháp tính cách chuyển động ở Chương 0 đã được chốt thành <b>giá trị easing</b> (motion_design.json v1).</p>
+<div class="voice-cards">
+<div class="vc" style="border-color:var(--haru)"><img src="../../assets/chars/asst_smile.webp" alt="Haru"><b>Haru</b>Overshoot (back) · 1,2 giây<br><span class="note">Vượt đích 10% rồi quay lại · Prompt: bouncy, energetic</span></div>
+<div class="vc" style="border-color:var(--sia)"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><b>Sia</b>Bậc 3 (cubic) · 1,6 giây<br><span class="note">Dừng đúng đích không vượt · Prompt: precise, composed</span></div>
+<div class="vc" style="border-color:var(--moa)"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><b>Moa</b>Sin (sine) · 2,4 giây<br><span class="note">Lúc xuất phát và dừng mượt nhất · Prompt: slow and gentle</span></div>
+</div>
+<p class="note">Hệ số tốc độ (Chương 0): Haru 1,3, Sia 1,0, Moa 0,7 → lấy Sia 1,6 giây làm chuẩn, Haru 1,2 giây (nhanh khoảng 1,3 lần), Moa 2,4 giây (khoảng 0,67 lần).</p>
+</section>
+<section id="code">
+  <h2>Mã chạy — tự chạy trang này</h2>
+  <p>Đây là phần cốt lõi để tạo easing của ba người (ep06_easing) và cánh tay hai khớp (ep06_rig).</p>
+  <pre><code>def ease(kind, t):
+    if kind == &quot;back&quot;:  c1 = 1.70158; c3 = c1 + 1; return 1 + c3*(t-1)**3 + c1*(t-1)**2
+    if kind == &quot;cubic&quot;: return 4*t**3 if t &lt; 0.5 else 1 - (-2*t + 2)**3 / 2
+    if kind == &quot;sine&quot;:  return -(math.cos(math.pi * t) - 1) / 2
+x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # Haru
+# Động học thuận: đầu ngón tay = vai + L1(cos θ1, sin θ1) + L2(cos(θ1+θ2), sin(θ1+θ2))</code></pre>
+  <p class="note">Mã đầy đủ: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Sổ tay Colab đang chuẩn bị (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Giải thích thuật ngữ</h2>
+  <div class="scroll"><table class="t"><tr><th>Từ</th><th>Nghĩa</th></tr><tr><td><b>Khung khóa</b></td><td>Khoảnh khắc quan trọng do người định.</td></tr><tr><td><b>Tweening</b></td><td>Tính toán để lấp các khung chính.</td></tr><tr><td><b>Easing</b></td><td>Đường cong tốc độ biến tỉ lệ thời gian thành tỉ lệ tiến độ.</td></tr><tr><td><b>Overshoot (back)</b></td><td>Easing vượt đích một chút rồi quay lại.</td></tr><tr><td><b>Động học thuận</b></td><td>Cách tính vị trí đầu tay chân từ góc khớp.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Tập hợp ví dụ — và chỗ ví dụ sai</h2>
+  <div class="scroll"><table class="t"><tr><th>Phép ví</th><th>Chỗ sai ở đây</th></tr><tr><td>Khung chính giống điểm xuất phát và điểm đến của bản đồ</td><td>Bản đồ dẫn đường đi theo đường, còn tweening đơn giản chỉ lấp bằng đường thẳng.</td></tr><tr><td>Easing giống thang máy</td><td>Thang máy không vượt tầng, nhưng easing overshoot cố tình vượt đích.</td></tr><tr><td>Khung xương giống đèn bàn</td><td>Khớp người có giới hạn góc nên không thể bẻ theo mọi hướng như đèn bàn.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Tổng kết — sang chương sau</h2>
+  <div class="scroll"><table class="t"><tr><th>Bước</th><th>Một dòng</th><th>Công thức·quy tắc</th></tr><tr><td>1</td><td>Lấp đầy khoảng giữa các khung chính</td><td>đầu + (cuối − đầu) × t ÷ T</td></tr><tr><td>2</td><td>Xuất phát và tới đích thì chậm</td><td>Đường cong easing như 4t³</td></tr><tr><td>3</td><td>Góc khớp xác định đầu ngón tay</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>Mỗi người có đường cong và thời gian riêng</td><td>Haru back 1,2 · Sia cubic 1,6 · Moa sine 2,4</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Tự định khung chính và góc cho từng động tác thì rất tốn công. Chương sau ta sẽ học từ ví dụ bằng mạng nơ-ron.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Lần này chắc máy sẽ tự làm được nhỉ?</p></div>
+</div>
+  <p><a href="../07_neural_motion/index.html">Chương 7 · Di chuyển bằng mạng nơ-ron →</a></p>
+</section>
+<section id="refs">
+  <h2>Giới thiệu tác giả và tài liệu tham chiếu</h2>
+  <p>Ahn Sangsun — Tiến sĩ kinh tế học, Giám đốc điều hành M-Robo. Viết bài báo về trí tuệ nhân tạo và giảng dạy ở cao học. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a></p>
+  <ol><li>Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.</li><li>Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.</li><li>motion_ai_series 6-1 kho chuyển động (động học thuận, tư thế then chốt) — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">liên kết</a></li></ol>
+  <p class="note">Các con số trên trang này là <b>giá trị ví dụ</b> để giúp hiểu. Tất cả video đều do tools/make_videos.py tạo bằng mã, không dùng video của người hay tác phẩm khác.</p>
+</section>
+<section id="tip">
+  <h2>Gợi ý cho người giảng dạy</h2>
+  <h3>Kế hoạch</h3><ol><li>30 phút: chỉ xem các bước 2 và 4, rồi xem video.</li><li>60 phút: bốn bước.</li><li>Bài tập: quay bước đi của ba người bạn, so sánh tốc độ lúc xuất phát và tới đích, rồi chọn đường cong gần nhất.</li></ol>
+  <h3>Hiểu lầm thường gặp</h3>
+  <div class="scroll"><table class="t"><tr><th>Hiểu lầm</th><th>Thực tế là</th></tr><tr><td>Tốc độ đều là tự nhiên nhất</td><td>Người ta xuất phát và dừng chậm.</td></tr><tr><td>Dịch đầu ngón tay thì cánh tay cũng theo</td><td>Muốn độ dài không đổi thì phải định góc khớp.</td></tr><tr><td>Chỉ khác hình dạng thì là người khác</td><td>Nếu tính cách chuyển động giống nhau thì trông như cùng một người hoặc robot.</td></tr></table></div>
+  <h3>Bài tập kiểm tra (nhấn để mở lời giải)</h3><details><summary>Easing sin tại t = 0,25 thì tiến độ là bao nhiêu?</summary><p style='margin:0'>(1 − cos 45°) ÷ 2 = (1 − 0.707) ÷ 2 ≈ 0.146.</p></details><details><summary>L₁ = 30, L₂ = 25, θ₁ = 90°, θ₂ = 0°: đầu ngón tay ở đâu?</summary><p style='margin:0'>(0, 55). Cả hai đều duỗi thẳng lên.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+  <p class="note">Chia thành Khái niệm (Concept) · Phương pháp (Method) · Ứng dụng (Application) · Ví dụ (Analogy) · Câu hỏi mở (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Phương pháp</span> Tweening khung chính</li><li><span class="badge tag">Phương pháp</span> Đường cong easing</li><li><span class="badge tag">Phương pháp</span> Động học thuận</li><li><span class="badge tag">Khái niệm</span> Tính cách chuyển động</li><li><span class="badge tag">Ứng dụng</span> Từ chuyển động trong prompt</li><li><span class="badge tag">Ví von</span> Xuất phát và dừng của thang máy</li><li><span class="badge tag">Câu hỏi mở</span> Làm sao mở rộng tính cách chuyển động ra ngoài đường cong tốc độ</li></ul>
+</section>
+<section id="export">
+  <h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+  <p>Tải về khái niệm và tài liệu tham khảo của trang này ở dạng máy đọc được.</p>
+  <p><button id="dl-json">Tải JSON-LD</button> <button id="dl-bib">Tải BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep06", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Di chuyển theo quy tắc", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Máy nhìn video, máy tạo video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Tweening khung chính", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Đường cong easing", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Động học thuận", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Tính cách chuyển động", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Từ chuyển động trong prompt", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Xuất phát và dừng của thang máy", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Mở rộng tính cách chuyển động ra ngoài đường cong tốc độ", "additionalType": "OpenQuestion"}], "citation": ["Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.", "Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.", "motion_ai_series 6-1 kho chuyển động (động học thuận, tư thế then chốt)"]}, "bib": "@misc{ref1,\n  note = {Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.}\n}\n@misc{ref2,\n  note = {Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-1 kho chuyển động (động học thuận, tư thế then chốt)},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_motion__index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/dimension", "type": "Concept", "label": {"ko": "차원", "en": "dimension"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "geom", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/euclidean-space", "type": "Topic", "label": {"ko": "유클리드 공간", "en": "Euclidean space"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#o2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/dimension", "p": "lab:broader", "o": "lab:topic/euclidean-space", "anchor": "#o3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/dimension"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o2","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/dimension","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차원","@language":"ko"},{"@value":"dimension","@language":"en"}],"skos:definition":[{"@value":"작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o3","lab:broader":[{"@id":"lab:topic/euclidean-space"}],"skos:broader":[{"@id":"lab:topic/euclidean-space"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/euclidean-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"유클리드 공간","@language":"ko"},{"@value":"Euclidean space","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 6 · Di chuyển theo quy tắc — Máy xem video, máy tạo video", "number": "07", "series": "Máy xem video, máy tạo video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/turnaround", "lab:concept/dimension"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/06_rule_based_motion/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Máy xem video, máy tạo video · Chương 6 · v0.1(2026-12-19) · Viết bởi · Ahn Sangsun (Giám đốc điều hành M-Robo)</p>
+  <p>Nguồn: Lasseter (1987) các nguyên lý hoạt hình, Penner (2002) hàm easing, Động học thuận (Forward Kinematics). Các con số là giá trị ví dụ, có thể tính lại bằng script trong tools/. Hình nhân vật phòng thí nghiệm © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

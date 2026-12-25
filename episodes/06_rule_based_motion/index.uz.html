@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6-bob · Qoidalar bilan harakatlantirish — videoni koʻradigan mashina, videoni yaratadigan mashina</title>
+<meta name="description" content="Kalit kadrlar oraligʻini, easing egri chiziqlarini va qoʻl-oyoq oʻqlari (boʻgʻinlar) burchagidan uchi joyini toʻgʻridan-toʻgʻri harakatlantiring; uchta personajning harakat xarakterini easing qiymatlari bilan belgilang.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6-bob · Qoidalar bilan harakatlantirish">
+<meta property="og:description" content="Kalit kadrlar oraligʻini, easing egri chiziqlarini va qoʻl-oyoq oʻqlari (boʻgʻinlar) burchagidan uchi joyini toʻgʻridan-toʻgʻri harakatlantiring; uchta personajning harakat xarakterini easing qiymatlari bilan belgilang.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep06.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="6-bob · Qoidalar bilan harakatlantirish — videoni koʻradigan mashina, videoni yaratadigan mashina">
+<meta name="dc.title" content="6-bob · Qoidalar bilan harakatlantirish — videoni koʻradigan mashina, videoni yaratadigan mashina">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Videoni koʻradigan mashina, videoni yaratadigan mashina (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Videoni koʻradigan mashina, videoni yaratadigan mashina</a> · 6-bob · <a href="../05_noise_inbetween/index.html">← 5-bob</a> · <a href="../07_neural_motion/index.html">7-bob →</a></div>
+  <h1>Qoidalar bilan harakatlantirish</h1>
+  <p class="sub">Ikki kalit kadr va ular orasini toʻldiruvchi qoida, tezlashib-sekinlashuvchi easing, boʻgʻin burchagi orqali uchni belgilovchi skelet. Inson belgilagan qoidalar bilan Haru, Sia va Moa uchun turli harakat xarakterlari beriladi.</p>
+  <p class="by">Muallif: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">muallif haqida</a>) · M-Robo kompaniyasi rahbari · v0.1 (2026-12-19) · Asosiy manbalar: Lasseter (1987) animatsiya tamoyillari, Penner (2002) easing funksiyalari, toʻgʻri kinematika (Forward Kinematics)</p>
+  <p><span class="badge">6-bob</span><span class="badge live">Dastlabki nashr</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep06.webp" alt="Uch chiziq ustida turli tezlikda yuruvchi Haru (sakrab), Sia (toʻgʻri) va Moa (sekin) hamda orqadagi boʻgʻinli qoʻgʻirchoq qoʻli (chibi muqova, GPT tasviri orqali yaratilgan)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Yangi kelganlar uchun — uch qatorli xulosa</h3>
+    <ol class="three"><li><b>Nima:</b> Yaratishning birinchi bosqichi sifatida neyron tarmoqsiz, inson belgilagan qoidalar (kalit kadrlar, easing, skelet) bilan personajni harakatlantirib koʻramiz.</li><li><b>Nega bilish kerak:</b> Qoidaga asoslangan animatsiya aniq va yengil, lekin koʻp mehnat talab qiladi. Bu mehnat 7 va 8-boblarda neyron tarmoqqa oʻtishning sababi.</li><li><b>Qayerda ishlatiladi:</b> Yaratilgan video promptiga “sekin atrofga qaraydi”, “sakrab” kabi harakat xarakterini yozganingizda, bu soʻzlar qanday egri chiziqqa mos kelishini bilib yozasiz.</li></ol>
+    <details><summary>Bu sahifadagi so‘z va qisqartmalar izohi</summary><p style="margin:0">Kalit kadr (muhim lahzadagi kadr) · Tweening (kalit kadrlar orasini hisoblash bilan toʻldirish) · Easing (tezlashib-sekinlashuvchi tezlik egri chizigʻi) · Toʻgʻri kinematika (boʻgʻin burchagidan uch joyini hisoblash) · Overshoot (maqsadni oʻtib ketib qaytish harakati)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Qahramonlar</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><b>Doktor</b>har bosqichni savol bilan boshlab, izoh bilan yakunlaydi</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Yordamchi Haru"><b>Yordamchi Haru</b>formula qutisida o‘quvchi o‘rniga so‘raydi. Videoning birinchi qahramoni</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><b>Meva pashshasi tadqiqotchisi</b>avval prinsipni shubha ostiga qo‘yadi va tajriba taklif qiladi</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b>natijaga shoshiladi va tez-tez adashadi</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Stajyor Sia"><b>Stajyor Sia</b>raqamlarni xotirjam o‘qib beradi</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Stajyor Moa"><b>Stajyor Moa</b>sekin, lekin puxta natijalarni tekshiradi</div></div>
+</section>
+
+<section id="why">
+  <h2>Bugungi vazifa</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Endi yaratish navbati. Eng qadimgi usul bilan boshlaymiz: inson “bu yerdan u yerga necha soniyada” deb belgilab beradigan qoidali animatsiya.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Faqat boshlanish va tugash nuqtasini bersak, orasini bir xil tezlikda bosib oʻtish kerak, shunday emasmi?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b>Bir xil tezlik mashinaga oʻxshab koʻrinadi. Inson boshlaganda ham, toʻxtaganda ham sekin harakatlanadi.</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Bugun uchalamiz bir xil yoʻlni har xil yurish bilan bosib oʻtamiz!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Umumiy oqim — bugun yig‘iladigan tartib</h2>
+  <div class="box soft"><p style="margin:0">① Ikki kalit kadr orasini bir tekis toʻldirish (tweening) → ② Sekinlashtirib-tezlashtirish (easing) → ③ Boʻgʻin burchagi bilan qoʻl-oyoq uchini belgilash (skelet) → ④ Uchta personajga turli harakat xarakteri berish. Koʻp mehnat talab qilgan ④ bosqich 7-bobdagi neyron tarmoqqa olib boradi.</p></div>
+  <nav class="toc box soft" aria-label="Bosqichlar mundarijasi"><b>Bugungi bosqichlar</b><ol><li><a href="#s1">Ikki sahnani belgilasangiz, orasi hisoblash bilan toʻldiriladi</a></li><li><a href="#s2">Boshlash va tugashda sekin harakatlansa, jonli koʻrinadi</a></li><li><a href="#s3">Ikki boʻgʻin burchagi bilan qoʻl uchi aniqlanadi</a></li><li><a href="#s4">Bir xil yoʻlni uchta personaj turlicha bosib oʻtadi</a></li></ol>
+  <a href="#chars">→ Bugungi video loyihasi</a> · <a href="#code">→ Ishga tushiriladigan kod</a> · <a href="#kg">→ Bilimlar indeksi</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">1-bosqich</span><span class="badge">Kalit kadr</span>
+  <h2>Ikki sahnani belgilasangiz, orasi hisoblash bilan toʻldiriladi</h2>
+  <p>Doktor aytadi: “Haru 40 dan 400 gacha, 1,2 soniya davomida yuradi.” Boshlanish va tugash, ikki <b>kalit kadr</b>ni belgilaysiz, oradagi sahnalarni hisoblash toʻldiradi.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> 24 kadr/s da 1,2 soniya 29 ta kadr boʻladi. Har birini qoʻlda chizish uzoq davom etadi.</p><p><b>Oddiy usulda qayerda qiynaladi:</b> Faqat muhim lahzalarni chizib, orasini boʻsh qoldirsangiz, video uziladi.</p><p><b>Oddiy tilda:</b> t vaqtini 0 dan 1 gacha oʻzgartiring, soʻng boshlanish va tugash orasini shu nisbatda toʻldiring (5-bobdagi “koʻchirish” bilan bir xil formula).</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">Orada turgan sahnaning joyi qanday topiladi?</p></div><p class="note" style="margin:0">Maktab matematikasi boʻyicha: chiziqli funksiya</p><div class="eq">Joy(t) = boshlanish + (tugash − boshlanish) × (t ÷ davomiylik)</div><table><tr><td>t</td><td>O‘tgan vaqt (soniyada).</td></tr><tr><td>t ÷ davomiylik</td><td>0 dan 1 gacha boradigan nisbat.</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>Boshlanish 40, tugash 400, davomiylik 1,2 soniya.</p><p>t = 0,3 soniya: nisbat 0,3 ÷ 1,2 = 0,25 → 40 + 360 × 0,25 = <b>130</b>.</p><p>24 kadr/s da kadrlar soni 1,2 × 24 = 28,8 → oxirgi kadrgacha <b>29 ta</b>. Ulardan faqat 2 tasini inson belgiladi.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">29 tadan faqat 2 tasini belgilash kerak ekan, bu ancha qulay.</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> navigator faqat jo‘nash va yetib borish nuqtasini bilib, oradagi yo‘lni o‘zi chizganga o‘xshaydi.</div><div><b>Video ishida</b> animatsiya vositalaridagi (masalan, Blender) kalit kadr funksiyasi va Veo, Flow dagi “birinchi sahna · oxirgi sahna” imkoniyati shu fikrning o‘zi.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Davomiylikni 0,6 soniyaga qisqartirsak, sahnalar orasidagi oraliq qanday o‘zgaradi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Xuddi shu masofani yarim vaqtda bosib o‘tsa, oraliq ikki baravar bo‘ladi.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b>To‘g‘ri o‘xshaydi. Lekin sahnalar sonini ham birga tekshirib ko‘raylik.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Doktor"><p><b>Haru</b>0,6 soniyada 15 ta sahna chiqadi, sahnalar orasidagi oraliq 12,5 dan 25 gacha ikki baravar bo‘ladi. Shuncha tez ko‘rinadi.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Tajriba — ikki kalit kadr bilan toʻldirish</h4><canvas id="c1" width="640" height="150"></canvas><div class="ctl"><label>Davomiylik <input type="range" id="du1" min="0.4" max="3" step="0.1" value="1.2" data-unit="초"><output for="du1"></output></label><label>fps <select id="fp1"><option>12</option><option selected>24</option></select></label><label>Vaqt t <input type="range" id="tt1" min="0" max="1" step="0.01" value="0.25"><output for="tt1"></output>(nisbat)</label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Sariq to‘rtburchak — kalit kadr (inson belgilagan sahna), kulrang nuqta — hisoblab to‘ldirilgan sahna.</p></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>Sahnalar orasidagi oraliq hammasi bir xil. Shu sababli boshlanish va tugash qattiq ko‘rinadi.</li><li>Davomiylik qisqa bo‘lsa, sahnalar orasidagi oraliq kattalashadi va tez ko‘rinadi.</li><li>Oraliqni boshlanish va tugashda torайтириш — keyingi bosqich, ya’ni easing.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Ehtiyot bo‘ling:</b> Haqiqiy harakatda bitta joy emas, bir nechta qo‘l-oyoq burchagi birga o‘zgaradi (3-bosqich).</p>
+  <div class="quiz" data-ok="비율 0.5 ÷ 2 = 0.25, 200 × 0.25 = 50입니다." data-hint="먼저 비율을 구합니다."><div class="qq">Tekshiruv savoli — boshlanish 0, tugash 200, davomiylik 2 soniya bo‘lsa, t = 0,5 soniyadagi joy?</div><div class="opts"><button data-ok="0">25</button><button data-ok="1">50</button><button data-ok="0">100</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">2-bosqich</span><span class="badge">Easing</span>
+  <h2>Boshlash va tugashda sekin harakatlansa, jonli koʻrinadi</h2>
+  <p>Meva pashshasi tadqiqotchisi aytganidek, inson sekin boshlab tezlashadi va sekin toʻxtaydi. Vaqt nisbatiga bir marta <b>egri chiziq</b> qoʻllash kifoya. Bu egri chiziq easing deyiladi.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> Bir xil tezlik robotga oʻxshab koʻrinadi.</p><p><b>Oddiy usulda qayerda qiynaladi:</b> Har bir kadrda joyni qoʻlda tuzatsangiz, silliq egri chiziq yasash qiyin.</p><p><b>Oddiy tilda:</b> 0 dan 1 gacha vaqt nisbatini 0 dan 1 gacha siljish nisbatiga aylantiradigan egri chiziqni tanlaysiz. Bitta egri chiziq shaklining oʻzi harakat xarakterini oʻzgartiradi.</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">Egri chiziq qoʻllash nimani anglatadi?</p></div><p class="note" style="margin:0">Maktab matematikasi boʻyicha: uchinchi darajali funksiya</p><div class="eq">Siljish = 4t³ (t < 0.5일 때),  1 − (−2t + 2)³ ÷ 2 (t ≥ 0.5일 때)</div><table><tr><td>t</td><td>vaqt nisbati (0 dan 1 gacha).</td></tr><tr><td>siljish</td><td>haqiqatda bosib oʻtilgan masofaning nisbati (0 dan 1 gacha).</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>Bir xil tezlik boʻlsa, t = 0,25 da siljish ham 0,25 (25%) boʻladi.</p><p>3-darajali easing: 4 × 0,25³ = 4 × 0,015625 = <b>0,0625 (6,25%)</b>. Hali sekin boshlanmoqda.</p><p>t = 0,5 da 4 × 0,125 = <b>0,5</b>. Oʻrtada yetib oladi, soʻng sekin toʻxtaydi.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">Vaqtning toʻrtdan biri oʻtdi-yu, atigi 6% yoʻl bosildi, demak yumshoq boshlanyapti.</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> lift boshlanish va toʻxtashda sekin harakatlanadi, shuning uchun yoʻlovchi kam sarosimaga tushadi.</div><div><b>Video ishida</b> “overshoot (back)” egri chizigʻi maqsadni biroz oʻtib, qaytib keladi va sakrab turgan taassurot beradi. Haru harakat xarakteri uchun ishlatiladi.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Overshoot egri chizigʻi maqsadni qancha oʻtib ketadi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Maqsad 1 boʻlsa, 1 dan oshib ketishi mumkin emas-ku.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b>Grafik chizib koʻrsak bilinadi. Overshoot egri chizigʻini tanlab koʻring.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Eng yuqorisi 1,10 gacha koʻtariladi, soʻng 1 ga qaytadi. Maqsadni 10% oʻtib ketadi.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Tajriba — easing egri chizigʻini tanlash</h4><div class="ctl" id="ez2"><span>Egri chiziq</span><button data-v="linear">Bir xil</button><button data-v="sine">Sinus</button><button data-v="cubic" class="on">3-daraja</button><button data-v="back">Overshoot</button></div><canvas id="c2" width="640" height="220"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">Chapda vaqt nisbati (gorizontal) va siljish nisbati (vertikal) egri chizigʻi, oʻngda shu egri chiziq boʻyicha harakatlanuvchi nuqta.</p></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>Egri chiziqning qiyaligi oʻsha lahzadagi tezlikdir. Boshi va oxiri yotiq boʻlsa, sekin boshlanib sekin toʻxtaydi.</li><li>Overshoot egri chizigʻi 1 ni oʻtib qaytadi, shuning uchun harakat yengil va elastik koʻrinadi.</li><li>Generatsiya modeli promptidagi “silliq”, “sakrab” soʻzlari aslida shunday egri chiziqni nazarda tutadi.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_easing.mp4" poster="../../video/ep06_easing.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Yuqoridan pastga: Haru (overshoot, 1,2 soniya), Sia (3-daraja, 1,6 soniya), Moa (sinus, 2,4 soniya). Bir xil masofani turli egri chiziqlar bilan bosib oʻtadi.</div></div></div>
+  
+  
+  <p class="limit"><b>Ehtiyot bo‘ling:</b> Easing faqat boshlanish va tugash hissini oʻzgartiradi. Yurish paytida oyoqlar qanday harakatlanishi alohida belgilanadi (3-bosqich).</p>
+  <div class="quiz" data-ok="4 × 0.5³ = 4 × 0.125 = 0.5입니다." data-hint="4t³에 0.5를 넣습니다."><div class="qq">Tekshiruv savoli — 3-darajali easing’da t = 0,5 bo‘lsa, siljish nisbati nechaga teng?</div><div class="opts"><button data-ok="0">0.0625</button><button data-ok="1">0.5</button><button data-ok="0">0.875</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">3-bosqich</span><span class="badge">Skelet</span>
+  <h2>Ikki boʻgʻin burchagi bilan qoʻl uchi aniqlanadi</h2>
+  <p>Endi qoʻl. Qoʻl uchini qoʻlda surib qoʻysangiz, qoʻl uzunligi choʻzilib-qisqarib ketadi. Oʻrniga <b>yelka va tirsak burchagini</b> belgilasangiz, uzunlik oʻzgarmaydi va uch shu burchaklarga qarab harakatlanadi.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> Faqat uch joyini surib qoʻysangiz, qoʻl rezinaga oʻxshab choʻziladi.</p><p><b>Oddiy usulda qayerda qiynaladi:</b> Har kadrda qoʻl shaklini qoʻlda tuzatsangiz, uzunlik bir oz oʻzgarib ketadi.</p><p><b>Oddiy tilda:</b> Suyak uzunligi qat’iy turadi, faqat boʻgʻin burchagi oʻzgaradi. Burchakdan uch joyini hisoblash to‘g‘ri kinematika deyiladi.</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">Ikki burchak bilan uch joyi qanday topiladi?</p></div><p class="note" style="margin:0">Maktab matematikasi boʻyicha: trigonometrik funksiyalar</p><div class="eq">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),   y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</div><table><tr><td>L₁, L₂</td><td>Yuqori qo‘l va pastki qo‘l uzunligi. Bu yerda 30 va 25.</td></tr><tr><td>θ₁</td><td>Yelka burchagi.</td></tr><tr><td>θ₂</td><td>Tirsakning burilish burchagi (yuqori qoʻl boʻyicha).</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>θ₁ = 30°, θ₂ = 60° → θ₁ + θ₂ = 90°.</p><p>x = 30 × cos 30° + 25 × cos 90° = 30 × 0.866 + 0 ≈ <b>25.98</b>.</p><p>y = 30 × sin 30° + 25 × sin 90° = 15 + 25 = <b>40</b>. Uch joyi (25,98; 40).</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">Faqat burchakni oʻzgartirsak, qoʻl uzunligi hech qachon oʻzgarmaydi, ekan.</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> stol chiroqining ikki boʻgʻinini burganingizda chiroq uchi qayerga borishi shu burchaklarga bogʻliq boʻlgani kabi.</div><div><b>Video ishida</b> harakat AI seriyasidagi tayoq figura (13 ta boʻgʻin nuqtasi) va yaratilgan videoda pozani boshqarish (pose reference) shu skeletdan foydalanadi.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Tirsakni 0° ga tekislasak, uch yelkadan qancha uzoqda boʻladi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>30 + 25 = 55. Oson-ku.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b>To‘g‘ri bo‘lishi kerak. Endi 180° ga to‘liq bukilsa-chi? O‘zingiz hisoblab ko‘ring.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>0° da 55, 180° da 30 − 25 = 5. Uch yelkadan 5 dan 55 gacha oraliqdagina boʻlishi mumkin.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Tajriba — boʻgʻin burchagi bilan qoʻlni harakatlantirish</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>Yelka θ₁ <input type="range" id="ta3" min="-180" max="180" step="1" value="30" data-unit="°"><output for="ta3"></output></label><label>Tirsak θ₂ <input type="range" id="tb3" min="0" max="170" step="1" value="60" data-unit="°"><output for="tb3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Yuqori qo‘l 30, pastki qo‘l 25 (rasmda 1,9 barobar qilib chizilgan). Kulrang doira — uch boradigan joy.</p></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>Burchaklarni qanday oʻzgartirsangiz ham, suyak uzunligi oʻzgarmaydi.</li><li>Uch joylasha oladigan joy ikki doira orasi (5 dan 55 gacha) bilan belgilanadi. Bu oraliqdan tashqaridagi poza chizib boʻlmaydi.</li><li>Generatsiya modeli qoʻlni noto‘g‘ri choʻzsa yoki bukib qo‘ysa, bu skelet qoidasini bilmagani uchun shunday boʻladi.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_rig.mp4" poster="../../video/ep06_rig.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Ikki boʻgʻinli qoʻl tebranadi. Kulrang chiziq — uch bosib o‘tgan yo‘l.</div></div></div>
+  
+  
+  <p class="limit"><b>Ehtiyot bo‘ling:</b> Haqiqiy tana boʻgʻinlari 3 oʻlchamda aylanadi va har bir boʻgʻinning burilish chegarasi bor. Bu yerda faqat 2 oʻlchamli bitta qoʻl koʻrib chiqildi.</p>
+  <div class="quiz" data-ok="두 뼈가 모두 오른쪽으로 펴져 30 + 25 = 55입니다." data-hint="cos 0° = 1, sin 0° = 0."><div class="qq">Tekshiruv savoli — L₁ = 30, L₂ = 25, θ₁ = 0°, θ₂ = 0° boʻlsa, uch qayerda?</div><div class="opts"><button data-ok="1">(55, 0)</button><button data-ok="0">(30, 25)</button><button data-ok="0">(5, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">4-bosqich</span><span class="badge">Harakat xarakteri</span>
+  <h2>Bir xil yoʻlni uchta personaj turlicha bosib oʻtadi</h2>
+  <p>Endi 0-bobda belgilangan harakat xarakterini raqamlarga aylantiramiz. Haru <b>overshoot egri chizigʻi bilan tez</b>, Sia <b>3-daraja egri chizigʻi bilan aniq</b>, Moa <b>sinus egri chizigʻi bilan sekin</b> harakatlanadi.</p>
+  <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nima:</b> Uchala personaj bir xil harakatlansa, harakatning oʻzidan kim ekanini bilib boʻlmaydi.</p><p><b>Oddiy usulda qayerda qiynaladi:</b> Har kadrda qoʻlda boshqacha chizsangiz, bitta personajning oʻzi ham videolar orasida oʻzgarib ketadi.</p><p><b>Oddiy tilda:</b> Har bir personaj uchun easing egri chizigʻi va davomiylikni bir marta belgilab qoʻyasiz, har qanday harakat shu qiymatlar bilan toʻldiriladi.</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">Davomiylik farqi qancha farq qiladi?</p></div><p class="note" style="margin:0">Oliy matematika bilan: nisbat</p><div class="eq">Bir xil lahzadagi siljish = easing(oʻtgan vaqt ÷ davomiylik)</div><table><tr><td>Doktor</td><td>overshoot, 1,2 soniya.</td></tr><tr><td>Sia</td><td>3-daraja, 1,6 soniya.</td></tr><tr><td>Moa</td><td>sinus, 2,4 soniya.</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>Boshlanganidan 0,6 soniya oʻtdi.</p><p>Haru: 0,6 ÷ 1,2 = 0,5 → overshoot egri chizigʻi taxminan <b>1,09</b> (maqsadni allaqachon 9% oshib ketgan). Sia: 0,6 ÷ 1,6 = 0,375 → 4 × 0,375³ ≈ <b>0,21</b>.</p><p>Moa: 0,6 ÷ 2,4 = 0,25 → sinus egri chizigʻi (1 − cos 45°) ÷ 2 ≈ <b>0,15</b>. Bir xil lahzada Haru maqsadni oshib ketib qaytmoqda, Moa esa endigina yoʻlga chiqdi.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">Bir xil 0,6 soniya boʻlsa-da, shuncha farq bor ekan. Harakatning oʻzidan ham kim ekanini bilsa boʻladi!</p></div></div></div>
+  <div class="daily"><div><b>Kundalik hayotda</b> bir xil zinadan bola sakrab chiqadi, kattalar bir tekis chiqadi, keksalar sekin chiqadi. Yurishidan ham kimligini bilasiz.</div><div><b>Video ishida</b> generatsiya promptiga har bir odam uchun turli harakat soʻzlarini (bouncy / precise / slow and gentle) yozish uchun asos shu jadval.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Uchala personajga bir xil egri chiziq bersak, qanday koʻrinadi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Egri chiziq bir xil boʻlsa ham, shakllari boshqacha, shu yetarli emasmi?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b>“Hammasini bir xil qilish” tugmasi bilan solishtirib koʻraylik.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Doktor"><p><b>Haru</b>Hammasini bir xil qilsak, uchalamiz robot guruhiga oʻxshaymiz. Xarakterga mos boʻlsa, men haqiqiy men boʻlaman!</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Tajriba — uchta personajning harakat xarakteri</h4><div class="ctl" id="mo4"><button data-v="own" class="on">Xarakterga mos</button><button data-v="same">Hammasi bir xil (3-daraja, 1,6 soniya)</button></div><canvas id="c4" width="640" height="250"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Harakat xarakteri qiymatlari (namuna): Haru overshoot 1,2 soniya, Sia 3-daraja 1,6 soniya, Moa sinus 2,4 soniya. Har 4 soniyada yana boshlanadi.</p></div>
+  <h3>Tajribada nimani ko‘ramiz</h3>
+  <ol class="three"><li>Faqat davomiylik va egri chiziqni oʻzgartirsangiz ham, uchta personaj boshqa-boshqa odamdek harakatlanadi.</li><li>Bu qiymatlarni bir marta belgilab qoʻysangiz, istalgan harakatga bir xil xarakter berish mumkin.</li><li>Lekin har bir harakat uchun kalit kadr va boʻgʻin burchaklarini inson belgilashi kerak, bu koʻp mehnat. Bu mehnatni misollardan oʻrganadigan model bilan almashtirish — 7-bobning vazifasi.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Ehtiyot bo‘ling:</b> Harakat xarakteri faqat tezlik egri chizigʻi bilan toʻliq ifodalanmaydi. Poza, tanani silkinishi va mimika ham birga oʻzgarishi kerak.</p>
+  <div class="quiz" data-ok="1.2 ÷ 2.4 = 0.5, 사인 곡선은 가운데에서 0.5입니다." data-hint="시간 비율 0.5를 사인 곡선에 넣습니다."><div class="qq">Tekshiruv savoli — Moa (sinus egri chizigʻi, 2,4 soniya) boshlanganidan 1,2 soniya oʻtganda qancha yoʻl bosgan?</div><div class="opts"><button data-ok="0">0.25</button><button data-ok="1">0.5</button><button data-ok="0">0.91</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Bugungi video loyihasi — Haru, Sia va Moa</h2>
+  <p>Bugungi 0-bobdagi harakat xarakteri loyihasi <b>easing qiymatlari</b> bilan tasdiqlandi (motion_design.json v1).</p>
+<div class="voice-cards">
+<div class="vc" style="border-color:var(--haru)"><img src="../../assets/chars/asst_smile.webp" alt="Doktor"><b>Haru</b>Overshoot (back) · 1,2 soniya<br><span class="note">Maqsadni 10% oshib, qaytadi · prompt: bouncy, energetic</span></div>
+<div class="vc" style="border-color:var(--sia)"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><b>Sia</b>3-daraja (cubic) · 1,6 soniya<br><span class="note">Oshmasdan aniq toʻxtaydi · prompt: precise, composed</span></div>
+<div class="vc" style="border-color:var(--moa)"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><b>Moa</b>Sinus (sine) · 2,4 soniya<br><span class="note">Boshlanish va tugash eng yumshoq · prompt: slow and gentle</span></div>
+</div>
+<p class="note">Tezlik koeffitsienti (0-bob): Haru 1,3, Sia 1,0, Moa 0,7 → davomiylik Sia ning 1,6 soniyasiga nisbatan Haru 1,2 soniya (taxminan 1,3 marta tez), Moa 2,4 soniya (taxminan 0,67 marta) qilib moslandi.</p>
+</section>
+<section id="code">
+  <h2>Ishga tushiriladigan kod — bu sahifani o‘zingiz ishga tushiring</h2>
+  <p>Uchta personajning easing (ep06_easing) va ikki boʻgʻinli qoʻl (ep06_rig) uchun asosiy kod.</p>
+  <pre><code>def ease(kind, t):
+    if kind == &quot;back&quot;:  c1 = 1.70158; c3 = c1 + 1; return 1 + c3*(t-1)**3 + c1*(t-1)**2
+    if kind == &quot;cubic&quot;: return 4*t**3 if t &lt; 0.5 else 1 - (-2*t + 2)**3 / 2
+    if kind == &quot;sine&quot;:  return -(math.cos(math.pi * t) - 1) / 2
+x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # Haru
+# To‘g‘ri kinematika: uch = yelka + L1(cos θ1, sin θ1) + L2(cos(θ1+θ2), sin(θ1+θ2))</code></pre>
+  <p class="note">To‘liq kod: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab daftari tayyorlanmoqda (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Atamalar izohi</h2>
+  <div class="scroll"><table class="t"><tr><th>So‘z</th><th>Ma’nosi</th></tr><tr><td><b>Kalit kadr</b></td><td>Inson belgilagan muhim lahzadagi sahna.</td></tr><tr><td><b>Tweening</b></td><td>Kalit kadrlar orasini hisoblash bilan toʻldirish.</td></tr><tr><td><b>Easing</b></td><td>Vaqt nisbatini siljish nisbatiga aylantiradigan tezlik egri chizigʻi.</td></tr><tr><td><b>Overshoot (back)</b></td><td>Maqsadni biroz oʻtib, qaytib keladigan easing.</td></tr><tr><td><b>Toʻgʻri kinematika</b></td><td>Boʻgʻin burchaklaridan qoʻl-oyoq uchining joyini hisoblash usuli.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>O‘xshatishlar to‘plami — va o‘xshatish qayerda xato qiladi</h2>
+  <div class="scroll"><table class="t"><tr><th>Oʻxshatish</th><th>Bu yerda xato qiladi</th></tr><tr><td>Kalit kadrlar — navigatorning jo‘nash va yetib borish nuqtalari</td><td>Navigator yo‘lni kuzatib boradi, oddiy tweening esa faqat to‘g‘ri chiziq bilan to‘ldiradi.</td></tr><tr><td>Easing — lift</td><td>Lift overshoot qilmaydi, overshoot easing esa ataylab maqsadni oʻtadi.</td></tr><tr><td>Skelet — stol chiroqi</td><td>Inson boʻgʻinlarining burilish chegarasi bor, stol chiroqi kabi istalgan tomonga egilmaydi.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Xulosa — keyingi darsga</h2>
+  <div class="scroll"><table class="t"><tr><th>Bosqich</th><th>Bir qator</th><th>Formula / qoida</th></tr><tr><td>1</td><td>Kalit kadrlar orasini toʻldirish</td><td>Boshlanish + (tugash − boshlanish) × t ÷ T</td></tr><tr><td>2</td><td>Boshlash va tugash sekin</td><td>4t³ kabi easing egri chizigʻi</td></tr><tr><td>3</td><td>Boʻgʻin burchagi bilan uchni belgilash</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>Har bir odam uchun egri chiziq va vaqtni belgilash</td><td>Haru back 1,2 · Sia cubic 1,6 · Moa sine 2,4</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>Har bir harakat uchun kalit kadr va burchak belgilash mehnat talab qiladi. Keyingi bobda misollarni koʻrib harakat yaratadigan neyron tarmoqqa oʻtamiz.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Bu safar haqiqatan oʻzi yaratib beradigan boʻladimi?</p></div>
+</div>
+  <p><a href="../07_neural_motion/index.html">7-bob · Neyron tarmoq bilan harakatlantirish →</a></p>
+</section>
+<section id="refs">
+  <h2>Muallif haqida va adabiyotlar</h2>
+  <p>Ahn Sangsun — iqtisod fanlari doktori, M-Robo kompaniyasi rahbari. Sun’iy intellekt sohasida ilmiy maqolalar yozadi va magistraturada dars beradi. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a></p>
+  <ol><li>Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.</li><li>Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.</li><li>motion_ai_series 6-1 harakat ombori (to‘g‘ri kinematika, kalit pozalar) — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">havola</a></li></ol>
+  <p class="note">Bu sahifadagi raqamlar tushunishga yordam beradigan <b>namunaviy qiymatlar</b>. Barcha videolar tools/make_videos.py kodi bilan yasalgan, odamlarning yoki boshqa asarlarning videolari ishlatilmagan.</p>
+</section>
+<section id="tip">
+  <h2>O‘qituvchi uchun maslahat</h2>
+  <h3>Dastur rejasi</h3><ol><li>30 daqiqa: faqat 2-bosqich va 4-bosqichni koʻrib chiqing va videoni tomosha qiling.</li><li>60 daqiqa: to'rt bosqich.</li><li>Vazifa: 3 do‘stingizning yurishini suratga oling, boshlanish va tugash tezligini solishtiring va qaysi egri chiziqqa yaqinligini tanlang.</li></ol>
+  <h3>Keng tarqalgan noto‘g‘ri tushunchalar</h3>
+  <div class="scroll"><table class="t"><tr><th>Noto‘g‘ri tushuncha</th><th>Haqiqatda</th></tr><tr><td>Bir tekis tezlik eng tabiiy</td><td>Inson boshlash va toʻxtashda sekin harakatlanadi.</td></tr><tr><td>Qoʻl uchini surib qoʻysangiz, qoʻl ham ergashadi</td><td>Uzunlik oʻzgarmasligi uchun boʻgʻin burchaklarini belgilash kerak.</td></tr><tr><td>Koʻrinishi boshqacha boʻlsa, boshqa odamga oʻxshaydi</td><td>Harakat xarakteri bir xil boʻlsa, bir xil odamdek yoki robotdek koʻrinadi.</td></tr></table></div>
+  <h3>Tekshirish savollari (javobni ochish uchun bosing)</h3><details><summary>Sinus easing’da t = 0,25 bo‘lsa, siljish qancha?</summary><p style='margin:0'>(1 − cos 45°) ÷ 2 = (1 − 0.707) ÷ 2 ≈ 0.146.</p></details><details><summary>L₁ = 30, L₂ = 25, θ₁ = 90°, θ₂ = 0° boʻlsa, uch qayerda?</summary><p style='margin:0'>(0; 55). Ikkalasi ham yuqoriga toʻgʻri choʻzilgan.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+  <p class="note">Tushuncha (Concept) · usul (Method) · qo‘llanilishi (Application) · o‘xshatish (Analogy) · ochiq savol (OpenQuestion) bo‘yicha ajratilgan.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Usul</span> Kalit kadr tweening</li><li><span class="badge tag">Usul</span> Easing egri chizigʻi</li><li><span class="badge tag">Usul</span> Toʻgʻri kinematika</li><li><span class="badge tag">Tushuncha</span> Harakat xarakteri</li><li><span class="badge tag">Qoʻllash</span> Promptdagi harakat soʻzlari</li><li><span class="badge tag">Oʻxshatish</span> Liftning jo‘nashi va to‘xtashi</li><li><span class="badge tag">Ochiq savol</span> Harakat xarakterini tezlik egri chizigʻidan tashqariga qanday kengaytirish mumkin</li></ul>
+</section>
+<section id="export">
+  <h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+  <p>Bu sahifadagi tushunchalar va adabiyotlarni mashina o‘qiy oladigan formatda yuklab olasiz.</p>
+  <p><button id="dl-json">JSON-LD yuklab olish</button> <button id="dl-bib">BibTeX yuklab olish</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep06", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Qoidalar bilan harakatlantirish", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Videoni koʻradigan mashina, videoni yaratadigan mashina"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Kalit kadr tweening", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Easing egri chizigʻi", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Toʻgʻri kinematika", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Harakat xarakteri", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Promptdagi harakat soʻzlari", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Liftning jo‘nashi va to‘xtashi", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Harakat xarakterini tezlik egri chizigʻidan tashqariga kengaytirish", "additionalType": "OpenQuestion"}], "citation": ["Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.", "Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.", "motion_ai_series 6-1 harakat ombori (to‘g‘ri kinematika, kalit pozalar)"]}, "bib": "@misc{ref1,\n  note = {Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.}\n}\n@misc{ref2,\n  note = {Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-1 harakat ombori (to‘g‘ri kinematika, kalit pozalar)},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_motion__index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/dimension", "type": "Concept", "label": {"ko": "차원", "en": "dimension"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "geom", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/euclidean-space", "type": "Topic", "label": {"ko": "유클리드 공간", "en": "Euclidean space"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#o2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/dimension", "p": "lab:broader", "o": "lab:topic/euclidean-space", "anchor": "#o3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/dimension"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o2","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/dimension","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차원","@language":"ko"},{"@value":"dimension","@language":"en"}],"skos:definition":[{"@value":"작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o3","lab:broader":[{"@id":"lab:topic/euclidean-space"}],"skos:broader":[{"@id":"lab:topic/euclidean-space"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/euclidean-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"유클리드 공간","@language":"ko"},{"@value":"Euclidean space","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "6-bob · Qoidalar bilan harakatlantirish — videoni koʻradigan mashina, videoni yaratadigan mashina", "number": "07", "series": "Videoni koʻradigan mashina, videoni yaratadigan mashina (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/turnaround", "lab:concept/dimension"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/06_rule_based_motion/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Videoni koʻradigan mashina, videoni yaratadigan mashina · 6-bob · v0.1 (2026-12-19) · Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari)</p>
+  <p>Manbalar: Lasseter (1987) animatsiya tamoyillari, Penner (2002) easing funksiyalari, toʻgʻri kinematika (Forward Kinematics). Raqamlar namunaviy qiymatlar, tools/ skriptlari bilan qayta hisoblash mumkin. Laboratoriya personajlari rasmi © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

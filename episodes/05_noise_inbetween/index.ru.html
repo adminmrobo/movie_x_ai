@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Серия 5 · Шум и промежуточные кадры — машина, которая смотрит видео; машина, которая создаёт видео</title>
+<meta name="description" content="Считаем напрямую кроссфейд, интерполяцию движения (RIFE), повышение fps, уровень шума (SNR) и долю смешивания шума в диффузионной модели.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Серия 5 · Шум и промежуточные кадры">
+<meta property="og:description" content="Считаем напрямую кроссфейд, интерполяцию движения (RIFE), повышение fps, уровень шума (SNR) и долю смешивания шума в диффузионной модели.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep05.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Серия 5 · Шум и промежуточные кадры — машина, которая смотрит видео; машина, которая создаёт видео">
+<meta name="dc.title" content="Серия 5 · Шум и промежуточные кадры — машина, которая смотрит видео; машина, которая создаёт видео">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, которая смотрит видео; машина, которая создаёт видео</a> · Серия 5 · <a href="../04_video_transformer/index.html">← Серия 4</a> · <a href="../06_rule_based_motion/index.html">Серия 6 →</a></div>
+  <h1>Шум и промежуточные кадры</h1>
+  <p class="sub">Если заполнить промежуток между двумя сценами смешиванием, появится призрак; если переносить по движению — выглядит естественно. Ещё измеряем шум и задаём долю его намеренного смешивания. Это мост между распознаванием и созданием.</p>
+  <p class="by">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-19) · Основа: Huang et al. (2022) RIFE, Ho et al. (2020) DDPM, отношение сигнал/шум (SNR)</p>
+  <p><span class="badge">Серия 5</span><span class="badge live">Черновик опубликован</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep05.webp" alt="Тёмная Хару в двух позах, полупрозрачная Хару поверх них; Доктор рисует изогнутую стрелку слева направо (обложка в стиле чиби, сгенерировано GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Для тех, кто пришёл впервые — три строки о сути</h3>
+    <ol class="three"><li><b>Что:</b> два способа заполнить промежуток между сценами (смешивание и перенос по движению), а также измерение и смешивание шума.</li><li><b>Зачем знать:</b> локальная Wan 14B создаёт 16 fps, промежуточные кадры поднимают до 32 fps. А диффузионная модель из серии 8 начинается с доли смешивания шума.</li><li><b>Где применяется:</b> при сглаживании сгенерированного видео (интерполяция) и при оценке, сколько в нём шума.</li></ol>
+    <details><summary>Словарь слов и сокращений этой страницы</summary><p style="margin:0">Кроссфейд (наложение двух сцен с весами) · Интерполяция (вычисление промежуточных значений) · RIFE (нейросеть, напрямую оценивающая движение между кадрами) · SNR (отношение сигнал/шум — насколько сигнал сильнее шума) · дБ (децибел, шкала с шагом в 10 раз для отношений) · ᾱ (альфа-доля, какая часть исходной картинки осталась)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Действующие лица</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><b>Доктор</b>объясняет, начиная и заканчивая каждый шаг вопросом и выводом</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Ассистент Ха-ру"><b>Ассистент Ха-ру</b>задаёт за читателя вопросы в окне с формулой. Первая героиня видео</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><b>Исследователь-дрозофила</b>сомневается в принципах и предлагает эксперименты</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><b>АбаБот</b>спешит с выводами и часто ошибается</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Стажёрка Сия"><b>Стажёрка Сия</b>спокойно зачитывает числа</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Стажёрка Моа"><b>Стажёрка Моа</b>медленно, но тщательно проверяет результаты</div></div>
+</section>
+
+<section id="why">
+  <h2>Задача на сегодня</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Отсюда начинаем переворачивать стрелку. Оптический поток и шум из распознавания теперь пойдут на создание видео.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p>Сцена между <b>АбаБотом</b>? Смешай половину предыдущей сцены с половиной следующей — и готово.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Пополам — и Хару будет видна дважды, полупрозрачной, как призрак.</p></div>
+<div class="line "><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p><b>Хару</b>Я стану призраком?</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Общий ход — порядок на сегодня</h2>
+  <div class="box soft"><p style="margin:0">① Заполнение смешиванием создаёт призрака → ② перенос по движению (оптический поток) выглядит естественно, и fps повышается → ③ уровень шума меряем SNR → ④ исходную картинку и шум смешиваем в заданной доле. Если ④ выполнить в обратном порядке, получится диффузионная модель из серии 8.</p></div>
+  <nav class="toc box soft" aria-label="Оглавление шагов"><b>Шаги на сегодня</b><ol><li><a href="#s1">Смешивание двух сцен даёт призрака</a></li><li><a href="#s2">Переносим по движению и повышаем fps</a></li><li><a href="#s3">Меряем, сколько шума, через SNR</a></li><li><a href="#s4">Смешиваем исходную картинку с шумом в заданной доле</a></li></ol>
+  <a href="#chars">→ Дизайн видео на сегодня</a> · <a href="#code">→ Код</a> · <a href="#kg">→ Индекс знаний</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Шаг 1</span><span class="badge">Заполнение смешиванием</span>
+  <h2>Смешивание двух сцен даёт призрака</h2>
+  <p>Доктор показывает две сцены: Хару слева (A) и Хару справа (B). «Давайте сделаем промежуточную сцену». Самый простой способ — <b>смешать</b> две сцены.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> чтобы превратить видео 16 fps в 32 fps, между соседними сценами нужно создать по одной новой.</p><p><b>Где ломается:</b> если смешать две сцены пополам, Хару будет полупрозрачно видна дважды — слева и справа (призрак).</p><p><b>Проще говоря:</b> нужно знать, куда и откуда переехал объект, и перенести его вдоль этого пути (шаг 2).</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Что значит «смешать» в числах?</p></div><p class="note" style="margin:0">В школьной математике: взвешенное среднее</p><div class="eq">Промежуточная сцена = (1 − a) × A + a × B</div><table><tr><td>a</td><td>0 — это A, 1 — это B, 0.5 — посередине.</td></tr><tr><td>A, B</td><td>Яркость в одной и той же точке.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>В A в месте, где стоит Хару, яркость 200, в той же точке B — пустой фон 20.</p><p>a = 0.5: 0.5 × 200 + 0.5 × 20 = <b>110</b>. Хару стала полупрозрачной.</p><p>В месте, куда Хару пришла в B, тоже 0.5 × 20 + 0.5 × 200 = 110. Получились два полупрозрачных пятна Хару.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Значит, смешивание не переносит Хару, а раскладывает её пополам по двум местам.</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> — две фотографии, наложенные при печати: получается фото с человеком, снятым дважды.</div><div><b>В видеомонтаже</b> переход «растворение» (dissolve) — это и есть смешивание. Для смены сцен он годится, а для заполнения движения — нет.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Если a = 0.25, где будет видна Хару?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p>На четверти пути <b>АбаБота</b> — один день, один человек.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Смешивание не переносит объект. Будут видны тёмная и светлая Хару. Проверим.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Ду Ру"><p><b>Хару</b>Слева 75% тёмная, справа 25% светлая. Обе на своих местах.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Эксперимент — смешивание и перенос</h4><canvas id="c1" width="640" height="230"></canvas><div class="ctl"><label>Положение промежуточного кадра a <input type="range" id="a1" min="0" max="1" step="0.05" value="0.5"><output for="a1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Сверху: смешивание (кроссфейд). Снизу: перенос по движению.</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>При смешивании Хару не двигается, меняется только её яркость.</li><li>При переносе Хару реально смещается в зависимости от a.</li><li>Чтобы перенести, нужно знать «насколько и куда» — это оптический поток из серии 2.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_interp.mp4" poster="../../video/ep05_interp.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Сверху — смешивание (появляется призрак), снизу — перенос по движению. Исходные две сцены одни и те же.</div></div></div>
+  
+  
+  <p class="limit"><b>Важно:</b> если движение очень мало, разницы между смешиванием и переносом почти нет. Она заметна, когда движение больше размера объекта.</p>
+  <div class="quiz" data-ok="0.5 × 180 + 0.5 × 60 = 120입니다." data-hint="두 값의 평균입니다."><div class="qq">Проверка — A даёт яркость 180, та же точка в B — 60. Что получится при смешивании с a = 0.5?</div><div class="opts"><button data-ok="0">60</button><button data-ok="1">120</button><button data-ok="0">180</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Шаг 2</span><span class="badge">Заполнение по движению</span>
+  <h2>Переносим по движению и повышаем fps</h2>
+  <p>Теперь используем оптический поток. Если Хару прошла из A в B 340 пикселей, в промежуточном кадре её нужно поставить на <b>долю a</b> пути. Нейросеть вроде RIFE сама оценивает движение в промежуточной точке.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> генеративной модели выгоднее создавать меньше кадров в секунду (серия 1). Но низкий fps выглядит рывками.</p><p><b>Где ломается:</b> смешивание даёт призраков, а простой повтор одного и того же кадра всё равно выглядит рывками.</p><p><b>Проще говоря:</b> по движению между соседними сценами считаем, где что окажется в промежуточной точке. Закрытые места берём из той сцены, которая их видит.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Если удвоить fps, сколько станет кадров?</p></div><p class="note" style="margin:0">В школьной математике: умножение</p><div class="eq">Положение в промежуточной точке = позиция A + a × движение,   новое число кадров = (исходное − 1) × множитель + 1</div><table><tr><td>движением</td><td>Путь от A до B (оптический поток).</td></tr><tr><td>Множитель</td><td>Целевой fps ÷ исходный fps.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Хару из 40 переехала в 380, то есть на 340 пикселей. a = 0.25 → 40 + 0.25 × 340 = <b>125</b>.</p><p>Видео Wan 14B: 16 fps, 81 кадр. Поднимаем до 32 fps: (81 − 1) × 2 + 1 = <b>161 кадр</b>.</p><p>Между каждыми из 80 пар кадров создаём по одному — получаем 80 новых кадров. Длина остаётся примерно 5 секунд.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Крайние кадры оставляем, добавляем только промежуточные, поэтому и получается «−1, +1».</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> — как аниматор, который между ключевыми кадрами (важными сценами) рисует промежуточные (связующие).</div><div><b>В видеопроизводстве</b> для локальной Wan 14B (16 fps) на этапе подъёма до 32 fps планируется интерполяция вроде RIFE.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Если поднимать 16 fps до 24 fps, куда ставить промежуточные сцены?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p>Между каждыми двумя сценами <b>АбаБота</b> ставь по одной.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Тогда получится 32 fps. 24 ÷ 16 = 1.5 раза, позиции будут неравномерными. Посчитаем.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>Новые кадры 24 fps попадают на моменты 0, 0.67, 1.33, 2… исходных кадров. Многие места не совпадают с исходными кадрами.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Эксперимент — расчёт повышения fps</h4><div class="ctl"><label>Исходный fps <select id="sf2"><option>8</option><option>12</option><option selected>16</option><option>24</option></select></label><label>Целевой fps <select id="tf2"><option>24</option><option>30</option><option selected>32</option><option>48</option><option>60</option></select></label><label>Исходное число кадров <input type="range" id="nf2" min="9" max="161" step="4" value="81"><output for="nf2"></output></label></div><canvas id="c2" width="640" height="120"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">Серые метки — исходные кадры, бирюзовые — моменты кадров целевого fps (только первая секунда).</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Если целевой fps кратен исходному, исходные кадры остаются, добавляются только промежуточные.</li><li>Если кратность дробная, большинство кадров придётся создавать заново, и ошибки растут. Поэтому 16 → 32 и 24 → 48 выглядят чище.</li><li>Чем больше промежуточных кадров, тем чаще размываются закрытые места (например, тело за рукой).</li></ol>
+  
+  
+  
+  <p class="limit"><b>Важно:</b> RIFE (2022) напрямую оценивает движение в промежуточный момент нейросетью, но плохо заполняет быстрый поворот и появляющиеся впервые объекты (комната, открывающаяся при распахивании двери).</p>
+  <div class="quiz" data-ok="(25 − 1) × 2 + 1 = 49장입니다." data-hint="(원래 − 1) × 배수 + 1."><div class="qq">Проверка — сколько кадров будет в видео 12 fps из 25 кадров, если поднять до 24 fps?</div><div class="opts"><button data-ok="0">48 кадров</button><button data-ok="1">49 кадров</button><button data-ok="0">50 кадров</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Шаг 3</span><span class="badge">Измеряем шум</span>
+  <h2>Меряем, сколько шума, через SNR</h2>
+  <p>Моа говорит: «Это видео зернистое. А насколько — можно сказать числом?» Измеряем, насколько сигнал (исходная картинка) сильнее шума, через <b>SNR</b>.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> генеративная модель начинает с шума, поэтому нужно знать численно, сколько шума осталось.</p><p><b>Где ломается:</b> если смотреть только на величину шума, один и тот же шум выглядит по-разному в зависимости от яркости исходной картинки.</p><p><b>Проще говоря:</b> сравниваем разброс сигнала и разброс шума. Отношение меняется слишком сильно, поэтому записываем его в шкале с шагом 10 раз (дБ).</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Как считать дБ?</p></div><p class="note" style="margin:0">Для любознательных: десятичный логарифм</p><div class="eq">SNR(дБ) = 10 × log₁₀(дисперсия сигнала ÷ дисперсия шума)</div><table><tr><td>Дисперсия</td><td>Квадрат величины колебаний (стандартного отклонения).</td></tr><tr><td>log₁₀</td><td>Сколько раз умножено на 10. log₁₀ 100 = 2.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Колебания сигнала 50, шума 5: дисперсия 2 500 ÷ 25 = 100 → 10 × log₁₀ 100 = <b>20 дБ</b>.</p><p>Шум 50: 2 500 ÷ 2 500 = 1 → 10 × log₁₀ 1 = <b>0 дБ</b>. Сигнал и шум одинаковы.</p><p>Шум 100: 2 500 ÷ 10 000 = 0.25 → 10 × log₁₀ 0.25 ≈ <b>−6 дБ</b>. Шум сильнее сигнала.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Ниже 0 дБ картинка тонет в шуме.</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> — как измерить, насколько слышен друг в шумном кафе, и записать числом.</div><div><b>В видеопроизводстве</b> диффузионная модель серии 8 начинает с почти чистого шума (SNR близко к −∞) и постепенно повышает SNR, создавая видео.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Если шум удвоить, на сколько дБ упадёт SNR?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот</b> удваивает — значит, вдвое меньше.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Дисперсия — квадрат, поэтому в четыре раза. Посмотрим в дБ слайдером.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Моа</b>Шум 25 → 50, вдвое — примерно −6 дБ. Каждое удвоение шума — минус 6 дБ.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Эксперимент — величина шума и SNR</h4><canvas id="c3" width="640" height="236"></canvas><div class="ctl"><label>Величина шума σ <input type="range" id="ns3" min="0" max="120" step="5" value="25"><output for="ns3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">К рисунку Сии добавлен шум. Колебания сигнала измерены по самой картинке.</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Каждое удвоение шума снижает SNR примерно на 6 дБ.</li><li>Около 0 дБ форма ещё узнаётся, но мелкие детали (резинка, зрачок) пропадают первыми.</li><li>Поэтому диффузионная модель сначала создаёт крупную форму, а мелкие детали — позже.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_noise.mp4" poster="../../video/ep05_noise.jpg" controls muted loop playsinline preload="none"></video><div class="cap">К рисунку Сии постепенно добавили шум, а потом убрали. Мелкие детали исчезают первыми, крупная форма держится дольше.</div></div></div>
+  
+  
+  <p class="limit"><b>Важно:</b> здесь использован гауссов шум, добавляемый отдельно к каждому пикселю. Реальный шум камеры или сжатия выглядит иначе.</p>
+  <div class="quiz" data-ok="log₁₀ 1,000 = 3, 10 × 3 = 30dB입니다." data-hint="1,000은 10을 세 번 곱한 값입니다."><div class="qq">Проверка — дисперсия сигнала ÷ дисперсия шума = 1 000. Чему равен SNR?</div><div class="opts"><button data-ok="0">10dB</button><button data-ok="1">30dB</button><button data-ok="0">1,000dB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Шаг 4</span><span class="badge">Доля смешивания шума</span>
+  <h2>Смешиваем исходную картинку с шумом в заданной доле</h2>
+  <p>Теперь почти готовы перевернуть стрелку полностью. Если заранее задать правило, как исходная картинка смешивается с шумом в <b>заданной доле</b>, позже можно пройти это правило в обратном порядке и получить картинку из шума.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> если добавлять шум как попало, при обратном ходе неясно, сколько шума было добавлено.</p><p><b>Где ломается:</b> как в шаге 3, если просто добавлять шум, общая яркость будет расти, и числа станут «прыгать».</p><p><b>Проще говоря:</b> исходную картинку умножаем на √ᾱ, шум — на √(1−ᾱ). Сумма квадратов весов всегда равна 1, поэтому общая величина сохраняется.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Зачем корень?</p></div><p class="note" style="margin:0">Для любознательных: корень и теорема Пифагора</p><div class="eq">Смешанная картинка = √ᾱ × исходная картинка + √(1 − ᾱ) × шум</div><table><tr><td>ᾱ</td><td>Доля, которая остаётся от исходной картинки (1 — полностью исходная, 0 — чистый шум).</td></tr><tr><td>(√ᾱ)² + (√(1−ᾱ))²</td><td>ᾱ + (1 − ᾱ) = 1. Общая величина колебаний постоянна.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>ᾱ = 0.81: √0.81 = 0.9, √0.19 ≈ 0.436.</p><p>Исходный пиксель 1.0, шум −0.5: 0.9 × 1.0 + 0.436 × (−0.5) ≈ 0.9 − 0.218 = <b>0.682</b>.</p><p>При ᾱ = 0 исходная картинка умножается на 0, остаётся только шум. Картинка полностью исчезает.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Если знать долю смешивания, можно и вычесть её обратно!</p></div></div></div>
+  <div class="daily"><div><b>В быту</b> — краска, смешанная с водой в заданной пропорции: зная пропорцию, можно вычислить, сколько было краски.</div><div><b>В видеопроизводстве</b> DDPM из серии 8 уменьшает ᾱ от 1 к близкому к 0 за 1 000 шагов.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Если ᾱ = 0.5, исходная картинка остаётся наполовину?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p>У <b>АбаБота</b> ᾱ равно 0.5, значит и изображение вдвое слабее, и шум вдвое слабее.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила</b>Веса — это корни. Посчитаем √0.5.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия</b>√0.5 ≈ 0.707. Вес картинки и вес шума оба 0.707. Не половина, а примерно по 71%.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Эксперимент — смешивание с ᾱ</h4><canvas id="c4" width="640" height="236"></canvas><div class="ctl"><label>ᾱ (доля, которая остаётся от исходной картинки) <input type="range" id="ab4" min="0" max="1" step="0.01" value="0.81"><output for="ab4"></output></label></div><div class="out" id="o4"></div></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>При уменьшении ᾱ от 1 к 0 картинка постепенно тонет в шуме. Крупная форма держится, мелкие детали исчезают первыми.</li><li>Сумма квадратов весов равна 1, поэтому общая величина колебаний на всём кадре постоянна.</li><li>Обратный путь — шаг за шагом от шума к картинке — это диффузионная модель из серии 8.</li></ol>
+  
+  
+  <div class="box plan"><span class="badge plan">Планируется локальная генерация Wan</span><p style="margin:6px 0 0">В серии 8 планируется запустить локально реальную генерацию видео (Wan 2.2), которая идёт по этому правилу в обратном порядке. Пока только экспериментируем со смешиванием.</p></div>
+  <p class="limit"><b>Важно:</b> реальные диффузионные модели смешивают не пиксели напрямую, а сжатое представление (латентное пространство, шаг 2 серии 8).</p>
+  <div class="quiz" data-ok="√0.36 = 0.6입니다. 잡음 무게는 √0.64 = 0.8입니다." data-hint="ᾱ의 제곱근입니다."><div class="qq">Проверка — если ᾱ = 0.36, каков вес исходной картинки?</div><div class="opts"><button data-ok="0">0.36</button><button data-ok="1">0.6</button><button data-ok="0">0.8</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Дизайн видео на сегодня — Ха-ру, Сия и Моа</h2>
+  <p>Сегодня определяем <b>базу интерполяции</b> для видео трёх персонажей.</p>
+<div class="scroll"><table class="t"><tr><th>Как сделать</th><th>Исходное</th><th>После интерполяции</th><th>Заметки</th></tr>
+<tr><td>Wan 2.2 5B</td><td>24 fps, 121 кадр</td><td>Оставить (если нужно, 48 fps, 241 кадр)</td><td>Поднимаем только в целое число раз</td></tr>
+<tr><td>Wan 2.2 14B</td><td>16 fps, 81 кадр</td><td>32 fps, 161 кадр</td><td>Создаём 80 промежуточных кадров</td></tr>
+<tr><td>Видео Хару Veo</td><td>24 fps, 192 кадра</td><td>Оставить</td><td>Уже плавное</td></tr></table></div>
+<p class="note">Сцены с сильным движением Хару (руки, волосы) при интерполяции легко размываются, нужна дополнительная проверка (характер движения: серия 0). Запись: interpolation в characters/motion_design.json.</p>
+</section>
+<section id="code">
+  <h2>Код — запустите эту страницу сами</h2>
+  <p>Основное для сравнения смешивания и переноса (ep05_interp) и смешивания шума (ep05_noise).</p>
+  <pre><code>mix = cv2.addWeighted(A, 1 - a, B, a, 0)      # шаг 1: смешивание (призрак)
+x = 40 + a * 340                              # шаг 2: перенос по движению
+frames_out = (81 - 1) * 2 + 1                 # 16 fps → 32 fps: 161 кадр
+snr_db = 10 * np.log10(signal.var() / noise.var())   # шаг 3
+x_t = np.sqrt(ab) * x0 + np.sqrt(1 - ab) * eps        # шаг 4</code></pre>
+  <p class="note">Полный код: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab-блокнот готовится (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Словарь терминов</h2>
+  <div class="scroll"><table class="t"><tr><th>слово</th><th>значение</th></tr><tr><td><b>Кроссфейд</b></td><td>Переход, при котором две сцены смешиваются с весами. При заполнении движения даёт призраков.</td></tr><tr><td><b>Интерполяция</b></td><td>Вычисление промежуточных значений.</td></tr><tr><td><b>RIFE</b></td><td>Нейросеть, которая напрямую оценивает движение в промежуточный момент и создаёт промежуточный кадр (2022).</td></tr><tr><td><b>SNR</b></td><td>Дисперсия сигнала ÷ дисперсия шума. Обычно записывается в дБ.</td></tr><tr><td><b>ᾱ</b></td><td>В диффузионной модели — доля, которая остаётся от исходной картинки.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Собрание аналогий — и где они перестают работать</h2>
+  <div class="scroll"><table class="t"><tr><th>Аналогия</th><th>Где здесь ошибка</th></tr><tr><td>Смешивание — как двойная фотография</td><td>Фотографии совмещаются случайно, а смешивание — намеренно, с точными пропорциями.</td></tr><tr><td>Ключевые и промежуточные кадры</td><td>Аниматор рисует промежуточные сцены заново, а интерполяция переносит пиксели соседних кадров. То, чего не было, она нарисовать не может.</td></tr><tr><td>Смешать краску с водой</td><td>Краску после смешивания не вернуть, а шум можно вычесть, зная пропорцию и сам шум.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Итоги — к следующему выпуску</h2>
+  <div class="scroll"><table class="t"><tr><th>шаг</th><th>строка</th><th>формула / правило</th></tr><tr><td>1</td><td>Смешивание даёт призрака</td><td>(1 − a)A + aB</td></tr><tr><td>2</td><td>Переносим по движению и поднимаем в целое число раз</td><td>(N − 1) × множитель + 1</td></tr><tr><td>3</td><td>Шум меряем через SNR</td><td>10 log₁₀(дисперсия сигнала ÷ дисперсия шума)</td></tr><tr><td>4</td><td>Смешиваем в заданной доле</td><td>√ᾱ x₀ + √(1 − ᾱ) ε</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор</b>Со следующей серии начинаем создавать. Сначала двигаем троих персонажей по правилам, которые задаёт человек: ключевые кадры, плавность, скелет.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Моа</b>Я хочу двигаться медленно и мягко.</p></div>
+</div>
+  <p><a href="../06_rule_based_motion/index.html">Серия 6 · Движение по правилам →</a></p>
+</section>
+<section id="refs">
+  <h2>Об авторе и ссылки</h2>
+  <p>Ан Сансон — доктор экономики, генеральный директор M-Robo. Пишет статьи по искусственному интеллекту и ведёт занятия в аспирантуре. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Об авторе</a></p>
+  <ol><li>Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.</li><li>Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.</li><li>motion_ai_series 6-3 Заполни промежутки — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html">ссылка</a></li></ol>
+  <p class="note">Числа на этой странице — <b>примерные значения</b> для понимания. Все видео созданы кодом tools/make_videos.py; люди и чужие работы не использовались.</p>
+</section>
+<section id="tip">
+  <h2>Советы для преподавателя</h2>
+  <h3>План занятия</h3><ol><li>30 минут: шаг 1 · 40 000. Смотрим два ролика рядом.</li><li>60 минут: все четыре шага.</li><li>Задание: в приложении для монтажа снимите смартфонное видео и сделайте два варианта — с переходом «растворение» и с замедлением (интерполяцией), сравните.</li></ol>
+  <h3>Частые заблуждения</h3>
+  <div class="scroll"><table class="t"><tr><th>Заблуждение</th><th>На самом деле</th></tr><tr><td>Смешать пополам — значит получить промежуточную сцену</td><td>Объект появляется в двух местах полупрозрачно.</td></tr><tr><td>fps можно поднимать в любое число раз</td><td>Если не в целое число раз, большую часть сцен придётся создавать заново.</td></tr><tr><td>ᾱ = 0.5 — значит, картинка наполовину</td><td>Вес равен √0.5 ≈ 0.71.</td></tr></table></div>
+  <h3>Вопросы для проверки (нажмите, чтобы раскрыть ответ)</h3><details><summary>Если шум вырос с σ = 10 до 40, на сколько дБ упадёт SNR?</summary><p style='margin:0'>Дисперсия выросла в 16 раз → 10 × log₁₀ 16 ≈ 12 дБ вниз.</p></details><details><summary>Сколько кадров получится, если 49 кадров 16 fps поднять до 48 fps?</summary><p style='margin:0'>(49 − 1) × 3 + 1 = 145 кадров.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Указатель знаний — искать на этой странице</h2>
+  <p class="note">Разделено на: концепция (Concept) · метод (Method) · применение (Application) · аналогия (Analogy) · открытый вопрос (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Метод</span> Кроссфейд</li><li><span class="badge tag">Метод</span> Интерполяция движения (RIFE)</li><li><span class="badge tag">Концепция</span> SNR и дБ</li><li><span class="badge tag">Концепция</span> Доля смешивания шума ᾱ</li><li><span class="badge tag">Применение</span> Интерполяция Wan 16 fps → 32 fps</li><li><span class="badge tag">Аналогия</span> Ключевые и промежуточные кадры</li><li><span class="badge tag">Открытый вопрос</span> Что делать, если нужно нарисовать то, чего не было</li></ul>
+</section>
+<section id="export">
+  <h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+  <p>Скачайте концепции и библиографию этой страницы в машиночитаемом формате.</p>
+  <p><button id="dl-json">Скачать JSON-LD</button> <button id="dl-bib">Скачать BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep05", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Шум и промежуточные кадры", "isPartOf": {"@type": "CreativeWorkSeries", "name": "A machine that sees video, a machine that makes video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Кроссфейд", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Интерполяция движения (RIFE)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "SNR и дБ", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Доля смешивания шума ᾱ", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Интерполяция Wan 16 fps → 32 fps", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Ключевые и промежуточные кадры", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Что делать, если нужно нарисовать то, чего не было", "additionalType": "OpenQuestion"}], "citation": ["Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.", "Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.", "motion_ai_series 6-3 Заполни промежутки"]}, "bib": "@misc{ref1,\n  note = {Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.}\n}\n@misc{ref2,\n  note = {Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-3 Заполни промежутки},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise_inbetween__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ru": "Шум"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance", "ru": "Дисперсия"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/snr-db", "type": "Concept", "label": {"ko": "신호 대 잡음비 (dB)", "en": "Signal-to-noise ratio"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#tip", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "data", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10 × log₁₀(신호 세기 ÷ 잡음 세기)"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/time-series", "type": "Topic", "label": {"ko": "시계열 예측", "en": "Time-series forecasting"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/snr-db", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#tip", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/shuffling"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/turnaround"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/snr-db","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"신호 대 잡음비 (dB)","@language":"ko"},{"@value":"Signal-to-noise ratio","@language":"en"}],"skos:definition":[{"@value":"10 × log₁₀(신호 세기 ÷ 잡음 세기)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#tip","lab:broader":[{"@id":"lab:topic/time-series"}],"skos:broader":[{"@id":"lab:topic/time-series"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/time-series","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시계열 예측","@language":"ko"},{"@value":"Time-series forecasting","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Серия 5 · Шум и промежуточные кадры — машина, которая смотрит видео; машина, которая создаёт видео", "number": "06", "series": "Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/shuffling", "lab:concept/variance", "lab:concept/diffusion", "lab:concept/turnaround"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/05_noise_inbetween/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Машина, которая смотрит видео; машина, которая создаёт видео · Серия 5 · v0.1 (2026-12-19) · Текст · Ан Сансун (генеральный директор M-Robo)</p>
+  <p>Источники: Huang et al. (2022) RIFE, Ho et al. (2020) DDPM, отношение сигнал/шум (SNR). Числа условные, их можно пересчитать скриптами из tools/. Иллюстрации персонажей © Ан Сансун.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

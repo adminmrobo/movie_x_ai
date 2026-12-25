@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chương 1 · Video là số — Máy nhìn video, máy tạo video</title>
+<meta name="description" content="Tự tính trực tiếp RGB của pixel, fps, kích thước gốc của một video, và nguyên lý của codec chỉ lưu phần thay đổi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 1 · Video là số">
+<meta property="og:description" content="Tự tính trực tiếp RGB của pixel, fps, kích thước gốc của một video, và nguyên lý của codec chỉ lưu phần thay đổi.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep01.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 1 · Video là số — Máy nhìn video, máy tạo video">
+<meta name="dc.title" content="Chương 1 · Video là số — Máy nhìn video, máy tạo video">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy xem video, máy tạo video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy nhìn video, máy tạo video</a> · Chương 1 · <a href="../00_math_stats/index.html">← Chương 0</a> · <a href="../02_rule_based_seeing/index.html">Chương 2 →</a></div>
+  <h1>Video là các con số</h1>
+  <p class="sub">Một pixel là ba con số, một giây là 24 bức ảnh. Tính xem video 8 giây có Hạ nặng bao nhiêu megabyte trước khi nén, và làm sao giảm xuống còn 2,6 MB.</p>
+  <p class="by">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1 (2026-12-19) · Tài liệu tham chiếu: ITU-R BT.601 (trọng số độ sáng), H.264/AVC (ITU-T H.264)</p>
+  <p><span class="badge">Chương 1</span><span class="badge live">Bản nháp công khai</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep01.webp" alt="Sia dùng đèn pin chiếu ánh sáng đỏ, xanh lá và xanh dương lên màn hình pixel phát sáng, còn AbaBot nhảy ngạc nhiên khi gảy bàn tính (ảnh bìa chibi, tạo bằng GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Dành cho người mới — tóm tắt ba dòng</h3>
+    <ol class="three"><li><b>Học gì:</b> đếm từng con số tạo nên video thật (ba màu, số khung mỗi giây, kích thước ngang·dọc).</li><li><b>Vì sao cần biết:</b> Con số này giải thích vì sao mô hình tạo video nặng và chậm, và vì sao ta phải thử nghiệm với độ phân giải và độ dài được giảm bớt.</li><li><b>Dùng ở đâu:</b> Khi chọn độ phân giải, fps và độ dài trong công cụ tạo video, và khi nén tệp kết quả.</li></ol>
+    <details><summary>Giải thích từ và viết tắt xuất hiện trong trang này</summary><p style="margin:0">RGB (đỏ·lục·lam) · fps (số khung hình mỗi giây) · độ phân giải (số pixel ngang × số pixel dọc) · codec (quy tắc nén và giải nén video) · khung khóa (cảnh được lưu nguyên vẹn) · MB (megabyte, 1 triệu byte)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Nhân vật</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><b>Tiến sĩ</b> giải thích. Mỗi bước mở bằng câu hỏi và đóng bằng diễn giải.</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Trợ lý Hạ"><b>Trợ lý Hạ</b> hỏi thay độc giả trong ô công thức. Nhân vật chính của video.</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><b>Nhà nghiên cứu ruồi giấm</b> nghi ngờ từ nguyên lý và đề xuất thí nghiệm.</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> vội kết luận từ kết quả và thường sai.</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Thực tập sinh Sia"><b>Thực tập sinh Sia</b> đọc số một cách điềm tĩnh.</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Thực tập sinh Moa"><b>Thực tập sinh Moa</b> chậm nhưng kiểm tra kết quả kỹ lưỡng.</div></div>
+</section>
+
+<section id="why">
+  <h2>Bài tập hôm nay</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Ở bài trước, bạn đã xem đoạn video 8 giây Haru tạo bằng Veo. Dung lượng tệp là 2,6MB.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>8 giây mà chỉ 2,6MB thì đó chẳng phải là kích thước thật của video sao?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Khi giải nén, nó sẽ lớn hơn nhiều. Đếm từng con số là thấy ngay.</p></div>
+<div class="line "><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p><b>Haru</b>Để em đếm xem video của em thật ra lớn cỡ nào!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Mạch chính — thứ tự sẽ học hôm nay</h2>
+  <div class="box soft"><p style="margin:0">① Một pixel = ba con số → ② 1 giây = nhiều khung hình (fps) → ③ ngang × dọc × 3 × fps × giây = kích thước gốc → ④ chỉ lưu phần thay đổi để giảm (codec). Con số ở bước ③ chính là lý do ở bài 8 ta phải tạo video 'thu nhỏ'.</p></div>
+  <nav class="toc box soft" aria-label="Mục lục các bước"><b>Các bước hôm nay</b><ol><li><a href="#s1">Một pixel là ba con số</a></li><li><a href="#s2">Số khung hình trong 1 giây quyết định độ mượt của chuyển động</a></li><li><a href="#s3">Video 8 giây trước khi nén là 531MB</a></li><li><a href="#s4">Chỉ lưu phần thay đổi thì giảm đi hàng chục lần</a></li></ol>
+  <a href="#chars">→ Thiết kế video hôm nay</a> · <a href="#code">→ Mã chạy</a> · <a href="#kg">→ Chỉ mục tri thức</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Pixel và màu</span>
+  <h2>Một pixel là ba con số</h2>
+  <p>Tiến sĩ chỉ vào một điểm trên mái tóc hồng của Haru. "Điểm này được ghi bằng số như thế nào nhỉ?" Một điểm trên màn hình là <b>ba cường độ: đỏ, lục, lam</b>. Mỗi cái từ 0 đến 255.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Máy không hiểu màu 'hồng' như một từ, mà chỉ xử lý bằng số.</p><p><b>Chỗ dễ vướng khi làm thẳng:</b> Nếu ghi màu bằng một con số duy nhất thì chỉ còn độ sáng, mất hết sắc màu.</p><p><b>Nói đơn giản:</b> Ghi từng màu cơ bản của ánh sáng bằng một số, còn độ sáng mà mắt người cảm nhận thì tính bằng cách gán trọng số khác nhau cho ba số đó.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Độ sáng mà mắt người cảm nhận có phải chỉ lấy trung bình ba số không?</p></div><p class="note" style="margin:0">Theo toán học trường học: trung bình có trọng số</p><div class="eq">Độ sáng Y = 0,299 × R + 0,587 × G + 0,114 × B</div><table><tr><td>R, G, B</td><td>Cường độ đỏ·lục·lam (0~255).</td></tr><tr><td>0.587</td><td>Mắt người nhạy nhất với màu lục nên trọng số của nó lớn nhất.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Tính độ sáng của màu vàng (R 255, G 200, B 0).</p><p>0.299 × 255 = 76.2, 0.587 × 200 = 117.4, 0.114 × 0 = 0.</p><p>Kết quả: <b>khoảng 194</b>. Nếu lấy trung bình đơn giản (255 + 200 + 0) ÷ 3 = 152, sẽ tối hơn cảm nhận thực tế.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Lục có trọng số lớn nên màu vàng trông sáng, đúng không.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống như điều chỉnh độ sáng của ba đèn pin (đỏ·lục·lam) chiếu lên tường để tạo màu, thay vì dùng sơn.</div><div><b>Trong công việc video</b> nén video lưu độ sáng (Y) chi tiết, còn màu thì ít chi tiết hơn, vì mắt người nhạy với thay đổi độ sáng hơn.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu kéo màu lam lên 255 thì độ sáng có tăng nhiều không?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Kéo lên tới 255 rồi thì chắc sáng lên nhiều lắm chứ.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Cô vừa nói trọng số của lam là 0,114. Thử kéo riêng thanh lam lên xem.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Từ đen, nếu chỉ kéo lam lên 255 thì độ sáng chỉ là 29 thôi. Còn chỉ kéo lục lên thì là 150.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Thử nghiệm — tạo màu bằng ba con số</h4><canvas id="c1" width="640" height="120"></canvas><div class="ctl"><label>R <input type="range" id="r1" min="0" max="255" value="240"><output for="r1"></output></label><label>G <input type="range" id="g1" min="0" max="255" value="120"><output for="g1"></output></label><label>B <input type="range" id="b1" min="0" max="255" value="170"><output for="b1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Giá trị ban đầu là màu gần với mái tóc hồng của Haru (giá trị ví dụ).</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Cùng là 255 nhưng lục làm độ sáng tăng nhiều, còn lam tăng ít.</li><li>Một bức ảnh là tập hợp ba con số như vậy với số lượng bằng ngang × dọc.</li><li>Mô hình tạo sinh cuối cùng cũng chính là tạo ra các con số này. Hiện tượng màu loang hoặc nhuộm sai cũng là sai sót của các con số này.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> Video thực tế xử lý màu theo cách khác nhau tùy màn hình (không gian màu), và trọng số độ sáng cũng hơi khác nhau theo tiêu chuẩn. Ở đây dùng giá trị BT.601 phổ biến nhất.</p>
+  <div class="quiz" data-ok="0.587 × 255 ≈ 150입니다." data-hint="초록의 무게 0.587만 곱하면 됩니다."><div class="qq">Câu hỏi kiểm tra — Độ sáng Y của (R 0, G 255, B 0) xấp xỉ bao nhiêu?</div><div class="opts"><button data-ok="0">29</button><button data-ok="0">76</button><button data-ok="1">150</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Số khung hình mỗi giây</span>
+  <h2>Số khung hình trong 1 giây quyết định độ mượt của chuyển động</h2>
+  <p>AbaBot hỏi: "Video phải lấp đầy 1 giây bằng bao nhiêu khung hình?" Càng nhiều thì càng mượt nhưng số liệu cũng tăng theo. Số khung hình này gọi là <b>fps</b>.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Phải chia cảnh chuyển động thành nhiều bức ảnh để hiển thị.</p><p><b>Chỗ dễ vướng khi làm thẳng:</b> Ít khung hình thì bị giật, nhiều thì số lượng cần lưu tăng lên.</p><p><b>Nói đơn giản:</b> Chọn theo mục đích. Phim thường 24 khung, mô hình tạo sinh thường làm 16 hoặc 24 khung rồi sau đó lấp khoảng giữa (bài 5).</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">24fps thì mỗi khung hiển thị trong bao lâu?</p></div><p class="note" style="margin:0">Theo toán học trường học: phép chia</p><div class="eq">Thời gian của một khung = 1000ms ÷ fps</div><table><tr><td>ms</td><td>mili giây. 1 giây = 1000ms.</td></tr><tr><td>fps</td><td>Số khung hình hiển thị trong 1 giây.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>24fps: 1000 ÷ 24 = <b>41.7ms</b>.</p><p>12fps: 1000 ÷ 12 = 83.3ms. 6fps: 166.7ms.</p><p>Wan 2.2 14B tạo ở 16fps (62,5ms), 5B tạo ở 24fps (41,7ms).</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">6fps thì mỗi khung nằm yên 0,17 giây. Thảo nào nó trông bị giật.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống như lật nhanh các hình vẽ ở góc vở, càng lật nhanh chuyển động càng mượt.</div><div><b>Trong công việc video</b> hoạt hình pixel 16-bit thường cố ý làm ở 8~12fps để tạo 'cảm giác giật cục'.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Quả bóng nảy ở 6fps và 24fps trông khác nhau bao nhiêu?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Quả bóng nảy y như nhau, chắc chẳng khác gì.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Khoảnh khắc nảy có thể lọt giữa các khung. Thử tự đổi xem.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Ở 6fps, khoảnh khắc chạm đất hay bị bỏ qua nên quả bóng trông như bị nảy giữa không trung.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Thử nghiệm — cùng chuyển động, khác fps</h4><div class="ctl" id="b2"><span>fps</span><button data-v="6">6</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="24" class="on">24</button><button data-v="60">60</button></div><canvas id="c2" width="640" height="200"></canvas><div class="out" id="o2"></div></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Khi fps thấp, khoảnh khắc nhanh (lúc chạm đất) lọt vào giữa các khung và biến mất.</li><li>Tăng fps gấp đôi thì số hình cần lưu cũng gấp đôi.</li><li>Vì vậy mô hình tạo sinh thường tạo ở fps thấp và kết hợp cách tính toán để lấp khoảng giữa (bài 5).</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_fps.mp4" poster="../../video/ep01_fps.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Từ trên xuống là 6, 12, 24fps với cùng quả bóng nảy. Video 3 giây tạo bằng code.</div></div></div>
+  
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> fps mà mắt người thấy là mượt phụ thuộc vào tốc độ chuyển động và kích thước màn hình.</p>
+  <div class="quiz" data-ok="1000 ÷ 16 = 62.5ms입니다." data-hint="1000을 fps로 나눕니다."><div class="qq">Câu hỏi kiểm tra — Mỗi khung của Wan 2.2 14B (16fps) hiển thị trong bao nhiêu ms?</div><div class="opts"><button data-ok="0">41.7ms</button><button data-ok="1">62.5ms</button><button data-ok="0">83.3ms</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Kích thước một video</span>
+  <h2>Video 8 giây trước khi nén là 531MB</h2>
+  <p>Bây giờ đếm bằng số video Veo của Haru (1280×720, 24fps, 8 giây). <b>ngang × dọc × 3 màu × số khung</b>.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Để hiểu vì sao tạo video nặng, phải biết lượng số liệu đang xử lý.</p><p><b>Chỗ dễ vướng khi làm thẳng:</b> Chỉ nghĩ về kích thước một bức ảnh thì không hình dung được video lớn đến mức nào.</p><p><b>Nói đơn giản:</b> Lấy số con số của một khung nhân với số khung trong 1 giây, rồi nhân với số giây.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Chỉ cần nhân thôi à?</p></div><p class="note" style="margin:0">Theo toán học trường học: phép nhân</p><div class="eq">Kích thước gốc (byte) = ngang × dọc × 3 × fps × giây</div><table><tr><td>3</td><td>Ba con số R, G, B. Mỗi số là 1 byte (0~255).</td></tr><tr><td>fps × giây</td><td>Tổng số khung hình. 24 × 8 = 192 khung.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Một khung: 1280 × 720 × 3 = <b>2.764.800 byte</b> (khoảng 2,8MB).</p><p>1 giây: 2.764.800 × 24 = 66.355.200 byte. 8 giây: × 8 = <b>530.841.600 byte (khoảng 531MB)</b>.</p><p>Tệp thật là 2.647.444 byte (khoảng 2,6MB). 531MB ÷ 2,6MB ≈ <b>giảm khoảng 200 lần</b>.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Giảm đi 200 lần! Làm thế nào mà nén được vậy?</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> gửi 192 bức ảnh không nén thì có thể lên tới vài GB, nhưng tệp video chứa cùng nội dung chỉ vài MB.</div><div><b>Trong công việc video</b> lý do chạy thử Wan cục bộ trước ở 544×960, 2 giây chính là phép nhân này. Giảm kích thước thì số liệu phải xử lý giảm đi nhiều lần.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nâng độ phân giải lên 1920×1080 thì kích thước tăng bao nhiêu lần?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>1920 gấp 1,5 lần 1280 nên là 1,5 lần chứ gì.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Ngang và dọc tăng cùng lúc. Tính bằng máy tính thử xem.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>1,5 × 1,5 = 2,25 lần. Với 8 giây thì tăng lên khoảng 1.194MB.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Thử nghiệm — tính kích thước gốc theo độ phân giải, fps và độ dài</h4><div class="ctl"><label>Độ phân giải <select id="q3"><option value="1280x720" selected>1280×720 (video Veo của Haru)</option><option value="1920x1080">1920×1080</option><option value="544x960">544×960 (thử nghiệm cục bộ)</option><option value="832x480">832×480</option></select></label><label>fps <input type="range" id="f3" min="8" max="60" step="1" value="24"><output for="f3"></output></label><label>Độ dài <input type="range" id="e3" min="1" max="20" step="1" value="8" data-unit="초"><output for="e3"></output></label></div><canvas id="c3" width="640" height="150"></canvas><div class="out" id="o3"></div></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Độ dài và fps làm kích thước tăng theo tỉ lệ, còn độ phân giải tăng theo tích hai chiều (ngang × dọc).</li><li>Mô hình tạo sinh phải tạo toàn bộ các con số này. Vì vậy mô hình bài 8 tạo video trong không gian đã thu nhỏ trước.</li><li>Thử nghiệm cục bộ giảm độ phân giải và độ dài để tiết kiệm nhiều con số, rồi mới làm lớn phần ưng ý.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> Ở đây tính mỗi màu là 1 byte. Video chỉnh sửa thực tế có thể dùng 10-bit trở lên, và trong tệp nén màu được lưu ít chi tiết hơn.</p>
+  <div class="quiz" data-ok="길이에 비례하므로 절반, 약 265MB입니다." data-hint="초만 절반이 되었습니다."><div class="qq">Câu hỏi kiểm tra — Ở 1280×720, 24fps, nếu giảm độ dài từ 8 giây xuống 4 giây thì kích thước gốc là bao nhiêu?</div><div class="opts"><button data-ok="0">khoảng 133MB</button><button data-ok="1">khoảng 265MB</button><button data-ok="0">khoảng 531MB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Codec</span>
+  <h2>Chỉ lưu phần thay đổi thì giảm đi hàng chục lần</h2>
+  <p>Moa hỏi: "Giảm 200 lần thì làm sao?" Bí mật là <b>các khung liền kề gần như giống nhau</b>. Cứ vài khung lưu nguyên một lần, phần còn lại chỉ ghi phần thay đổi.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Nếu lưu nguyên cả 192 khung thì thành 531MB.</p><p><b>Chỗ dễ vướng khi làm thẳng:</b> Nén từng bức ảnh riêng (nén ảnh) thì có giảm, nhưng không tận dụng được việc các khung gần như giống nhau.</p><p><b>Nói đơn giản:</b> Cứ vài khung lưu nguyên khung khóa, còn khoảng giữa chỉ lưu các khối khác với khung trước.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Chỉ lưu phần thay đổi thì giảm được bao nhiêu?</p></div><p class="note" style="margin:0">Theo toán học trường học: tỉ lệ</p><div class="eq">Lượng lưu ≈ số khung khóa + (số khung còn lại × tỉ lệ thay đổi)</div><table><tr><td>Khung khóa</td><td>Cảnh được lưu nguyên vẹn. Thường khoảng 1~2 giây một khung.</td></tr><tr><td>Tỉ lệ thay đổi</td><td>Tỉ lệ các khối khác với khung trước.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>8 giây 192 khung, khung khóa cứ 2 giây → 4 khung. Giả sử 188 khung còn lại chỉ có 10% số khối thay đổi.</p><p>Lượng lưu: 4 + 188 × 0,1 = 4 + 18,8 = <b>22,8 khung tương đương</b>.</p><p>192 ÷ 22,8 ≈ <b>giảm 8,4 lần</b>. Cộng thêm bước nén lại số liệu cho từng khối, tỉ lệ đạt tới 200 lần.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Nếu hình gần như không đổi thì gần như được lưu không tốn gì nhỉ!</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống như không viết nhật ký lại từ đầu mỗi ngày, mà chỉ ghi những điều khác với hôm qua.</div><div><b>Trong công việc video</b> nếu video tạo ra bị nhấp nháy thì mọi khối đều thay đổi, làm tệp lớn lên. Có thể đoán độ nhấp nháy qua kích thước tệp.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu cả khung hình sáng dần lên thì sao?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Vật thể vẫn y nguyên nên kích thước cũng không đổi chứ.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Độ sáng đổi thì mọi khối đều đổi. Thử nhấn nút ánh sáng xem.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Bật đèn thì tỉ lệ thay đổi thành 100% nên từ 8,4 lần thành 1 lần, không giảm gì cả.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Thử nghiệm — mức thay đổi của các khối</h4><canvas id="c4" width="640" height="200"></canvas><div class="ctl"><label>Kích thước vật thể chuyển động <input type="range" id="m4" min="0" max="60" step="1" value="10" data-unit="%"><output for="m4"></output></label><label>Khoảng cách khung khóa <input type="range" id="k4" min="1" max="8" step="1" value="2" data-unit="초"><output for="k4"></output></label><label><input type="checkbox" id="l4"> Thay đổi ánh sáng toàn màn hình</label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Dựa trên 8 giây 24fps (192 khung). Đây là giá trị ví dụ tính mà không tính bước nén lại số liệu cho từng khối.</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Nếu vật thể nhỏ và khung hình cố định thì lượng lưu giảm mạnh.</li><li>Nếu ánh sáng thay đổi hoặc máy quay rung thì mọi khối đều đổi và hiệu quả nén mất đi.</li><li>Việc 'tìm chuyển động' ở bài 2 cũng gặp đúng vấn đề này (thay đổi ánh sáng).</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep01_codec.mp4" poster="../../video/ep01_codec.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Bên trái là cảnh gốc, bên phải chỉ hiện các khối khác với khung trước (viền cam) bằng màu sáng.</div></div></div>
+  
+  
+  <p class="limit"><b>Điều cần lưu ý:</b> Các codec thực tế (như H.264) không thay thế nguyên khối, mà còn lưu cả 'khối được dịch chuyển từ đâu' (vector chuyển động), nên hiệu quả hơn nhiều. Ở đây chỉ trình bày dạng đơn giản nhất.</p>
+  <div class="quiz" data-ok="4 + 188 × 0.2 = 4 + 37.6 = 41.6장 분량입니다." data-hint="188에 0.2를 곱해 4를 더합니다."><div class="qq">Câu hỏi kiểm tra — 4 khung khóa, 20% trong 188 khung còn lại thay đổi thì lượng lưu tương đương bao nhiêu khung?</div><div class="opts"><button data-ok="0">22,8 khung</button><button data-ok="1">41,6 khung</button><button data-ok="0">192 khung</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Thiết kế video hôm nay — Hạ, Sia, Moa</h2>
+  <p>Hôm nay chúng ta quyết định <b>thông số cơ bản</b> cho video của ba nhân vật.</p>
+<div class="scroll"><table class="t"><tr><th>Mục đích</th><th>Độ phân giải</th><th>fps</th><th>Độ dài</th><th>Kích thước gốc</th></tr>
+<tr><td>Video Veo của Haru (đã có)</td><td>1280×720</td><td>24</td><td>8 giây</td><td>khoảng 531MB</td></tr>
+<tr><td>Thử nghiệm cục bộ (Wan 5B)</td><td>544×960</td><td>24</td><td>khoảng 5 giây (121 khung)</td><td>khoảng 190MB</td></tr>
+<tr><td>Bản chính cục bộ (Wan 14B)</td><td>544×960</td><td>16 → nội suy thành 32</td><td>khoảng 5 giây (81 khung)</td><td>khoảng 127MB</td></tr></table></div>
+<p class="note">544 × 960 × 3 × 121 = 189.573.120 byte, 544 × 960 × 3 × 81 = 126.904.320 byte. Ghi chép: characters/motion_design.json v1 (thông số).</p>
+</section>
+<section id="code">
+  <h2>Mã chạy — tự chạy trang này</h2>
+  <p>Đây là phần cốt lõi của việc đếm các khối thay đổi (ep01_codec) từ bài 1.</p>
+  <pre><code>for by in range(0, H, 16):            # chia thành khối 16×16
+    for bx in range(0, W, 16):
+        a = frame[by:by+16, bx:bx+16].astype(int)
+        b = prev[by:by+16, bx:bx+16]
+        if abs(a - b).max() &gt; 12:        # chỉ cần thay đổi một chút
+            changed += 1                 # chỉ lưu khối này
+raw = 1280 * 720 * 3 * 24 * 8          # 530.841.600 byte</code></pre>
+  <p class="note">Mã đầy đủ: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Sổ tay Colab đang chuẩn bị (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Giải thích thuật ngữ</h2>
+  <div class="scroll"><table class="t"><tr><th>Từ</th><th>Nghĩa</th></tr><tr><td><b>Pixel</b></td><td>Một điểm tạo nên bức ảnh. Ba con số màu.</td></tr><tr><td><b>RGB</b></td><td>Cường độ đỏ·lục·lam. Mỗi cái từ 0~255.</td></tr><tr><td><b>fps</b></td><td>Số khung hình hiển thị trong 1 giây.</td></tr><tr><td><b>Độ phân giải</b></td><td>Số pixel ngang × số pixel dọc.</td></tr><tr><td><b>Codec</b></td><td>Quy tắc nén (mã hóa) và giải nén (giải mã) video.</td></tr><tr><td><b>Khung khóa</b></td><td>Cảnh được lưu nguyên vẹn mà không tham chiếu khung trước.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Tập hợp ví dụ — và chỗ ví dụ sai</h2>
+  <div class="scroll"><table class="t"><tr><th>Phép ví</th><th>Chỗ sai ở đây</th></tr><tr><td>Pixel là ba đèn pin</td><td>Trên màn hình thực, ba đèn nhỏ sát nhau, nhưng các con số trong tệp không phải ánh sáng mà là giá trị được quy ước.</td></tr><tr><td>Codec là nhật ký chỉ ghi điều thay đổi</td><td>Codec thực tế còn thông minh hơn khi ghi cả 'đã dịch chuyển từ đâu'.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Tổng kết — sang chương sau</h2>
+  <div class="scroll"><table class="t"><tr><th>Bước</th><th>Một dòng</th><th>Công thức·quy tắc</th></tr><tr><td>1</td><td>Một pixel là ba con số</td><td>Y = 0.299R + 0.587G + 0.114B</td></tr><tr><td>2</td><td>fps quyết định độ mượt</td><td>Một khung = 1000ms ÷ fps</td></tr><tr><td>3</td><td>Kích thước gốc tính bằng phép nhân</td><td>Ngang × dọc × 3 × fps × giây</td></tr><tr><td>4</td><td>Chỉ lưu phần thay đổi</td><td>Khung khóa + phần còn lại × tỉ lệ thay đổi</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Bài sau sẽ tìm hiểu 'cái gì đã di chuyển' bằng quy tắc tìm phần thay đổi.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Vấn đề thay đổi ánh sáng cũng sẽ gặp lại ở đó đấy.</p></div>
+</div>
+  <p><a href="../02_rule_based_seeing/index.html">Bài 2 · Nhìn bằng quy tắc do con người đặt ra →</a></p>
+</section>
+<section id="refs">
+  <h2>Giới thiệu tác giả và tài liệu tham chiếu</h2>
+  <p>Ahn Sangsun — Tiến sĩ kinh tế học, Giám đốc điều hành M-Robo. Viết bài báo về trí tuệ nhân tạo và giảng dạy ở cao học. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a></p>
+  <ol><li>ITU-R BT.601 — Mã hóa màu cho truyền hình chuẩn — <a href="https://www.itu.int/rec/R-REC-BT.601">liên kết</a></li><li>ITU-T H.264 — Advanced video coding for generic audiovisual services — <a href="https://www.itu.int/rec/T-REC-H.264">liên kết</a></li><li>Kho mã công khai Wan 2.2 (cài đặt fps và độ phân giải) — <a href="https://github.com/Wan-Video/Wan2.2">liên kết</a></li></ol>
+  <p class="note">Các con số trên trang này là <b>giá trị ví dụ</b> để giúp hiểu. Tất cả video đều do tools/make_videos.py tạo bằng mã, không dùng video của người hay tác phẩm khác.</p>
+</section>
+<section id="tip">
+  <h2>Gợi ý cho người giảng dạy</h2>
+  <h3>Kế hoạch</h3><ol><li>30 phút: Tự làm phép nhân ở bước 3 với video điện thoại của học sinh.</li><li>60 phút: Bốn bước + hai video.</li><li>Bài tập: Quay cùng một video ở cảnh ánh sáng thay đổi và cảnh cố định, rồi so sánh kích thước tệp.</li></ol>
+  <h3>Hiểu lầm thường gặp</h3>
+  <div class="scroll"><table class="t"><tr><th>Hiểu lầm</th><th>Thực tế là</th></tr><tr><td>Tăng độ phân giải 1,5 lần thì kích thước cũng tăng 1,5 lần</td><td>Ngang và dọc tăng cùng lúc nên là 2,25 lần.</td></tr><tr><td>Kích thước tệp chính là kích thước thật của video</td><td>Trước khi nén thường lớn gấp hàng chục đến hàng trăm lần.</td></tr><tr><td>Tăng fps luôn luôn tốt</td><td>Số liệu tăng tương ứng nên chi phí tạo và lưu trữ tăng.</td></tr></table></div>
+  <h3>Bài tập kiểm tra (nhấn để mở lời giải)</h3><details><summary>832×480, 16fps, 5 giây: kích thước gốc là bao nhiêu?</summary><p style='margin:0'>832 × 480 × 3 × 16 × 5 = 95.846.400 byte (khoảng 96MB).</p></details><details><summary>Nếu một khung hiển thị trong 50ms thì là bao nhiêu fps?</summary><p style='margin:0'>1000 ÷ 50 = 20fps.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+  <p class="note">Chia thành Khái niệm (Concept) · Phương pháp (Method) · Ứng dụng (Application) · Ví dụ (Analogy) · Câu hỏi mở (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Khái niệm</span> RGB và trọng số độ sáng</li><li><span class="badge tag">Khái niệm</span> fps và thời gian một khung</li><li><span class="badge tag">Phương pháp</span> Tính kích thước gốc</li><li><span class="badge tag">Phương pháp</span> Khung khóa và lưu phần khác biệt</li><li><span class="badge tag">Ứng dụng</span> Chọn độ phân giải khi thử nghiệm cục bộ</li><li><span class="badge tag">Ẩn dụ</span> Nhật ký chỉ ghi điều thay đổi</li><li><span class="badge tag">Câu hỏi mở</span> Có thể đo độ nhấp nháy bằng kích thước tệp không</li></ul>
+</section>
+<section id="export">
+  <h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+  <p>Tải về khái niệm và tài liệu tham khảo của trang này ở dạng máy đọc được.</p>
+  <p><button id="dl-json">Tải JSON-LD</button> <button id="dl-bib">Tải BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep01", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Video là các con số", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Máy nhìn video, máy tạo video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "RGB và trọng số độ sáng", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "fps và thời gian một khung", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Tính kích thước gốc", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Khung khóa và lưu phần khác biệt", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Chọn độ phân giải khi thử nghiệm cục bộ", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Nhật ký chỉ ghi điều thay đổi", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Có thể đo độ nhấp nháy bằng kích thước tệp không", "additionalType": "OpenQuestion"}], "citation": ["ITU-R BT.601 — Mã hóa màu cho truyền hình chuẩn", "ITU-T H.264 — Advanced video coding for generic audiovisual services", "Kho mã công khai Wan 2.2 (cài đặt fps và độ phân giải)"]}, "bib": "@misc{ref1,\n  note = {ITU-R BT.601 — Mã hóa màu cho truyền hình chuẩn},\n  url = {https://www.itu.int/rec/R-REC-BT.601}\n}\n@misc{ref2,\n  note = {ITU-T H.264 — Advanced video coding for generic audiovisual services},\n  url = {https://www.itu.int/rec/T-REC-H.264}\n}\n@misc{ref3,\n  note = {Kho mã công khai Wan 2.2 (cài đặt fps và độ phân giải)},\n  url = {https://github.com/Wan-Video/Wan2.2}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__01_video_is_numbers__index", "nodes": [{"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/video-generation", "type": "Concept", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm", "genai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "vi": "Trung bình"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/video-generation", "type": "Topic", "label": {"ko": "영상 생성", "en": "Video generation"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__01_video_is_numbers__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/video-generation", "p": "lab:broader", "o": "lab:topic/video-generation", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#s1", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/video-generation"},{"@id":"lab:concept/mean"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/video-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/video-generation"}],"skos:broader":[{"@id":"lab:topic/video-generation"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/video-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"영상 생성","@language":"ko"},{"@value":"Video generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__01_video_is_numbers__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 1 · Video là số — Máy nhìn video, máy tạo video", "number": "02", "series": "Máy xem video, máy tạo video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/turnaround", "lab:concept/multi-head", "lab:concept/video-generation", "lab:concept/mean"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/01_video_is_numbers/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 1회차 · 영상은 숫자다 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Máy nhìn video, máy tạo video · Bài 1 · v0.1 (2026-12-19) · Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo)</p>
+  <p>Nguồn: ITU-R BT.601 (trọng số độ sáng), H.264/AVC (ITU-T H.264). Các con số là giá trị ví dụ và có thể tính lại bằng script trong tools/. Hình nhân vật phòng thí nghiệm © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep01.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 5 · Nhiễu và khung giữa — Máy hiểu video, máy tạo video</title>
+<meta name="description" content="Trực tiếp tính toán crossfade, nội suy chuyển động (RIFE), tăng fps, độ lớn nhiễu (SNR) và tỉ lệ trộn nhiễu của mô hình khuếch tán.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Bài 5 · Nhiễu và khung giữa">
+<meta property="og:description" content="Trực tiếp tính toán crossfade, nội suy chuyển động (RIFE), tăng fps, độ lớn nhiễu (SNR) và tỉ lệ trộn nhiễu của mô hình khuếch tán.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep05.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Bài 5 · Nhiễu và khung giữa — Máy hiểu video, máy tạo video">
+<meta name="dc.title" content="Bài 5 · Nhiễu và khung giữa — Máy hiểu video, máy tạo video">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Máy xem video, máy tạo video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Máy hiểu video, máy tạo video</a> · Bài 5 · <a href="../04_video_transformer/index.html">← Bài 4</a> · <a href="../06_rule_based_motion/index.html">Bài 6 →</a></div>
+  <h1>Nhiễu và khung giữa</h1>
+  <p class="sub">Trộn hai cảnh để lấp chỗ trống sẽ tạo bóng ma; di chuyển theo chuyển động thì tự nhiên. Đồng thời ta đo nhiễu và chọn tỉ lệ trộn nhiễu có chủ ý. Đây là cầu nối giữa tìm hiểu và tạo ra.</p>
+  <p class="by">Bài viết · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a>) · Giám đốc điều hành M-Robo · v0.1 (2026-12-19) · Tài liệu tham khảo: Huang et al. (2022) RIFE, Ho et al. (2020) DDPM, tỉ số tín hiệu trên nhiễu (SNR)</p>
+  <p><span class="badge">Bài 5</span><span class="badge live">Đã công bố bản nháp</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep05.webp" alt="Haru đậm, bên cạnh là Haru bán trong suốt chồng lên, Tiến sĩ vẽ mũi tên cong từ trái sang phải (ảnh bìa chibi, tạo bằng GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Dành cho người mới — tóm tắt ba dòng</h3>
+    <ol class="three"><li><b>Học gì:</b> Hai cách lấp khoảng giữa hai cảnh (trộn, di chuyển theo chuyển động) và cách đo nhiễu rồi trộn.</li><li><b>Vì sao cần biết:</b> Wan 14B cục bộ tạo 16fps, sau đó sẽ lấp khung giữa để lên 32fps. Mô hình khuếch tán bài 8 bắt đầu từ tỉ lệ trộn nhiễu.</li><li><b>Dùng ở đâu:</b> Khi làm video sinh ra mượt hơn (nội suy), khi đánh giá nhiễu còn lại bao nhiêu.</li></ol>
+    <details><summary>Giải thích từ và viết tắt xuất hiện trong trang này</summary><p style="margin:0">Crossfade (trộn hai cảnh chồng lên nhau) · Nội suy (lấp giá trị trung gian bằng tính toán) · RIFE (mạng nơ-ron tự tìm chuyển động ở khung giữa) · SNR (tỉ số tín hiệu trên nhiễu, tín hiệu lớn hơn nhiễu bao nhiêu) · dB (decibel, thang ghi tỉ số theo bậc 10) · ᾱ (thanh alpha, phần còn lại của ảnh gốc)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Nhân vật</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><b>Tiến sĩ</b> giải thích. Mỗi bước mở bằng câu hỏi và đóng bằng diễn giải.</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Trợ lý Hạ"><b>Trợ lý Hạ</b> hỏi thay độc giả trong ô công thức. Nhân vật chính của video.</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><b>Nhà nghiên cứu ruồi giấm</b> nghi ngờ từ nguyên lý và đề xuất thí nghiệm.</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> vội kết luận từ kết quả và thường sai.</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Thực tập sinh Sia"><b>Thực tập sinh Sia</b> đọc số một cách điềm tĩnh.</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Thực tập sinh Moa"><b>Thực tập sinh Moa</b> chậm nhưng kiểm tra kết quả kỹ lưỡng.</div></div>
+</section>
+
+<section id="why">
+  <h2>Bài tập hôm nay</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Từ đây ta đảo mũi tên. Luồng quang học và nhiễu đã dùng khi tìm hiểu, nay được dùng để tạo video.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Khung giữa ấy hả? Trộn đôi bên một nửa là xong thôi.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Trộn một nửa thì Haru sẽ hiện thành hai người chồng lên nhau, như bóng ma đấy.</p></div>
+<div class="line "><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p><b>Haru</b>Tôi sẽ thành bóng ma á?</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Mạch chính — thứ tự sẽ học hôm nay</h2>
+  <div class="box soft"><p style="margin:0">① Trộn hai cảnh để lấp thì tạo bóng ma → ② Di chuyển theo chuyển động (luồng quang học) thì tự nhiên, và tăng fps → ③ Đo độ lớn nhiễu bằng SNR → ④ Trộn ảnh gốc với nhiễu theo tỉ lệ đã định. Chạy ngược bước ④ chính là mô hình khuếch tán ở bài 8.</p></div>
+  <nav class="toc box soft" aria-label="Mục lục các bước"><b>Các bước hôm nay</b><ol><li><a href="#s1">Trộn hai cảnh thì sinh bóng ma</a></li><li><a href="#s2">Di chuyển theo chuyển động để lấp, và tăng fps</a></li><li><a href="#s3">Đo nhiễu còn lại bao nhiêu bằng SNR</a></li><li><a href="#s4">Trộn ảnh gốc với nhiễu theo tỉ lệ đã định</a></li></ol>
+  <a href="#chars">→ Thiết kế video hôm nay</a> · <a href="#code">→ Mã chạy</a> · <a href="#kg">→ Chỉ mục tri thức</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Bước 1</span><span class="badge">Lấp bằng cách trộn</span>
+  <h2>Trộn hai cảnh thì sinh bóng ma</h2>
+  <p>Tiến sĩ đưa ra hai cảnh: Haru (A) đứng bên trái và Haru (B) đứng bên phải. "Hãy tạo cảnh giữa nhé." Cách dễ nhất là <b>trộn</b> hai cảnh.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Muốn chuyển video 16fps lên 32fps, phải tạo một cảnh mới giữa mỗi cặp cảnh.</p><p><b>Làm thẳng thì vướng gì:</b> Trộn một nửa hai cảnh khiến Haru hiện hai lần, bán trong suốt, ở cả bên trái và bên phải (bóng ma).</p><p><b>Nói dễ hiểu:</b> Phải biết vật thể đi 'từ đâu đến đâu' rồi di chuyển theo đường đó (bước 2).</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Trộn nghĩa là con số thế nào?</p></div><p class="note" style="margin:0">Theo toán học trường học: trung bình có trọng số</p><div class="eq">Cảnh giữa = (1 − a) × A + a × B</div><table><tr><td>a</td><td>0 là A, 1 là B, 0.5 là ở giữa.</td></tr><tr><td>A, B</td><td>Độ sáng ở cùng một vị trí.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Ở chỗ Haru đứng trong A độ sáng là 200, còn ở cùng vị trí trong B là nền trống 20.</p><p>a = 0.5: 0.5 × 200 + 0.5 × 20 = <b>110</b>. Haru bán trong suốt.</p><p>Chỗ Haru mới xuất hiện trong B cũng là 0.5 × 20 + 0.5 × 200 = 110. Hai chỗ đều có Haru bán trong suốt.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Trộn không di chuyển Haru mà đặt nửa ở chỗ này, nửa ở chỗ kia.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống như in chồng hai tấm ảnh, người được chụp hai lần thành ảnh ma.</div><div><b>Trong làm video</b> hiệu ứng 'dissolve' trong phần mềm dựng chính là trộn này. Tốt cho chuyển cảnh nhưng không hợp để lấp chuyển động.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu a là 0.25 thì Haru hiện ở đâu?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Một Haru ở vị trí một phần tư ạ.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Trộn không dời vị trí. Sẽ thấy một Haru đậm và một Haru nhạt. Thử kiểm tra nhé.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Haru"><p><b>Haru</b>Bên trái là 75% đậm, bên phải là 25% nhạt. Cả hai vẫn ở chỗ cũ.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Thực hành — So sánh trộn và dời</h4><canvas id="c1" width="640" height="230"></canvas><div class="ctl"><label>Vị trí giữa a <input type="range" id="a1" min="0" max="1" step="0.05" value="0.5"><output for="a1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Trên: trộn (crossfade). Dưới: di chuyển theo chuyển động.</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Khi trộn, Haru không di chuyển, chỉ đậm nhạt thay đổi.</li><li>Khi dời, Haru thực sự di chuyển theo a.</li><li>Muốn dời thì phải biết 'bao nhiêu và đi đâu', và đó chính là luồng quang học của bài 2.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_interp.mp4" poster="../../video/ep05_interp.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Trên là trộn (sinh bóng ma), dưới là di chuyển theo chuyển động. Cùng xuất phát từ hai cảnh.</div></div></div>
+  
+  
+  <p class="limit"><b>Lưu ý:</b> Nếu chuyển động rất nhỏ, khác biệt giữa trộn và dời gần như không có. Khác biệt rõ khi chuyển động lớn hơn kích thước vật thể.</p>
+  <div class="quiz" data-ok="0.5 × 180 + 0.5 × 60 = 120입니다." data-hint="두 값의 평균입니다."><div class="qq">Câu kiểm tra — A có độ sáng 180, B cùng vị trí là 60, trộn với a = 0.5 thì được bao nhiêu?</div><div class="opts"><button data-ok="0">60</button><button data-ok="1">120</button><button data-ok="0">180</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Bước 2</span><span class="badge">Lấp bằng cách di chuyển theo chuyển động</span>
+  <h2>Di chuyển theo chuyển động để lấp và tăng fps</h2>
+  <p>Lần này dùng luồng quang học. Nếu Haru đi từ A đến B 340 pixel, thì ở cảnh giữa ta vẽ lại vị trí đi <b>theo tỉ lệ a</b> trên đường đó. Mạng nơ-ron như RIFE tự tìm chuyển động ở vị trí giữa này.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Mô hình sinh video phải tạo ở fps thấp cho nhẹ tính toán (bài 1). Nhưng fps thấp thì giật.</p><p><b>Làm thẳng thì vướng gì:</b> Trộn sinh bóng ma, còn chỉ lặp lại cảnh cũ hai lần thì vẫn giật.</p><p><b>Nói dễ hiểu:</b> Tìm chuyển động giữa cảnh trước và sau, rồi vẽ ở vị trí trung gian. Phần bị che thì lấy từ phía đang nhìn thấy.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tăng fps lên gấp đôi thì số khung thành bao nhiêu?</p></div><p class="note" style="margin:0">Theo toán học trường học: phép nhân</p><div class="eq">Vị trí giữa = vị trí A + a × chuyển động,   số khung mới = (số khung gốc − 1) × bội số + 1</div><table><tr><td>Chuyển động</td><td>Khoảng cách từ A đến B (luồng quang học).</td></tr><tr><td>Bội số</td><td>fps đích ÷ fps gốc.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Haru đi từ 40 đến 380, tức 340 pixel. a = 0.25 → 40 + 0.25 × 340 = <b>125</b>.</p><p>Video Wan 14B: 16fps, 81 khung. Lên 32fps thì (81 − 1) × 2 + 1 = <b>161 khung</b>.</p><p>Cứ giữa 2 khung lại tạo một khung mới, tức 80 khung mới. Độ dài vẫn khoảng 5 giây.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Giữ nguyên khung cuối và chỉ lấp phần giữa nên có '−1, +1' nhỉ.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống họa sĩ hoạt hình vẽ khung trung gian giữa các khung chính quan trọng.</div><div><b>Trong làm video</b> ở bước lên 32fps của kết quả Wan 14B cục bộ (16fps) sẽ dùng nội suy kiểu RIFE.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Muốn lên 24fps từ 16fps thì đặt cảnh giữa ở đâu?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Cứ mỗi khoảng giữa hai khung thêm một khung là được.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Vậy sẽ thành 32fps. 24 ÷ 16 = 1.5 lần nên vị trí không đều. Tính thử xem.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>Khung 24fps mới rơi vào các thời điểm 0, 0.67, 1.33, 2… so với khung gốc. Nhiều vị trí không trùng với khung gốc.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Thực hành — Tính tăng fps</h4><div class="ctl"><label>fps gốc <select id="sf2"><option>8</option><option>12</option><option selected>16</option><option>24</option></select></label><label>fps đích <select id="tf2"><option>24</option><option>30</option><option selected>32</option><option>48</option><option>60</option></select></label><label>Số khung gốc <input type="range" id="nf2" min="9" max="161" step="4" value="81"><output for="nf2"></output></label></div><canvas id="c2" width="640" height="120"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">Vạch xám là khung gốc, vạch xanh là thời điểm khung ở fps đích (chỉ 1 giây đầu).</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Nếu fps đích là bội nguyên của fps gốc, giữ nguyên khung gốc và chỉ lấp phần giữa.</li><li>Nếu không phải bội nguyên thì phải tạo lại hầu hết khung, nên dễ sai. Vì vậy 16fps lên 32fps, 24fps lên 48fps sẽ gọn hơn.</li><li>Càng nhiều khung giữa, càng dễ bị nhòe ở phần bị che (ví dụ phía sau cánh tay).</li></ol>
+  
+  
+  
+  <p class="limit"><b>Lưu ý:</b> RIFE (2022) ước lượng chuyển động ở thời điểm giữa bằng mạng nơ-ron, nhưng vật quay nhanh hoặc vật xuất hiện lần đầu (căn phòng lộ ra khi cửa mở) thì khó lấp.</p>
+  <div class="quiz" data-ok="(25 − 1) × 2 + 1 = 49장입니다." data-hint="(원래 − 1) × 배수 + 1."><div class="qq">Câu kiểm tra — Video 12fps 25 khung, nâng lên 24fps thì được bao nhiêu khung?</div><div class="opts"><button data-ok="0">48 khung</button><button data-ok="1">49 khung</button><button data-ok="0">50 khung</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Bước 3</span><span class="badge">Đo nhiễu</span>
+  <h2>Đo nhiễu còn lại bao nhiêu bằng SNR</h2>
+  <p>Moa nói: "Video này lốm đốm, nhưng lốm đốm đến mức nào bạn nói được bằng số không?" Ta đo tín hiệu (hình gốc) lớn hơn nhiễu bao nhiêu bằng <b>SNR</b>.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Mô hình sinh xuất phát từ nhiễu, nên phải biết bằng số là còn bao nhiêu nhiễu.</p><p><b>Làm thẳng thì vướng gì:</b> Chỉ nhìn độ lớn nhiễu thì cùng một lượng nhiễu cũng trông khác nhau tùy ảnh gốc sáng hay tối.</p><p><b>Nói dễ hiểu:</b> So tỉ lệ giữa độ dao động của tín hiệu và của nhiễu. Vì tỉ lệ thay đổi quá lớn nên ghi theo thang bậc 10 (dB).</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Tính dB thế nào?</p></div><p class="note" style="margin:0">Trong toán học trường học: logarit cơ số 10</p><div class="eq">SNR(dB) = 10 × log₁₀(phương sai tín hiệu ÷ phương sai nhiễu)</div><table><tr><td>Phương sai</td><td>Bình phương của độ dao động (độ lệch chuẩn).</td></tr><tr><td>log₁₀</td><td>Số lần nhân 10 để ra. log₁₀ 100 = 2.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>Tín hiệu dao động 50, nhiễu 5: phương sai 2.500 ÷ 25 = 100 → 10 × log₁₀ 100 = <b>20dB</b>.</p><p>Nhiễu 50: 2.500 ÷ 2.500 = 1 → 10 × log₁₀ 1 = <b>0dB</b>. Tín hiệu và nhiễu bằng nhau.</p><p>Nhiễu 100: 2.500 ÷ 10.000 = 0.25 → 10 × log₁₀ 0.25 ≈ <b>−6dB</b>. Nhiễu lớn hơn tín hiệu.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Dưới 0dB nghĩa là hình bị chìm trong nhiễu nhỉ.</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống như ghi bằng con số mức độ nghe được bạn bè trong quán cà phê ồn ào.</div><div><b>Trong làm video</b> mô hình khuếch tán bài 8 bắt đầu từ nhiễu thuần (SNR gần −∞) và tăng dần SNR để tạo video.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu nhân đôi nhiễu thì SNR giảm bao nhiêu dB?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Nhân đôi thì chắc giảm còn một nửa ạ.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Phương sai là bình phương nên tăng gấp bốn. Hãy xem đổi sang dB là bao nhiêu bằng thanh trượt.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Nhiễu 25 → 50 tức là gấp đôi, giảm khoảng 6dB. Cứ gấp đôi nhiễu thì giảm 6dB.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Thực hành — Độ lớn nhiễu và SNR</h4><canvas id="c3" width="640" height="236"></canvas><div class="ctl"><label>Độ lớn nhiễu σ <input type="range" id="ns3" min="0" max="120" step="5" value="25"><output for="ns3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Đã thêm nhiễu vào hình Sia. Độ dao động của tín hiệu là giá trị đo trực tiếp từ hình.</p></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Mỗi khi nhiễu gấp đôi, SNR giảm khoảng 6dB.</li><li>Ở quanh 0dB người vẫn nhận ra hình dáng, nhưng các chi tiết nhỏ (dây buộc tóc, con ngươi) biến mất trước.</li><li>Đó là lý do mô hình khuếch tán tạo hình lớn trước, chi tiết nhỏ sau.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep05_noise.mp4" poster="../../video/ep05_noise.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Thêm nhiễu vào hình Sia dần rồi giảm lại. Chi tiết nhỏ biến mất trước còn hình lớn còn lại lâu.</div></div></div>
+  
+  
+  <p class="limit"><b>Lưu ý:</b> Ở đây thêm nhiễu đều từng điểm (nhiễu Gauss). Nhiễu thực của camera hay nén khác hình dạng.</p>
+  <div class="quiz" data-ok="log₁₀ 1,000 = 3, 10 × 3 = 30dB입니다." data-hint="1,000은 10을 세 번 곱한 값입니다."><div class="qq">Câu kiểm tra — Phương sai tín hiệu ÷ phương sai nhiễu = 1.000 thì SNR là bao nhiêu?</div><div class="opts"><button data-ok="0">10dB</button><button data-ok="1">30dB</button><button data-ok="0">1,000dB</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Bước 4</span><span class="badge">Tỉ lệ trộn nhiễu</span>
+  <h2>Trộn ảnh gốc với nhiễu theo tỉ lệ đã định</h2>
+  <p>Giờ chuẩn bị đảo hoàn toàn mũi tên. Nếu đặt trước quy tắc trộn ảnh gốc với nhiễu theo <b>tỉ lệ đã định</b>, sau đó có thể đi ngược quy tắc để tạo ảnh từ nhiễu.</p>
+  <div class="pair"><div class="why"><h4>Vì sao làm vậy</h4><p><b>Vấn đề là gì:</b> Nếu thêm nhiễu bừa bãi, khi quay ngược không biết đã thêm bao nhiêu.</p><p><b>Làm thẳng thì vướng gì:</b> Như bước 3, chỉ thêm nhiễu thì độ sáng tổng thể tăng dần, các giá trị số không ổn định.</p><p><b>Nói dễ hiểu:</b> Ảnh gốc nhân với √ᾱ, nhiễu nhân với √(1−ᾱ). Tổng bình phương hai trọng số luôn bằng 1 nên độ lớn tổng được giữ nguyên.</p></div><div class="mathq"><h4>Trợ lý không giỏi công thức hỏi giúp</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">Vì sao lại có căn bậc hai?</p></div><p class="note" style="margin:0">Trong toán học trường học: căn bậc hai và Pythagoras</p><div class="eq">Hình trộn = √ᾱ × ảnh gốc + √(1 − ᾱ) × nhiễu</div><table><tr><td>ᾱ</td><td>Phần ảnh gốc còn lại (1 là giữ nguyên, 0 là nhiễu thuần).</td></tr><tr><td>(√ᾱ)² + (√(1−ᾱ))²</td><td>ᾱ + (1 − ᾱ) = 1. Độ dao động tổng không đổi.</td></tr></table><div class="calc"><p><b>Thử tính bằng số</b></p><p>ᾱ = 0.81: √0.81 = 0.9, √0.19 ≈ 0.436.</p><p>Pixel gốc 1.0, nhiễu −0.5: 0.9 × 1.0 + 0.436 × (−0.5) ≈ 0.9 − 0.218 = <b>0.682</b>.</p><p>Nếu ᾱ = 0 thì ảnh gốc nhân 0, chỉ còn nhiễu nhân 1. Ảnh biến mất hoàn toàn.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Nếu biết tỉ lệ trộn thì có thể tách ngược ra được nhỉ!</p></div></div></div>
+  <div class="daily"><div><b>Trong đời thường</b> giống như pha nước vào màu theo tỉ lệ cố định, sau đó tính ngược tỉ lệ đó thì biết được lượng màu gốc.</div><div><b>Trong làm video</b> DDPM bài 8 giảm dần ᾱ từ 1 về gần 0 qua 1.000 bước.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Nếu ᾱ = 0.5 thì ảnh gốc còn một nửa đúng không?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>ᾱ là 0.5 nên ảnh gốc một nửa, nhiễu một nửa ạ.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu Ruồi giấm</b>Trọng số là căn bậc hai. Hãy tính √0.5.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>√0.5 ≈ 0.707 nên trọng số ảnh gốc và nhiễu đều là 0.707. Không phải một nửa, mà khoảng 71% mỗi bên.</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Thực hành — Trộn theo ᾱ</h4><canvas id="c4" width="640" height="236"></canvas><div class="ctl"><label>ᾱ (phần ảnh gốc còn lại) <input type="range" id="ab4" min="0" max="1" step="0.01" value="0.81"><output for="ab4"></output></label></div><div class="out" id="o4"></div></div>
+  <h3>Điều cần đọc trong thí nghiệm</h3>
+  <ol class="three"><li>Khi ᾱ đi từ 1 về 0, ảnh dần chìm vào nhiễu. Hình lớn còn lâu, chi tiết nhỏ biến mất trước.</li><li>Tổng bình phương hai trọng số bằng 1 nên độ dao động toàn khung luôn giữ nguyên.</li><li>Quá trình ngược lại, từng bước từ nhiễu quay về ảnh, chính là mô hình khuếch tán bài 8.</li></ol>
+  
+  
+  <div class="box plan"><span class="badge plan">Dự kiến làm bằng Wan cục bộ</span><p style="margin:6px 0 0">Bài 8 dự kiến chạy tạo video thực (Wan 2.2) cục bộ bằng cách đi ngược quy tắc trộn này. Bây giờ chỉ thử hướng trộn.</p></div>
+  <p class="limit"><b>Lưu ý:</b> Mô hình khuếch tán thực tế trộn không phải trên pixel gốc mà trên không gian thu nhỏ (không gian tiềm ẩn, bài 8 bước 2).</p>
+  <div class="quiz" data-ok="√0.36 = 0.6입니다. 잡음 무게는 √0.64 = 0.8입니다." data-hint="ᾱ의 제곱근입니다."><div class="qq">Câu kiểm tra — Nếu ᾱ = 0.36, trọng số của ảnh gốc là bao nhiêu?</div><div class="opts"><button data-ok="0">0.36</button><button data-ok="1">0.6</button><button data-ok="0">0.8</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Thiết kế video hôm nay — Hạ, Sia, Moa</h2>
+  <p>Hôm nay chúng ta chốt <b>tiêu chuẩn nội suy</b> cho video của ba nhân vật.</p>
+<div class="scroll"><table class="t"><tr><th>Cách làm</th><th>Gốc</th><th>Sau nội suy</th><th>Ghi chú</th></tr>
+<tr><td>Wan 2.2 5B</td><td>24fps, 121 khung</td><td>Giữ nguyên (cần thì 48fps, 241 khung)</td><td>Chỉ tăng theo bội nguyên</td></tr>
+<tr><td>Wan 2.2 14B</td><td>16fps, 81 khung</td><td>32fps, 161 khung</td><td>Tạo mới 80 khung ở giữa</td></tr>
+<tr><td>Video Veo của Haru</td><td>24fps, 192 khung</td><td>Giữ nguyên</td><td>Đã mượt sẵn</td></tr></table></div>
+<p class="note">Cảnh Haru chuyển động mạnh dễ làm nhòe tay chân và tóc khi nội suy nên cần kiểm tra thêm (đặc tính chuyển động: bài 0). Ghi chép: interpolation trong characters/motion_design.json.</p>
+</section>
+<section id="code">
+  <h2>Mã chạy — tự chạy trang này</h2>
+  <p>Cốt lõi của so sánh trộn và dời (ep05_interp) và trộn nhiễu (ep05_noise).</p>
+  <pre><code>mix = cv2.addWeighted(A, 1 - a, B, a, 0)      # Bước 1: trộn (bóng ma)
+x = 40 + a * 340                              # Bước 2: dời theo chuyển động
+frames_out = (81 - 1) * 2 + 1                 # 16fps → 32fps: 161 khung
+snr_db = 10 * np.log10(signal.var() / noise.var())   # Bước 3
+x_t = np.sqrt(ab) * x0 + np.sqrt(1 - ab) * eps        # Bước 4</code></pre>
+  <p class="note">Mã đầy đủ: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Sổ tay Colab đang chuẩn bị (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Giải thích thuật ngữ</h2>
+  <div class="scroll"><table class="t"><tr><th>Từ</th><th>Nghĩa</th></tr><tr><td><b>Crossfade</b></td><td>Chuyển cảnh trộn hai cảnh theo tỉ lệ. Dùng để lấp chuyển động sẽ sinh bóng ma.</td></tr><tr><td><b>Nội suy</b></td><td>Lấp giá trị trung gian bằng tính toán.</td></tr><tr><td><b>RIFE</b></td><td>Mạng nơ-ron ước lượng chuyển động ở thời điểm giữa để tạo khung giữa (2022).</td></tr><tr><td><b>SNR</b></td><td>Phương sai tín hiệu ÷ phương sai nhiễu. Thường ghi bằng dB.</td></tr><tr><td><b>ᾱ</b></td><td>Tỉ lệ ảnh gốc còn lại trong mô hình khuếch tán.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Tập hợp ví dụ — và chỗ ví dụ sai</h2>
+  <div class="scroll"><table class="t"><tr><th>Phép ví</th><th>Chỗ sai ở đây</th></tr><tr><td>Trộn giống ảnh ma</td><td>Ảnh in chồng là ngẫu nhiên, còn trộn thì chồng đúng theo tỉ lệ chủ đích.</td></tr><tr><td>Nguyên họa và động họa</td><td>Họa sĩ hoạt hình vẽ lại cảnh giữa, còn nội suy chỉ di chuyển điểm ảnh từ hai khung trước và sau. Cái không có thì không vẽ được.</td></tr><tr><td>Pha màu với nước</td><td>Màu đã pha thì không thể hoàn lại, nhưng nhiễu thì biết tỉ lệ và chính nhiễu thì tính ngược được.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Tổng kết — sang chương sau</h2>
+  <div class="scroll"><table class="t"><tr><th>Bước</th><th>Một dòng</th><th>Công thức·quy tắc</th></tr><tr><td>1</td><td>Trộn thì sinh bóng ma</td><td>(1 − a)A + aB</td></tr><tr><td>2</td><td>Di chuyển theo chuyển động và tăng theo bội nguyên</td><td>(N − 1) × bội số + 1</td></tr><tr><td>3</td><td>Đo nhiễu bằng SNR</td><td>10 log₁₀(phương sai tín hiệu ÷ phương sai nhiễu)</td></tr><tr><td>4</td><td>Trộn theo tỉ lệ đã định</td><td>√ᾱ x₀ + √(1 − ᾱ) ε</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Từ bài sau là phần tạo ra. Trước hết hãy di chuyển ba nhân vật bằng quy tắc do con người đặt ra (khung chính, easing, khung xương).</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>Em muốn di chuyển thật chậm và mượt.</p></div>
+</div>
+  <p><a href="../06_rule_based_motion/index.html">Bài 6 · Di chuyển bằng quy tắc →</a></p>
+</section>
+<section id="refs">
+  <h2>Giới thiệu tác giả và tài liệu tham chiếu</h2>
+  <p>Ahn Sangsun — Tiến sĩ kinh tế học, Giám đốc điều hành M-Robo. Viết bài báo về trí tuệ nhân tạo và giảng dạy ở cao học. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a></p>
+  <ol><li>Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.</li><li>Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.</li><li>motion_ai_series 6-3 Lấp khoảng giữa — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html">Liên kết</a></li></ol>
+  <p class="note">Các con số trên trang này là <b>giá trị ví dụ</b> để giúp hiểu. Tất cả video đều do tools/make_videos.py tạo bằng mã, không dùng video của người hay tác phẩm khác.</p>
+</section>
+<section id="tip">
+  <h2>Gợi ý cho người giảng dạy</h2>
+  <h3>Kế hoạch</h3><ol><li>30 phút: chỉ bước 1 và 4. Xem hai video cạnh nhau.</li><li>60 phút: bốn bước.</li><li>Bài tập: Dùng ứng dụng dựng video chuyển video điện thoại thành dissolve và slow motion (nội suy), rồi so sánh.</li></ol>
+  <h3>Hiểu lầm thường gặp</h3>
+  <div class="scroll"><table class="t"><tr><th>Hiểu lầm</th><th>Thực tế là</th></tr><tr><td>Trộn một nửa thì thành cảnh giữa</td><td>Vật thể sẽ hiện ở hai chỗ, bán trong suốt.</td></tr><tr><td>Tăng fps theo bội số tùy ý cũng được</td><td>Nếu không phải bội nguyên thì hầu hết khung phải tạo lại.</td></tr><tr><td>ᾱ = 0.5 thì ảnh còn một nửa</td><td>Trọng số là √0.5 ≈ 0.71.</td></tr></table></div>
+  <h3>Bài tập kiểm tra (nhấn để mở lời giải)</h3><details><summary>Nếu độ lớn nhiễu σ tăng từ 10 lên 40 thì SNR giảm bao nhiêu dB?</summary><p style='margin:0'>Phương sai tăng 16 lần → 10 × log₁₀ 16 ≈ giảm 12dB.</p></details><details><summary>Video 16fps 49 khung nâng lên 48fps thì được bao nhiêu khung?</summary><p style='margin:0'>(49 − 1) × 3 + 1 = 145 khung.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+  <p class="note">Chia thành Khái niệm (Concept) · Phương pháp (Method) · Ứng dụng (Application) · Ví dụ (Analogy) · Câu hỏi mở (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> Crossfade</li><li><span class="badge tag">Method</span> Nội suy chuyển động (RIFE)</li><li><span class="badge tag">Concept</span> SNR và dB</li><li><span class="badge tag">Concept</span> Tỉ lệ trộn nhiễu ᾱ</li><li><span class="badge tag">Application</span> Nội suy Wan 16fps → 32fps</li><li><span class="badge tag">Analogy</span> Nguyên họa và động họa</li><li><span class="badge tag">OpenQuestion</span> Khi phải vẽ cái nội suy không có thì sao?</li></ul>
+</section>
+<section id="export">
+  <h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+  <p>Tải về khái niệm và tài liệu tham khảo của trang này ở dạng máy đọc được.</p>
+  <p><button id="dl-json">Tải JSON-LD</button> <button id="dl-bib">Tải BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep05", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Nhiễu và khung giữa", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Máy nhìn video, máy tạo video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Crossfade", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Nội suy chuyển động (RIFE)", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "SNR và dB", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Tỉ lệ trộn nhiễu ᾱ", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Nội suy Wan 16fps → 32fps", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Nguyên họa và động họa", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Khi phải vẽ cái nội suy không có thì sao?", "additionalType": "OpenQuestion"}], "citation": ["Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.", "Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.", "motion_ai_series 6-3 Lấp khoảng giữa"]}, "bib": "@misc{ref1,\n  note = {Huang, Z., Zhang, T., Heng, W., Shi, B., & Zhou, S. (2022). Real-time intermediate flow estimation for video frame interpolation (RIFE). ECCV.}\n}\n@misc{ref2,\n  note = {Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. NeurIPS.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-3 Lấp khoảng giữa},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__05_noise_inbetween__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "vi": "Nhiễu"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/shuffling", "type": "Concept", "label": {"ko": "섞기", "en": "Shuffling"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance", "vi": "Phương sai"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다."}}, {"id": "lab:concept/diffusion", "type": "Concept", "label": {"ko": "확산 모델", "en": "Diffusion model"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "dl", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터"}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/snr-db", "type": "Concept", "label": {"ko": "신호 대 잡음비 (dB)", "en": "Signal-to-noise ratio"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#tip", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "data", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10 × log₁₀(신호 세기 ÷ 잡음 세기)"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/diffusion", "type": "Topic", "label": {"ko": "확산 모델", "en": "Diffusion models"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/time-series", "type": "Topic", "label": {"ko": "시계열 예측", "en": "Time-series forecasting"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__05_noise_inbetween__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/shuffling", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/diffusion", "p": "lab:broader", "o": "lab:topic/diffusion", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/snr-db", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#tip", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/shuffling"},{"@id":"lab:concept/variance"},{"@id":"lab:concept/diffusion"},{"@id":"lab:concept/turnaround"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/shuffling","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"섞기","@language":"ko"},{"@value":"Shuffling","@language":"en"}],"skos:definition":[{"@value":"에포크마다 순서를 섞어 묶음. 경로는 달라도 같은 답 근처에 도착한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#s3","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/diffusion","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion model","@language":"en"}],"skos:definition":[{"@value":"섞인 그림 = √ᾱ 원본 + √(1−ᾱ) 잡음, 큰 구조부터","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/diffusion"}],"skos:broader":[{"@id":"lab:topic/diffusion"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/snr-db","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"신호 대 잡음비 (dB)","@language":"ko"},{"@value":"Signal-to-noise ratio","@language":"en"}],"skos:definition":[{"@value":"10 × log₁₀(신호 세기 ÷ 잡음 세기)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#tip","lab:broader":[{"@id":"lab:topic/time-series"}],"skos:broader":[{"@id":"lab:topic/time-series"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확산 모델","@language":"ko"},{"@value":"Diffusion models","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/time-series","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시계열 예측","@language":"ko"},{"@value":"Time-series forecasting","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__05_noise_inbetween__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Bài 5 · Nhiễu và khung giữa — Máy hiểu video, máy tạo video", "number": "06", "series": "Máy xem video, máy tạo video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/shuffling", "lab:concept/variance", "lab:concept/diffusion", "lab:concept/turnaround"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/05_noise_inbetween/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 5회차 · 잡음과 사이 프레임 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Máy hiểu video, máy tạo video · Bài 5 · v0.1 (2026-12-19) · Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo)</p>
+  <p>Nguồn: Huang et al. (2022) RIFE, Ho et al. (2020) DDPM, tỉ số tín hiệu trên nhiễu (SNR). Các con số là giá trị ví dụ và có thể tính lại bằng script trong tools/. Hình nhân vật phòng thí nghiệm © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep05.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

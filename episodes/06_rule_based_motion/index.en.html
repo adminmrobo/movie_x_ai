@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 6 · Moving by Rules — The Machine That Watches Video, The Machine That Makes Video</title>
+<meta name="description" content="Directly move keyframe tweening, easing curves, and forward kinematics (joint angles → fingertip position), and set each of the three characters' motion personalities as easing values.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Episode 6 · Moving by Rules">
+<meta property="og:description" content="Directly move keyframe tweening, easing curves, and forward kinematics (joint angles → fingertip position), and set each of the three characters' motion personalities as easing values.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep06.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 6 · Moving by Rules — The Machine That Watches Video, The Machine That Makes Video">
+<meta name="dc.title" content="Episode 6 · Moving by Rules — The Machine That Watches Video, The Machine That Makes Video">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="A machine that sees video, a machine that makes video (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">The Machine That Watches Video, The Machine That Makes Video</a> · Episode 6 · <a href="../05_noise_inbetween/index.html">← Episode 5</a> · <a href="../07_neural_motion/index.html">Episode 7 →</a></div>
+  <h1>Moving by Rules</h1>
+  <p class="sub">Two keyframes and the rule for filling the space between them, easing that speeds up and slows down, and a skeleton that places the fingertip from joint angles. Using only rules a person has set, Haru, Sia, and Moa each get a different movement personality.</p>
+  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · CEO, M-Robo Inc. · v0.1 (2026-12-19) · Reference material: Lasseter (1987) Principles of Animation, Penner (2002) Easing Functions, Forward Kinematics</p>
+  <p><span class="badge">Episode 6</span><span class="badge live">Draft released</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep06.webp" alt="Haru (bouncy), Sia (straight), and Moa (slow) walking at different speeds along three lines, with a joint-doll arm behind them (chibi cover, generated with GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>For first-time readers: three-line summary</h3>
+    <ol class="three"><li><b>What:</b> As the first step of making, we move characters without neural networks, using rules a person sets (keyframes, easing, skeleton).</li><li><b>Why it matters:</b> Rule-based animation is precise and light but takes a lot of effort. That effort is why we move to neural networks in Episodes 7 and 8.</li><li><b>Where it's used:</b> When you write movement personalities like 'turns around slowly' or 'bounces playfully' in a generated-video prompt, you know which curve those words describe.</li></ol>
+    <details><summary>Glossary of terms and abbreviations on this page</summary><p style="margin:0">Keyframe (a snapshot of an important moment) · Tweening (filling the space between keyframes by calculation) · Easing (a speed curve that speeds up and slows down) · Forward kinematics (computing fingertip position from joint angles) · Overshoot (moving past the target and coming back)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Characters</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><b>Doctor</b> Explanation. Each step opens with a question and closes with interpretation.</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Assistant Haru"><b>Assistant Haru</b> Asks on the reader's behalf inside formula boxes. The first protagonist of the video.</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><b>Fruit Fly Researcher</b> Doubts the principle first and proposes experiments.</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><b>AbaBot</b> Rushes to the result and often gets it wrong.</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Intern Sia"><b>Intern Sia</b> Reads the numbers calmly.</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Intern Moa"><b>Intern Moa</b> Slow but meticulous in checking results.</div></div>
+</section>
+
+<section id="why">
+  <h2>Today's task</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b>Now it's time to make. We'll start with the oldest method: rule-based animation, where a person sets 'from here to there over how many seconds.'</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>If you give only a start and an end point, the space in between can just move at a constant speed, right?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b>A constant speed looks mechanical. People start slowly, and they also slow down when they arrive.</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="Moa"><p><b>Moa</b>Today the three of us will each walk the same path in our own way!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Overall flow: what we'll build today</h2>
+  <div class="box soft"><p style="margin:0">① Fill the space between two keyframes at a constant rate (tweening) → ② change it to speed up and slow down (easing) → ③ place the limb ends by joint angles (skeleton) → ④ give the three people different movement personalities. Step ④, which takes a lot of effort, leads on to the neural networks of Episode 7.</p></div>
+  <nav class="toc box soft" aria-label="Step table of contents"><b>Today's steps</b><ol><li><a href="#s1">If you set just two scenes, the space between is filled by calculation</a></li><li><a href="#s2">Moving slowly at the start and end looks alive</a></li><li><a href="#s3">Two joint angles determine where the fingertip is</a></li><li><a href="#s4">Even on the same path, the three people go differently</a></li></ol>
+  <a href="#chars">→ Today's video design</a> · <a href="#code">→ Run the code</a> · <a href="#kg">→ Knowledge index</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Step 1</span><span class="badge">Keyframes</span>
+  <h2>If you set just two scenes, the space between is filled by calculation</h2>
+  <p>The Doctor says: "Haru walks from 40 to 400 in 1.2 seconds." You set only the start and end <b>keyframes</b>, and the scenes in between are filled by calculation.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> At 24 fps, 1.2 seconds is 29 frames. Drawing each one by hand takes a long time.</p><p><b>Where it breaks if you just do it:</b> If you draw only the important moments and leave the gaps empty, the video stutters.</p><p><b>Put simply:</b> Turn time t into a ratio from 0 to 1, then fill between the start and end by that ratio (the same formula as 'moving' in Episode 5).</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do you get the position of the scenes in between?</p></div><p class="note" style="margin:0">In school math terms: a linear function</p><div class="eq">position(t) = start + (end − start) × (t ÷ time taken)</div><table><tr><td>t</td><td>Elapsed time (seconds).</td></tr><tr><td>t ÷ time taken</td><td>The ratio going from 0 to 1.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>Start 40, end 400, time taken 1.2 seconds.</p><p>t = 0.3 s: ratio 0.3 ÷ 1.2 = 0.25 → 40 + 360 × 0.25 = <b>130</b>.</p><p>At 24 fps the frame count is 1.2 × 24 = 28.8 → up to the last frame <b>29 frames</b>. A person set only 2 of them.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Setting only 2 of 29 frames is so much easier.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> it's like a navigation app that knows only the start and destination and draws the route in between on its own.</div><div><b>In video work</b>, the keyframe feature of animation tools (like Blender), and the 'first frame / last frame' feature of Veo or Flow, share this same idea.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b>If we cut the time taken to 0.6 seconds, how will the spacing between the scenes change?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>It covers the same distance in half the time, so the spacing doubles.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b>I think so too. But let's also check the number of scenes.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Haru"><p><b>Haru</b>At 0.6 seconds there are 15 scenes, and the spacing goes from 12.5 to 25, double. That's why it looks faster.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Experiment — fill with two keyframes</h4><canvas id="c1" width="640" height="150"></canvas><div class="ctl"><label>Time taken <input type="range" id="du1" min="0.4" max="3" step="0.1" value="1.2" data-unit="초"><output for="du1"></output></label><label>fps <select id="fp1"><option>12</option><option selected>24</option></select></label><label>Time t <input type="range" id="tt1" min="0" max="1" step="0.01" value="0.25"><output for="tt1"></output>(ratio)</label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Orange squares are keyframes (scenes a person set); gray dots are scenes filled in by calculation.</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>The spacing between scenes is all equal, so the start and end look stiff.</li><li>The shorter the time taken, the bigger the spacing between scenes, so it looks faster.</li><li>Narrowing the spacing near the start and end is the next step, easing.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Caution:</b> Real motion doesn't change just one position; several limb angles change together (Step 3).</p>
+  <div class="quiz" data-ok="비율 0.5 ÷ 2 = 0.25, 200 × 0.25 = 50입니다." data-hint="먼저 비율을 구합니다."><div class="qq">Quiz — start 0, end 200, time taken 2 seconds: what is the position at t = 0.5 s?</div><div class="opts"><button data-ok="0">25</button><button data-ok="1">50</button><button data-ok="0">100</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Step 2</span><span class="badge">Easing</span>
+  <h2>Moving slowly at the start and end looks alive</h2>
+  <p>As the Fruit Fly Researcher said, people start slowly, speed up, and then stop slowly. Once you apply a <b>curve</b> to the time ratio, that's it. This curve is called easing.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> A constant speed looks robotic.</p><p><b>Where it breaks if you just do it:</b> If you adjust the position by hand in each scene, it's hard to make a smooth curve.</p><p><b>Put simply:</b> Pick a curve that converts a time ratio from 0 to 1 into a progress ratio from 0 to 1. The shape of the curve alone changes the movement personality.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">What does applying a curve mean?</p></div><p class="note" style="margin:0">In school math terms: a cubic function</p><div class="eq">progress = 4t³ (t < 0.5일 때),  1 − (−2t + 2)³ ÷ 2 (t ≥ 0.5일 때)</div><table><tr><td>t</td><td>time ratio (0–1).</td></tr><tr><td>progress</td><td>the ratio of distance actually covered (0–1).</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>With constant speed, at t = 0.25 the progress is also 0.25 (25%).</p><p>Cubic easing: 4 × 0.25³ = 4 × 0.015625 = <b>0.0625 (6.25%)</b>. Still starting out slowly.</p><p>At t = 0.5, 4 × 0.125 = <b>0.5</b>. It catches up in the middle, then slows down to a stop.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">A quarter of the time has passed and only 6% of the distance is covered—so it starts out smoothly.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> an elevator moves slowly at the start and stop, so riders are less startled.</div><div><b>In video work</b>, the 'overshoot (back)' curve moves past the target slightly and then returns, giving a bouncy feel. It's used for Haru's movement personality.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b>How far past the target does the overshoot curve go?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>The target is 1, so it can't go past 1, right?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b>You can tell by drawing the graph. Pick the overshoot curve.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Sia"><p><b>Sia</b>It rises to a peak of 1.10 and then comes back to 1. It overshoots the target by 10%.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Experiment — pick an easing curve</h4><div class="ctl" id="ez2"><span>Curve</span><button data-v="linear">Constant</button><button data-v="sine">Sine</button><button data-v="cubic" class="on">Cubic</button><button data-v="back">Overshoot</button></div><canvas id="c2" width="640" height="220"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">On the left is the curve of time ratio (horizontal) against progress ratio (vertical); on the right is a dot moving along that curve.</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>The slope of the curve is the speed at that moment. Where the ends are flattened, it starts and stops slowly.</li><li>The overshoot curve passes 1 and comes back, so it looks lively and springy.</li><li>The words 'smoothly' and 'bouncing' in a generation prompt really just ask for curves like these.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_easing.mp4" poster="../../video/ep06_easing.jpg" controls muted loop playsinline preload="none"></video><div class="cap">From top: Haru (overshoot, 1.2 s), Sia (cubic, 1.6 s), Moa (sine, 2.4 s). They cover the same distance on different curves.</div></div></div>
+  
+  
+  <p class="limit"><b>Caution:</b> Easing only changes the feel of starting and stopping. How the legs move while walking must be set separately (Step 3).</p>
+  <div class="quiz" data-ok="4 × 0.5³ = 4 × 0.125 = 0.5입니다." data-hint="4t³에 0.5를 넣습니다."><div class="qq">Quiz — with cubic easing at t = 0.5, what is the progress ratio?</div><div class="opts"><button data-ok="0">0.0625</button><button data-ok="1">0.5</button><button data-ok="0">0.875</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Step 3</span><span class="badge">Skeleton</span>
+  <h2>Two joint angles determine where the fingertip is</h2>
+  <p>Now the arm. If you move the fingertip position directly, the arm length stretches and shrinks. Instead, if you set the angles of the <b>shoulder and elbow</b>, the fingertip follows while the length stays the same.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> If you move only the fingertip, the arm turns into a strange picture that stretches like rubber.</p><p><b>Where it breaks if you just do it:</b> If you adjust the arm shape by hand in each scene, the length slowly changes.</p><p><b>Put simply:</b> Keep the bone lengths fixed and change only the joint angles. Computing fingertip position from angles is called forward kinematics.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How do you find the fingertip from two angles?</p></div><p class="note" style="margin:0">In school math terms: trigonometric functions</p><div class="eq">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),   y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</div><table><tr><td>L₁, L₂</td><td>Upper arm and forearm lengths. Here, 30 and 25.</td></tr><tr><td>θ₁</td><td>Shoulder angle.</td></tr><tr><td>θ₂</td><td>Elbow bend angle (relative to the upper arm).</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>θ₁ = 30°, θ₂ = 60° → θ₁ + θ₂ = 90°.</p><p>x = 30 × cos 30° + 25 × cos 90° = 30 × 0.866 + 0 ≈ <b>25.98</b>.</p><p>y = 30 × sin 30° + 25 × sin 90° = 15 + 25 = <b>40</b>. The fingertip is at (25.98, 40).</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">Since only the angles change, the arm length never changes.</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> it's like bending the two joints of a desk lamp, which determines where the lamp's head goes.</div><div><b>In video work</b>, the stick figure of the motion AI series (13 joint points) and the pose control of generated video (pose reference) use this skeleton.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b>If the elbow is straight at 0°, how far is the fingertip from the shoulder?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>30 + 25 = 55. Easy.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b>That's right. Then what if it's fully folded at 180°? Try it.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>At 0° it's 55, at 180° it's 30 − 25 = 5. So the fingertip can only be between 5 and 55 from the shoulder.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Experiment — move the arm by joint angles</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>Shoulder θ₁ <input type="range" id="ta3" min="-180" max="180" step="1" value="30" data-unit="°"><output for="ta3"></output></label><label>Elbow θ₂ <input type="range" id="tb3" min="0" max="170" step="1" value="60" data-unit="°"><output for="tb3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Upper arm 30, forearm 25 (drawn 1.9× in the figure). The gray circles show the range the fingertip can reach.</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>No matter how you change the angles, the bone lengths stay the same.</li><li>The places the fingertip can reach are fixed between the two circles (5–55). Poses outside this range can't be drawn.</li><li>When a generative model stretches or bends an arm strangely, it's because it doesn't know this skeleton rule.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_rig.mp4" poster="../../video/ep06_rig.jpg" controls muted loop playsinline preload="none"></video><div class="cap">A two-joint arm wobbles. The gray line is the path the fingertip has traveled.</div></div></div>
+  
+  
+  <p class="limit"><b>Caution:</b> A real body's joints rotate in 3D, and each joint has a range of angles it can move through. Here we handled only a single 2D arm.</p>
+  <div class="quiz" data-ok="두 뼈가 모두 오른쪽으로 펴져 30 + 25 = 55입니다." data-hint="cos 0° = 1, sin 0° = 0."><div class="qq">Quiz — L₁ = 30, L₂ = 25, θ₁ = 0°, θ₂ = 0°: where is the fingertip?</div><div class="opts"><button data-ok="1">(55, 0)</button><button data-ok="0">(30, 25)</button><button data-ok="0">(5, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Step 4</span><span class="badge">Movement personality</span>
+  <h2>Even on the same path, the three people go differently</h2>
+  <p>Now we turn the movement personalities set in Episode 0 into numbers. Haru goes <b>quickly with an overshoot curve</b>, Sia goes <b>precisely with a cubic curve</b>, and Moa goes <b>slowly with a sine curve</b>.</p>
+  <div class="pair"><div class="why"><h4>Why do it this way?</h4><p><b>What's the problem:</b> If the three move exactly the same way, you can't tell who's who from movement alone.</p><p><b>Where it breaks if you just do it:</b> If you draw each scene differently by hand, even the same person's personality varies from video to video.</p><p><b>Put simply:</b> Set an easing curve and a duration for each person, and fill in any motion with those values.</p></div><div class="mathq"><h4>The assistant who struggles with formulas asks on your behalf</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Haru"><p style="margin:0">How big is the difference when the durations differ?</p></div><p class="note" style="margin:0">In school math: ratios</p><div class="eq">Progress at the same moment = easing(time elapsed ÷ time taken)</div><table><tr><td>Haru</td><td>Overshoot, 1.2 s.</td></tr><tr><td>Sia</td><td>Cubic, 1.6 s.</td></tr><tr><td>Moa</td><td>Sine, 2.4 s.</td></tr></table><div class="calc"><p><b>Let's try it with numbers</b></p><p>0.6 seconds have passed since the start.</p><p>Haru: 0.6 ÷ 1.2 = 0.5 → overshoot curve about <b>1.09</b> (already 9% past the target). Sia: 0.6 ÷ 1.6 = 0.375 → 4 × 0.375³ ≈ <b>0.21</b>.</p><p>Moa: 0.6 ÷ 2.4 = 0.25 → sine curve (1 − cos 45°) ÷ 2 ≈ <b>0.15</b>. At the same moment, Haru has passed the target and is coming back, while Moa has just started.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Haru"><p style="margin:0">The same 0.6 seconds yet they differ this much—you can tell who's who just from the movement!</p></div></div></div>
+  <div class="daily"><div><b>In everyday terms</b> even on the same stairs, a child jumps up, an adult climbs at an even pace, and an elderly person goes slowly. You can tell who it is from the walk alone.</div><div><b>In video work</b>, this table is the basis for putting different movement words for each person into a generated-video prompt (bouncy / precise / slow and gentle).</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b>What would it look like if all three had the same curve?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Even with the same curve, their appearances differ, so isn't that fine?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Fruit Fly Researcher"><p><b>Fruit Fly Researcher</b>Let's compare right away with the 'all the same' button.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Haru"><p><b>Haru</b>When they're all the same, the three look like a robot squad. It has to be each person's own personality for me to be me!</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Experiment — the three people's movement personalities</h4><div class="ctl" id="mo4"><button data-v="own" class="on">Each person's own</button><button data-v="same">All the same (cubic, 1.6 s)</button></div><canvas id="c4" width="640" height="250"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Movement personality values (example): Haru overshoot 1.2 s, Sia cubic 1.6 s, Moa sine 2.4 s. They start again every 4 seconds.</p></div>
+  <h3>What to read from the experiment</h3>
+  <ol class="three"><li>Just changing the duration and the curve makes the three move like different people.</li><li>Once these values are set, the same personality can be given to any motion.</li><li>However, a person must set the keyframes and joint angles for each motion, so it takes a lot of effort. Episode 7 is about having a neural network learn this effort from examples.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Caution:</b> Movement personality isn't fully expressed by a speed curve alone. Posture, body sway, and facial expression must change together too.</p>
+  <div class="quiz" data-ok="1.2 ÷ 2.4 = 0.5, 사인 곡선은 가운데에서 0.5입니다." data-hint="시간 비율 0.5를 사인 곡선에 넣습니다."><div class="qq">Quiz — Moa (sine curve, 2.4 s): what fraction has been covered at 1.2 s after starting?</div><div class="opts"><button data-ok="0">0.25</button><button data-ok="1">0.5</button><button data-ok="0">0.91</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Today's video design: Haru, Sia, and Moa</h2>
+  <p>We finalized today's Episode 0 draft of movement personalities as <b>easing values</b> (motion_design.json v1).</p>
+<div class="voice-cards">
+<div class="vc" style="border-color:var(--haru)"><img src="../../assets/chars/asst_smile.webp" alt="Haru"><b>Haru</b>Overshoot (back) · 1.2 s<br><span class="note">Passes the target by 10% and comes back · prompt: bouncy, energetic</span></div>
+<div class="vc" style="border-color:var(--sia)"><img src="../../assets/chars/sia_smile.webp" alt="Sia"><b>Sia</b>Cubic · 1.6 s<br><span class="note">Stops exactly without overshoot · prompt: precise, composed</span></div>
+<div class="vc" style="border-color:var(--moa)"><img src="../../assets/chars/moa_smile.webp" alt="Moa"><b>Moa</b>Sine · 2.4 s<br><span class="note">Smoothest at start and end · prompt: slow and gentle</span></div>
+</div>
+<p class="note">Speed multipliers (Episode 0): Haru 1.3, Sia 1.0, Moa 0.7 → based on Sia's 1.6 s, Haru is 1.2 s (about 1.3× faster) and Moa 2.4 s (about 0.67×).</p>
+</section>
+<section id="code">
+  <h2>Run code: try this page yourself</h2>
+  <p>This is the core for building the three people's easing (ep06_easing) and the two-joint arm (ep06_rig).</p>
+  <pre><code>def ease(kind, t):
+    if kind == &quot;back&quot;:  c1 = 1.70158; c3 = c1 + 1; return 1 + c3*(t-1)**3 + c1*(t-1)**2
+    if kind == &quot;cubic&quot;: return 4*t**3 if t &lt; 0.5 else 1 - (-2*t + 2)**3 / 2
+    if kind == &quot;sine&quot;:  return -(math.cos(math.pi * t) - 1) / 2
+x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # Haru
+# Forward kinematics: fingertip = shoulder + L1(cos θ1, sin θ1) + L2(cos(θ1+θ2), sin(θ1+θ2))</code></pre>
+  <p class="note">Full code: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · The Colab notebook is in preparation (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Glossary</h2>
+  <div class="scroll"><table class="t"><tr><th>Term</th><th>Meaning</th></tr><tr><td><b>Keyframe</b></td><td>A snapshot of an important moment that a person sets.</td></tr><tr><td><b>Tweening</b></td><td>Filling the space between keyframes by calculation.</td></tr><tr><td><b>Easing</b></td><td>A speed curve that converts a time ratio into a progress ratio.</td></tr><tr><td><b>Overshoot (back)</b></td><td>Easing that passes the target slightly and then comes back.</td></tr><tr><td><b>Forward kinematics</b></td><td>A method for computing limb endpoint positions from joint angles.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Collection of analogies, and where they break down</h2>
+  <div class="scroll"><table class="t"><tr><th>Analogy</th><th>Where it breaks down</th></tr><tr><td>Keyframes are a navigation app's start and destination</td><td>A navigation app follows the road, but simple tweening fills in only in a straight line.</td></tr><tr><td>Easing is an elevator</td><td>An elevator doesn't overshoot, but overshoot easing deliberately passes the target.</td></tr><tr><td>The skeleton is a desk lamp</td><td>Human joints have a range of angles, so they don't bend in any direction like a lamp might.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Summary: on to the next lesson</h2>
+  <div class="scroll"><table class="t"><tr><th>Step</th><th>One line</th><th>Formula / rule</th></tr><tr><td>1</td><td>Fill the space between keyframes</td><td>start + (end − start) × t ÷ T</td></tr><tr><td>2</td><td>Start and stop slowly</td><td>Easing curves like 4t³</td></tr><tr><td>3</td><td>Set the fingertip by joint angles</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>Each person sets a curve and a duration</td><td>Haru back 1.2 · Sia cubic 1.6 · Moa sine 2.4</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doctor"><p><b>Doctor</b>Setting keyframes and angles for every motion takes a lot of effort. In the next episode we move on to a neural network that learns movement from examples.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>This time it'll really make things on its own, right?</p></div>
+</div>
+  <p><a href="../07_neural_motion/index.html">Episode 7 · Moving with Neural Networks →</a></p>
+</section>
+<section id="refs">
+  <h2>Author bio and references</h2>
+  <p>Ahn Sangsun — PhD in Economics, CEO of M-Robo Inc. Publishes papers in artificial intelligence and teaches at graduate school. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Author bio</a></p>
+  <ol><li>Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.</li><li>Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.</li><li>motion_ai_series 6-1 Motion Library (forward kinematics, key poses) — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">link</a></li></ol>
+  <p class="note">The numbers on this page are <b>example values</b> to aid understanding. All videos were made in code by tools/make_videos.py; no footage of people or other works was used.</p>
+</section>
+<section id="tip">
+  <h2>Tips for educators</h2>
+  <h3>Session plans</h3><ol><li>30 min: Cover only steps 2 and 4, and watch the video.</li><li>60 minutes: four steps.</li><li>Assignment: film three friends walking, compare how fast they start and stop, and pick which curve each is closest to.</li></ol>
+  <h3>Common misconceptions</h3>
+  <div class="scroll"><table class="t"><tr><th>Misconception</th><th>In reality</th></tr><tr><td>A constant speed is the most natural</td><td>People move slowly when starting and stopping.</td></tr><tr><td>If you move only the fingertip, the arm follows</td><td>To keep the length from changing, you must set the joint angles.</td></tr><tr><td>If only the appearance differs, they look like different people</td><td>If movement personality is the same, they look like the same person, or like robots.</td></tr></table></div>
+  <h3>Check questions (click to expand the answers)</h3><details><summary>With sine easing at t = 0.25, what is the progress?</summary><p style='margin:0'>(1 − cos 45°) ÷ 2 = (1 − 0.707) ÷ 2 ≈ 0.146.</p></details><details><summary>L₁ = 30, L₂ = 25, θ₁ = 90°, θ₂ = 0°: where is the fingertip?</summary><p style='margin:0'>(0, 55). Both are extended upward.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Knowledge index — look things up on this page</h2>
+  <p class="note">Divided into Concept, Method, Application, Analogy, and OpenQuestion.</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> Keyframe tweening</li><li><span class="badge tag">Method</span> Easing curves</li><li><span class="badge tag">Method</span> Forward kinematics</li><li><span class="badge tag">Concept</span> Movement personality</li><li><span class="badge tag">Application</span> Movement words in prompts</li><li><span class="badge tag">Analogy</span> An elevator's start and stop</li><li><span class="badge tag">OpenQuestion</span> How to broaden movement personality beyond speed curves</li></ul>
+</section>
+<section id="export">
+  <h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+  <p>Download the concepts and references of this page in machine-readable formats.</p>
+  <p><button id="dl-json">Download JSON-LD</button> <button id="dl-bib">Download BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep06", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Moving by Rules", "isPartOf": {"@type": "CreativeWorkSeries", "name": "A Machine That Sees Video, A Machine That Makes Video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Keyframe tweening", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Easing curves", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Forward kinematics", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Movement personality", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Movement words in prompts", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "An elevator's start and stop", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Broadening movement personality beyond speed curves", "additionalType": "OpenQuestion"}], "citation": ["Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.", "Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.", "motion_ai_series 6-1 Motion Library (forward kinematics, key poses)"]}, "bib": "@misc{ref1,\n  note = {Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.}\n}\n@misc{ref2,\n  note = {Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-1 Motion Library (forward kinematics, key poses)},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_motion__index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/dimension", "type": "Concept", "label": {"ko": "차원", "en": "dimension"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "geom", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/euclidean-space", "type": "Topic", "label": {"ko": "유클리드 공간", "en": "Euclidean space"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#o2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/dimension", "p": "lab:broader", "o": "lab:topic/euclidean-space", "anchor": "#o3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/dimension"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o2","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/dimension","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차원","@language":"ko"},{"@value":"dimension","@language":"en"}],"skos:definition":[{"@value":"작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o3","lab:broader":[{"@id":"lab:topic/euclidean-space"}],"skos:broader":[{"@id":"lab:topic/euclidean-space"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/euclidean-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"유클리드 공간","@language":"ko"},{"@value":"Euclidean space","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 6 · Moving by Rules — The Machine That Watches Video, The Machine That Makes Video", "number": "07", "series": "A machine that sees video, a machine that makes video (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/turnaround", "lab:concept/dimension"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/06_rule_based_motion/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>The Machine That Watches Video, The Machine That Makes Video · Episode 6 · v0.1 (2026-12-19) · Written by Ahn Sangsun (CEO, M-Robo Inc.)</p>
+  <p>Sources: Lasseter (1987) Principles of Animation, Penner (2002) Easing Functions, Forward Kinematics. Numbers are example values and can be recomputed with the scripts in tools/. Lab character art © Ahn Sangsun.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

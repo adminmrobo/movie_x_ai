@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episode 6 · Движение по правилам — машина, которая смотрит видео, машина, которая делает видео</title>
+<meta name="description" content="Двигаем вручную ключевые кадры («твининг»), кривые easing и прямую кинематику (углы суставов → положение кончика). Задаём характер движения трёх персонажей значениями easing.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Урок 6 · Движение по правилам">
+<meta property="og:description" content="Двигаем вручную ключевые кадры («твининг»), кривые easing и прямую кинематику (углы суставов → положение кончика). Задаём характер движения трёх персонажей значениями easing.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep06.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Episode 6 · Движение по правилам — машина, которая смотрит видео, машина, которая делает видео">
+<meta name="dc.title" content="Episode 6 · Движение по правилам — машина, которая смотрит видео, машина, которая делает видео">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">Машина, которая смотрит видео, машина, которая делает видео</a> · Эпизод 6 · <a href="../05_noise_inbetween/index.html">← Эпизод 5</a> · <a href="../07_neural_motion/index.html">Эпизод 7 →</a></div>
+  <h1>Движение по правилам</h1>
+  <p class="sub">Два ключевых кадра, правило заполнения между ними, easing (ускорение и замедление) и каркас, который задаёт положение кончика по углам суставов. Только правила, заданные человеком, дают Хару, Сие и Моа разный характер движения.</p>
+  <p class="by">Автор: Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-19) · Опорные материалы: Lasseter (1987), принципы анимации; Penner (2002), функции смягчения (easing); прямая кинематика (Forward Kinematics)</p>
+  <p><span class="badge">Эпизод 6</span><span class="badge live">Черновик опубликован</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep06.webp" alt="Три персонажа идут по трём линиям с разной скоростью: Хару (подпрыгивая), Сия (прямо), Моа (медленно), а сзади — кукольная рука на суставах (обложка чиби, сгенерировано GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>Для тех, кто пришёл впервые — три строки о сути</h3>
+    <ol class="three"><li><b>Что:</b> первый шаг к созданию — движем персонажей без нейросети, по правилам, заданным человеком (ключевые кадры, easing, каркас).</li><li><b>Зачем знать:</b> анимация по правилам точна и легка, но требует много труда. Именно поэтому в эпизодах 7 и 8 переходим к нейросетям.</li><li><b>Где используется:</b> когда в промпте генерации видео пишете «медленно оглядывается», «подпрыгивая», вы понимаете, какую кривую это описывает.</li></ol>
+    <details><summary>Словарь слов и сокращений этой страницы</summary><p style="margin:0">ключевой кадр (ключевой момент в сцене) · твининг (заполнение между ключевыми кадрами расчётом) · easing (кривая скорости: ускорение и замедление) · прямая кинематика (расчёт положения кончика по углам суставов) · overshoot (проскакивание цели и возврат)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Действующие лица</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><b>Доктор</b>объясняет, начиная и заканчивая каждый шаг вопросом и выводом</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="Ассистент Ха-ру"><b>Ассистент Ха-ру</b>задаёт за читателя вопросы в окне с формулой. Первая героиня видео</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><b>Исследователь-дрозофила</b>сомневается в принципах и предлагает эксперименты</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><b>АбаБот</b>спешит с выводами и часто ошибается</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="Стажёрка Сия"><b>Стажёрка Сия</b>спокойно зачитывает числа</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="Стажёрка Моа"><b>Стажёрка Моа</b>медленно, но тщательно проверяет результаты</div></div>
+</section>
+
+<section id="why">
+  <h2>Задача на сегодня</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор:</b> Пора делать сами. Начнём со старейшего способа — правила анимации, где человек задаёт «отсюда туда за столько секунд».</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот:</b> Достаточно дать начальную и конечную точку — между ними пусть идут с одинаковой скоростью.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила:</b> Одинаковая скорость выглядит как у машины. Люди при старте идут медленно и при финише тоже замедляются.</p></div>
+<div class="line "><img src="../../assets/chars/moa_cheer.webp" alt="Моа"><p><b>Моа:</b> Сегодня мы втроём пройдём одну дорогу каждый по-своему!</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>Общий ход — порядок на сегодня</h2>
+  <div class="box soft"><p style="margin:0">① заполняем промежуток между двумя ключевыми кадрами с постоянной скоростью (твининг) → ② меняем так, чтобы сначала ускорялось, потом замедлялось (easing) → ③ задаём положение кончиков рук и ног через углы суставов (каркас) → ④ даём каждому из троих свой характер движения. Трудоёмкий шаг ④ переходит в эпизод 7 с нейросетью.</p></div>
+  <nav class="toc box soft" aria-label="Оглавление шагов"><b>Шаги на сегодня</b><ol><li><a href="#s1">Зададим два кадра — промежуток рассчитается сам</a></li><li><a href="#s2">Медленный старт и финиш делают движение живым</a></li><li><a href="#s3">Два угла сустава определяют положение кончика</a></li><li><a href="#s4">Одну и ту же дорогу три персонажа проходят по-разному</a></li></ol>
+  <a href="#chars">→ Дизайн видео на сегодня</a> · <a href="#code">→ Код</a> · <a href="#kg">→ Индекс знаний</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">Шаг 1</span><span class="badge">Ключевой кадр</span>
+  <h2>Зададим два кадра — промежуток рассчитается сам</h2>
+  <p>Доктор говорит: «Хару идёт от 40 до 400 за 1,2 секунды». Задаём два <b>ключевых кадра</b> — начало и конец, а промежуточные кадры считаем сами.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> при 24 кадрах в секунду за 1,2 секунды нужно 29 кадров. Рисовать каждый вручную долго.</p><p><b>Где ломается:</b> если нарисовать только ключевые моменты и оставить пустоту между ними, видео будет дёргаться.</p><p><b>Проще говоря:</b> переводим время t в долю от 0 до 1 и проходим между началом и концом на эту долю (та же формула, что «перенос» в эпизоде 5).</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Как вычислить положение в промежуточном кадре?</p></div><p class="note" style="margin:0">По школьной математике: линейная функция</p><div class="eq">положение(t) = начало + (конец − начало) × (t ÷ длительность)</div><table><tr><td>t</td><td>прошедшее время (сек).</td></tr><tr><td>t ÷ длительность</td><td>доля пути от 0 до 1.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>начало 40, конец 400, длительность 1,2 с.</p><p>t = 0,3 с: доля 0,3 ÷ 1,2 = 0,25 → 40 + 360 × 0,25 = <b>130</b>.</p><p>При 24 кадрах в секунду число кадров 1,2 × 24 = 28,8 → до конечного кадра <b>29 кадров</b>. Из них только 2 задал человек.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Из 29 кадров только 2 задать — гораздо проще.</p></div></div></div>
+  <div class="daily"><div><b>В быту:</b> навигатор знает только точку отправления и прибытия и сам прокладывает путь между ними.</div><div><b>В работе с видео:</b> функция ключевых кадров в инструментах анимации (например, Blender) и функции «первый кадр / последний кадр» в Veo и Flow — та же идея.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор:</b> Если сократить время до 0,6 секунды, как изменится расстояние между кадрами?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот:</b> Тот же путь за половину времени — значит расстояние между кадрами вдвое больше.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила:</b> Похоже на то. Но давайте ещё проверим число кадров.</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Ду Ру"><p><b>Хару:</b> При 0,6 секунды будет 15 кадров, расстояние между ними вырастет с 12,5 до 25 — вдвое. Значит, выглядит быстрее.</p></div>
+</div>
+  <div class="panel" id="p1"><h4>Эксперимент — заполнить два ключевых кадра</h4><canvas id="c1" width="640" height="150"></canvas><div class="ctl"><label>Длительность <input type="range" id="du1" min="0.4" max="3" step="0.1" value="1.2" data-unit="초"><output for="du1"></output></label><label>fps <select id="fp1"><option>12</option><option selected>24</option></select></label><label>Момент t <input type="range" id="tt1" min="0" max="1" step="0.01" value="0.25"><output for="tt1"></output>(доля)</label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Оранжевые квадраты — ключевые кадры (заданные человеком), серые точки — кадры, рассчитанные по формуле.</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Расстояния между кадрами одинаковы. Поэтому старт и финиш выглядят механически.</li><li>Чем короче длительность, тем больше расстояние между кадрами и тем быстрее выглядит движение.</li><li>Сделать расстояния меньше в начале и конце — это следующий шаг, easing.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Важно:</b> в реальности движется не одна точка, а несколько углов конечностей сразу (шаг 3).</p>
+  <div class="quiz" data-ok="비율 0.5 ÷ 2 = 0.25, 200 × 0.25 = 50입니다." data-hint="먼저 비율을 구합니다."><div class="qq">Проверка — начало 0, конец 200, длительность 2 с. Каково положение при t = 0,5 с?</div><div class="opts"><button data-ok="0">25</button><button data-ok="1">50</button><button data-ok="0">100</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">Шаг 2</span><span class="badge">Easing</span>
+  <h2>Медленный старт и финиш делают движение живым</h2>
+  <p>Как говорит Исследователь-дрозофила, люди стартуют медленно, ускоряются, а потом плавно тормозят. Достаточно наложить <b>кривую</b> на долю времени. Эта кривая называется easing.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> постоянная скорость выглядит как у робота.</p><p><b>Где ломается:</b> если в каждом кадре вручную подправлять положение, гладкую кривую получить трудно.</p><p><b>Проще говоря:</b> выбираем кривую, которая переводит долю времени от 0 до 1 в долю пройденного пути от 0 до 1. Форма кривой одна задаёт характер движения.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Что значит «наложить кривую»?</p></div><p class="note" style="margin:0">По школьной математике: кубическая функция</p><div class="eq">пройдено = 4t³ (t < 0.5일 때),  1 − (−2t + 2)³ ÷ 2 (t ≥ 0.5일 때)</div><table><tr><td>t</td><td>доля времени (от 0 до 1).</td></tr><tr><td>пройдено</td><td>доля пройденного пути (от 0 до 1).</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>При постоянной скорости t = 0,25 даёт пройдено 0,25 (25%).</p><p>Кубический easing: 4 × 0,25³ = 4 × 0,015625 = <b>0,0625 (6,25%)</b>. Всё ещё медленный старт.</p><p>При t = 0,5 получаем 4 × 0,125 = <b>0,5</b>. В середине догоняем, а потом плавно замедляемся.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Прошла четверть времени, а пройдено всего 6% — вот почему старт мягкий.</p></div></div></div>
+  <div class="daily"><div><b>В быту:</b> лифт начинает и останавливается плавно, поэтому пассажиры не пугаются.</div><div><b>В работе с видео:</b> кривая «overshoot (back)» проскакивает цель и возвращается — даёт пружинящее, подпрыгивающее ощущение. Её используем для характера Хару.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор:</b> На сколько проскакивает кривая overshoot?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот:</b> Цель — 1, так что выше 1 не может подняться.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила:</b> Можно увидеть на графике. Выберите кривую overshoot.</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="Сия"><p><b>Сия:</b> Она поднимается до 1,10 и возвращается к 1. Цель проскакивает на 10%.</p></div>
+</div>
+  <div class="panel" id="p2"><h4>Эксперимент — выбор кривой easing</h4><div class="ctl" id="ez2"><span>Кривая</span><button data-v="linear">Постоянная</button><button data-v="sine">Синус</button><button data-v="cubic" class="on">Кубическая</button><button data-v="back">Проскок</button></div><canvas id="c2" width="640" height="220"></canvas><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">Слева — график: время (по горизонтали) и доля пути (по вертикали), справа — точка, которая идёт по этой кривой.</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Наклон кривой — скорость в данный момент. Если кривая лежит почти горизонтально на концах, движение начинается и заканчивается медленно.</li><li>Кривая overshoot перескакивает через 1 и возвращается, поэтому выглядит бодро и упруго.</li><li>Слова промпта «мягко», «подпрыгивая» означают, что в генераторе вы хотите именно такую кривую.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_easing.mp4" poster="../../video/ep06_easing.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Сверху вниз: Хару (overshoot, 1,2 с), Сия (кубическая, 1,6 с), Моа (синус, 2,4 с). Одна и та же дорога, разные кривые.</div></div></div>
+  
+  
+  <p class="limit"><b>Важно:</b> easing меняет только ощущение старта и финиша. Как двигаются ноги во время ходьбы, нужно задать отдельно (шаг 3).</p>
+  <div class="quiz" data-ok="4 × 0.5³ = 4 × 0.125 = 0.5입니다." data-hint="4t³에 0.5를 넣습니다."><div class="qq">Проверка — при кубическом easing и t = 0,5 какова доля пройденного пути?</div><div class="opts"><button data-ok="0">0.0625</button><button data-ok="1">0.5</button><button data-ok="0">0.875</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">Шаг 3</span><span class="badge">Каркас</span>
+  <h2>Два угла сустава определяют положение кончика</h2>
+  <p>Теперь рука. Если двигать только кончик, рука растягивается и сжимается. Зато, задав <b>углы плеча и локтя</b>, мы сохраняем длину, а кончик следует за ними.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> если двигать только кончик, рука выглядит как резиновая и растягивающаяся.</p><p><b>Где ломается:</b> если в каждом кадре вручную менять форму руки, длина понемногу плывёт.</p><p><b>Проще говоря:</b> длины костей фиксированы, меняем только углы суставов. Вычисление положения кончика по углам называется прямой кинематикой.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Как по двум углам найти положение кончика?</p></div><p class="note" style="margin:0">По школьной математике: тригонометрия</p><div class="eq">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),   y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</div><table><tr><td>L₁, L₂</td><td>Длины плеча и предплечья. Здесь 30 и 25.</td></tr><tr><td>θ₁</td><td>Угол плеча.</td></tr><tr><td>θ₂</td><td>Угол сгиба локтя (относительно плеча).</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>θ₁ = 30°, θ₂ = 60° → θ₁ + θ₂ = 90°.</p><p>x = 30 × cos 30° + 25 × cos 90° = 30 × 0.866 + 0 ≈ <b>25.98</b>.</p><p>y = 30 × sin 30° + 25 × sin 90° = 15 + 25 = <b>40</b>. Кончик в точке (25,98; 40).</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Меняем только углы — длина руки никогда не меняется!</p></div></div></div>
+  <div class="daily"><div><b>В быту:</b> когда сгибаете два шарнира настольной лампы, положение лампочки определяется углами — это то же самое.</div><div><b>В работе с видео:</b> палочная фигура из серии motion_ai (13 точек суставов) и управление позой в генерации видео (pose reference) используют именно этот каркас.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор:</b> Если локоть выпрямлен на 0°, как далеко кончик от плеча?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот:</b> 30 + 25 = 55. Легко.</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила:</b> Верно. А если сложить руку полностью, на 180°? Попробуйте сами.</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Моа"><p><b>Моа:</b> При 0° — 55, при 180° — 30 − 25 = 5. Кончик может находиться только между 5 и 55 от плеча.</p></div>
+</div>
+  <div class="panel" id="p3"><h4>Эксперимент — двигать руку углами суставов</h4><canvas id="c3" width="640" height="240"></canvas><div class="ctl"><label>Плечо θ₁ <input type="range" id="ta3" min="-180" max="180" step="1" value="30" data-unit="°"><output for="ta3"></output></label><label>Локоть θ₂ <input type="range" id="tb3" min="0" max="170" step="1" value="60" data-unit="°"><output for="tb3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Плечо 30, предплечье 25 (на рисунке масштаб 1,9). Серые круги — область, куда может дотянуться кончик.</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Как бы вы ни меняли углы, длины костей остаются прежними.</li><li>Область досягаемости кончика ограничена двумя кругами (от 5 до 55). Позы вне этой области нарисовать нельзя.</li><li>Если генеративная модель растягивает или ломает руку, значит, она не знает этого правила каркаса.</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep06_rig.mp4" poster="../../video/ep06_rig.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Двухсуставная рука дрожит. Серая линия — путь, который прошёл кончик.</div></div></div>
+  
+  
+  <p class="limit"><b>Важно:</b> в реальном теле суставы вращаются в трёх измерениях, и у каждого сустава есть предел углов. Здесь мы рассмотрели одну двумерную руку.</p>
+  <div class="quiz" data-ok="두 뼈가 모두 오른쪽으로 펴져 30 + 25 = 55입니다." data-hint="cos 0° = 1, sin 0° = 0."><div class="qq">Проверка — L₁ = 30, L₂ = 25, θ₁ = 0°, θ₂ = 0°. Где кончик?</div><div class="opts"><button data-ok="1">(55, 0)</button><button data-ok="0">(30, 25)</button><button data-ok="0">(5, 0)</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">Шаг 4</span><span class="badge">Характер движения</span>
+  <h2>Одну и ту же дорогу три персонажа проходят по-разному</h2>
+  <p>Теперь переведём характер движения из эпизода 0 в числа. Хару — <b>быстро по кривой overshoot</b>, Сия — <b>точно по кубической кривой</b>, Моа — <b>медленно по синусоиде</b>.</p>
+  <div class="pair"><div class="why"><h4>Зачем так делать</h4><p><b>В чём проблема:</b> если все движутся одинаково, по одному движению не различить, кто есть кто.</p><p><b>Где ломается:</b> если в каждом кадре рисовать по-разному вручную, характер одного и того же персонажа в разных видео будет скакать.</p><p><b>Проще говоря:</b> каждому персонажу задаём свою кривую easing и время, а любое движение заполняем этими значениями.</p></div><div class="mathq"><h4>Ассистент, которому трудны формулы, спрашивает за вас</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Ду Ру"><p style="margin:0">Насколько сильно различаются результаты при разном времени?</p></div><p class="note" style="margin:0">В школьной математике: доля</p><div class="eq">Прогресс в тот же момент = easing(прошедшее время ÷ длительность)</div><table><tr><td>Ду Ру</td><td>overshoot, 1,2 с.</td></tr><tr><td>Сия</td><td>кубическая, 1,6 с.</td></tr><tr><td>Моа</td><td>синус, 2,4 с.</td></tr></table><div class="calc"><p><b>Попробуем с числами</b></p><p>Прошло 0,6 секунды после начала.</p><p>Хару: 0,6 ÷ 1,2 = 0,5 → overshoot ≈ <b>1,09</b> (уже проскочил цель на 9%). Сия: 0,6 ÷ 1,6 = 0,375 → 4 × 0,375³ ≈ <b>0,21</b>.</p><p>Моа: 0,6 ÷ 2,4 = 0,25 → синус (1 − cos 45°) ÷ 2 ≈ <b>0,15</b>. В один и тот же момент Хару уже проскочил цель и возвращается, а Моа только начал.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Ду Ру"><p style="margin:0">Та же 0,6 секунды, а результаты такие разные — по одному движению уже видно, кто это!</p></div></div></div>
+  <div class="daily"><div><b>В быту:</b> по одной и той же лестнице ребёнок взбегает, взрослый идёт ровно, пожилой поднимается медленно. По походке узнаёшь, кто это.</div><div><b>В работе с видео:</b> эта таблица — основа для слов о движении в промптах (bouncy / precise / slow and gentle) для каждого персонажа.</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор:</b> Что будет, если всем дать одну и ту же кривую?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот:</b> Ну, форма же одинаковая, может, и не страшно?</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Исследователь-дрозофила"><p><b>Исследователь-дрозофила:</b> Сравним сразу — нажмите «Все одинаково».</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Ду Ру"><p><b>Хару:</b> Когда все одинаковые, мы выглядим как армия роботов. По характеру — это я!</p></div>
+</div>
+  <div class="panel" id="p4"><h4>Эксперимент — характер движения троих</h4><div class="ctl" id="mo4"><button data-v="own" class="on">Как задано</button><button data-v="same">Все одинаково (кубическая, 1,6 с)</button></div><canvas id="c4" width="640" height="250"></canvas><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">Значения характера (примерные): Хару overshoot 1,2 с, Сия кубическая 1,6 с, Моа синус 2,4 с. Каждые 4 секунды начинают снова.</p></div>
+  <h3>Что смотреть в эксперименте</h3>
+  <ol class="three"><li>Даже только сменив длительность и кривую, трое выглядят как разные люди.</li><li>Если задать эти значения, любому движению можно придать тот же характер.</li><li>Но для каждого движения ключевые кадры и углы суставов задаёт человек — это много труда. Именно эту работу в эпизоде 7 будет учиться делать пример.</li></ol>
+  
+  
+  
+  <p class="limit"><b>Важно:</b> характер движения не сводится только к кривой скорости. Позы, покачивание тела и мимика тоже должны меняться.</p>
+  <div class="quiz" data-ok="1.2 ÷ 2.4 = 0.5, 사인 곡선은 가운데에서 0.5입니다." data-hint="시간 비율 0.5를 사인 곡선에 넣습니다."><div class="qq">Проверка — Моа (синусоида, 2,4 с): какая доля пути пройдена через 1,2 с?</div><div class="opts"><button data-ok="0">0.25</button><button data-ok="1">0.5</button><button data-ok="0">0.91</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>Дизайн видео на сегодня — Ха-ру, Сия и Моа</h2>
+  <p>Черновик характера движения из эпизода 0 <b>утверждён в виде значений easing</b> (motion_design.json v1).</p>
+<div class="voice-cards">
+<div class="vc" style="border-color:var(--haru)"><img src="../../assets/chars/asst_smile.webp" alt="Ду Ру"><b>Хару</b>overshoot (back) · 1,2 с<br><span class="note">проскакивает цель на 10% и возвращается · промпт: bouncy, energetic</span></div>
+<div class="vc" style="border-color:var(--sia)"><img src="../../assets/chars/sia_smile.webp" alt="Сия"><b>Сия</b>кубическая (cubic) · 1,6 с<br><span class="note">останавливается точно, без проскока · промпт: precise, composed</span></div>
+<div class="vc" style="border-color:var(--moa)"><img src="../../assets/chars/moa_smile.webp" alt="Моа"><b>Моа</b>синус (sine) · 2,4 с<br><span class="note">самые мягкие старт и финиш · промпт: slow and gentle</span></div>
+</div>
+<p class="note">Множители скорости (эпизод 0): Хару 1,3, Сия 1,0, Моа 0,7 → время подобрано относительно Сии 1,6 с: Хару 1,2 с (примерно в 1,3 раза быстрее), Моа 2,4 с (примерно в 0,67 раза).</p>
+</section>
+<section id="code">
+  <h2>Код — запустите эту страницу сами</h2>
+  <p>Основа для создания easing (ep06_easing) и двухсуставной руки (ep06_rig) для трёх персонажей.</p>
+  <pre><code>def ease(kind, t):
+    if kind == &quot;back&quot;:  c1 = 1.70158; c3 = c1 + 1; return 1 + c3*(t-1)**3 + c1*(t-1)**2
+    if kind == &quot;cubic&quot;: return 4*t**3 if t &lt; 0.5 else 1 - (-2*t + 2)**3 / 2
+    if kind == &quot;sine&quot;:  return -(math.cos(math.pi * t) - 1) / 2
+x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # Хару
+# Прямая кинематика: кончик = плечо + L1(cos θ1, sin θ1) + L2(cos(θ1+θ2), sin(θ1+θ2))</code></pre>
+  <p class="note">Полный код: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colab-блокнот готовится (notebooks/README.md).</p>
+</section>
+<section id="terms">
+  <h2>Словарь терминов</h2>
+  <div class="scroll"><table class="t"><tr><th>слово</th><th>значение</th></tr><tr><td><b>Ключевой кадр</b></td><td>Ключевой момент в сцене, заданный человеком.</td></tr><tr><td><b>Твининг</b></td><td>Заполнение промежутков между ключевыми кадрами расчётом.</td></tr><tr><td><b>Easing</b></td><td>Кривая скорости, переводящая долю времени в долю пути.</td></tr><tr><td><b>Overshoot (back)</b></td><td>Easing, который чуть проскакивает цель и возвращается.</td></tr><tr><td><b>Прямая кинематика</b></td><td>Расчёт положения конечностей по углам суставов.</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>Собрание аналогий — и где они перестают работать</h2>
+  <div class="scroll"><table class="t"><tr><th>Аналогия</th><th>Где здесь ошибка</th></tr><tr><td>Ключевые кадры — старт и финиш навигатора</td><td>Навигатор следует по дороге, а простой твининг заполняет только по прямой.</td></tr><tr><td>Easing — лифт</td><td>Лифт не проскакивает, а overshoot намеренно проскакивает.</td></tr><tr><td>Каркас — настольная лампа</td><td>У суставов человека есть предел углов, поэтому они не сгибаются в любую сторону, как у лампы.</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>Итоги — к следующему выпуску</h2>
+  <div class="scroll"><table class="t"><tr><th>шаг</th><th>строка</th><th>формула / правило</th></tr><tr><td>1</td><td>Заполняем промежуток между ключевыми кадрами</td><td>начало + (конец − начало) × t ÷ T</td></tr><tr><td>2</td><td>Старт и финиш — медленно</td><td>4t³ и другие кривые easing</td></tr><tr><td>3</td><td>Углы суставов задают положение кончика</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>Каждый персонаж — своя кривая и время</td><td>Хару back 1,2 · Сия cubic 1,6 · Моа sine 2,4</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Доктор"><p><b>Доктор:</b> Задавать ключевые кадры и углы для каждого движения — трудоёмко. В следующем эпизоде посмотрим, как нейросеть учится движению по примерам.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="АбаБот"><p><b>АбаБот:</b> На этот раз она сама всё сделает, да?</p></div>
+</div>
+  <p><a href="../07_neural_motion/index.html">Эпизод 7 · Движение с помощью нейросети →</a></p>
+</section>
+<section id="refs">
+  <h2>Об авторе и ссылки</h2>
+  <p>Ан Сансон — доктор экономики, генеральный директор M-Robo. Пишет статьи по искусственному интеллекту и ведёт занятия в аспирантуре. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Об авторе</a></p>
+  <ol><li>Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.</li><li>Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.</li><li>motion_ai_series 6-1 Библиотека движений (прямая кинематика, ключевые позы) — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">ссылка</a></li></ol>
+  <p class="note">Числа на этой странице — <b>примерные значения</b> для понимания. Все видео созданы кодом tools/make_videos.py; люди и чужие работы не использовались.</p>
+</section>
+<section id="tip">
+  <h2>Советы для преподавателя</h2>
+  <h3>План занятия</h3><ol><li>30 минут: разбираем только шаги 2 и 4 и смотрим видео.</li><li>60 минут: все четыре шага.</li><li>Домашнее задание: снимите, как ходят трое друзей, сравните начало и конец движения и выберите кривую, которая ближе всего.</li></ol>
+  <h3>Частые заблуждения</h3>
+  <div class="scroll"><table class="t"><tr><th>Заблуждение</th><th>На самом деле</th></tr><tr><td>Постоянная скорость выглядит естественнее всего</td><td>Люди при старте и остановке двигаются медленно.</td></tr><tr><td>Двигая кончик, рука тянется за ним</td><td>Чтобы длина не менялась, нужно задавать углы суставов.</td></tr><tr><td>Если внешность разная — персонажи разные</td><td>Если характер движения одинаков, персонажи воспринимаются как один и тот же или как робот.</td></tr></table></div>
+  <h3>Вопросы для проверки (нажмите, чтобы раскрыть ответ)</h3><details><summary>При синусоидальном easing и t = 0,25 — какой прогресс?</summary><p style='margin:0'>(1 − cos 45°) ÷ 2 = (1 − 0.707) ÷ 2 ≈ 0.146.</p></details><details><summary>L₁ = 30, L₂ = 25, θ₁ = 90°, θ₂ = 0°. Где кончик?</summary><p style='margin:0'>(0, 55). Обе части выпрямлены вверх.</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>Указатель знаний — искать на этой странице</h2>
+  <p class="note">Разделено на: концепция (Concept) · метод (Method) · применение (Application) · аналогия (Analogy) · открытый вопрос (OpenQuestion).</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Метод</span> Твининг ключевых кадров</li><li><span class="badge tag">Метод</span> Кривые easing</li><li><span class="badge tag">Метод</span> Прямая кинематика</li><li><span class="badge tag">Концепт</span> Характер движения</li><li><span class="badge tag">Применение</span> Слова о движении в промпте</li><li><span class="badge tag">Аналогия</span> Старт и остановка лифта</li><li><span class="badge tag">Открытый вопрос</span> Как расширить характер движения за пределы кривой скорости</li></ul>
+</section>
+<section id="export">
+  <h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+  <p>Скачайте концепции и библиографию этой страницы в машиночитаемом формате.</p>
+  <p><button id="dl-json">Скачать JSON-LD</button> <button id="dl-bib">Скачать BibTeX</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep06", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "Движение по правилам", "isPartOf": {"@type": "CreativeWorkSeries", "name": "A machine that sees video, a machine that makes video"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "Твининг ключевых кадров", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Кривые easing", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Прямая кинематика", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Характер движения", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "Слова о движении в промпте", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "Старт и остановка лифта", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "Как расширить характер движения за пределы кривой скорости", "additionalType": "OpenQuestion"}], "citation": ["Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.", "Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.", "motion_ai_series 6-1 Библиотека движений (прямая кинематика, ключевые позы)"]}, "bib": "@misc{ref1,\n  note = {Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. SIGGRAPH.}\n}\n@misc{ref2,\n  note = {Penner, R. (2002). Robert Penner's Programming Macromedia Flash MX — Motion, Tweening, and Easing.}\n}\n@misc{ref3,\n  note = {motion_ai_series 6-1 Библиотека движений (прямая кинематика, ключевые позы)},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__06_rule_based_motion__index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/dimension", "type": "Concept", "label": {"ko": "차원", "en": "dimension"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#o3", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "geom", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/euclidean-space", "type": "Topic", "label": {"ko": "유클리드 공간", "en": "Euclidean space"}, "page": "episodes__06_rule_based_motion__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#o2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/dimension", "p": "lab:broader", "o": "lab:topic/euclidean-space", "anchor": "#o3", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/dimension"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o2","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/dimension","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차원","@language":"ko"},{"@value":"dimension","@language":"en"}],"skos:definition":[{"@value":"작업대는 2차원 극좌표로, 지구는 공 모양의 곡면으로 보는 등 현장마다 단순화한 차원의 모형을 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#o3","lab:broader":[{"@id":"lab:topic/euclidean-space"}],"skos:broader":[{"@id":"lab:topic/euclidean-space"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"},{"@id":"lab:topic/euclidean-space","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"유클리드 공간","@language":"ko"},{"@value":"Euclidean space","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__06_rule_based_motion__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Episode 6 · Движение по правилам — машина, которая смотрит видео, машина, которая делает видео", "number": "07", "series": "Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/turnaround", "lab:concept/dimension"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/06_rule_based_motion/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 6회차 · 규칙으로 움직이기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>Машина, которая смотрит видео, машина, которая делает видео · 6-е занятие · v0.1 (2026-12-19) · Автор: Ahn Sangsun (генеральный директор M-Robo)</p>
+  <p>Источники: Lasseter (1987) Принципы традиционной анимации, Penner (2002) функции easing, прямая кинематика (Forward Kinematics). Числа — примерные значения, их можно пересчитать скриптом из tools/. Иллюстрации персонажей © Ан Сансун.</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep06.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

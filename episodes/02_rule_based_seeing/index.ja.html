@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "movie_x_ai_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第2回 · ルールで見る — 動画を見る機械、動画を作る機械</title>
+<meta name="description" content="フレームの差、しきい値、中央値による背景の差し引き、Lucas-Kanade オプティカルフローを実際に動かして、照明の変化に弱いルールの限界を数字で確かめます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第2回 · ルールで見る">
+<meta property="og:description" content="フレームの差、しきい値、中央値による背景の差し引き、Lucas-Kanade オプティカルフローを実際に動かして、照明の変化に弱いルールの限界を数字で確かめます。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep02.jpg">
+<link rel="stylesheet" href="../../assets/css/movie.css">
+<style></style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第2回 · ルールで見る — 動画を見る機械、動画を作る機械">
+<meta name="dc.title" content="第2回 · ルールで見る — 動画を見る機械、動画を作る機械">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="動画を見る機械、動画を作る機械（movie_x_ai）">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../../index.html">動画を見る機械、動画を作る機械</a> · 第2回 · <a href="../01_video_is_numbers/index.html">← 第1回</a> · <a href="../03_learning_to_see/index.html">第3回 →</a></div>
+  <h1>人が作ったルールで見る</h1>
+  <p class="sub">変わったピクセルを探す、背景を引く、オプティカルフロー。人が決めたルールだけで「何がどこへ動いたか」を探り、照明が変わった瞬間にルールがどう崩れるかを確かめます。</p>
+  <p class="by">文・安相善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a>) · (株)M-Robo 代表 · v0.1(2026-12-19) · 参考資料: Horn & Schunck (1981), Lucas & Kanade (1981), 背景差分(中央値フィルタ)</p>
+  <p><span class="badge">第2回</span><span class="badge live">草稿公開</span></p>
+</header>
+
+<section>
+  <figure style="margin:0 0 16px"><img src="../../assets/img/cover_ep02.webp" alt="固定カメラの前を歩くセナ、モニターには白いシルエットだけが映り、ショウジョウバエ研究員が窓の外の雲(照明の変化)を指さす場面 (ちび表紙、GPT画像で生成)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <div class="box key">
+    <h3>はじめての方へ — 三行要約</h3>
+    <ol class="three"><li><b>何を:</b> 学習なしに、人が決めたルールで動きを見つける三つの方法(フレーム差、背景差分、オプティカルフロー)を実際に動かしてみます。</li><li><b>なぜ知る必要があるのか:</b> CCTVの動き検知、動画圧縮、間のフレーム作成(第5回)はすべてこのルールから出発しました。</li><li><b>どこで使うか:</b> 生成動画の動きの大きさを測るとき、また間のフレームを計算で埋めるときに使います。</li></ol>
+    <details><summary>このページに出てくる言葉・略語の説明</summary><p style="margin:0">しきい値 τ(タウ、これより大きく変わったら動きとみなす基準)· 中央値(並べたときの真ん中の値)· オプティカルフロー(ピクセルごとにどこへ動いたかを示す矢印)· Iₓ(横に動くとき明るさが変わる量)· Iₜ(時間が経つとき明るさが変わる量)</p></details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登場人物</h2>
+  <div class="cast"><div class="who"><img src="../../assets/chars/doc_front.webp" alt="博士"><b>博士</b>解説。段階ごとに質問で始め、解釈で締めます</div><div class="who"><img src="../../assets/chars/asst_smile.webp" alt="助手ハル"><b>助手ハル</b>数式の箱で読者の代わりに尋ねます。映像の最初の主人公</div><div class="who"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><b>ショウジョウバエ研究員</b>原理から疑い、実験を提案します</div><div class="who"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><b>アバボット</b>結果を急ぎ、よく間違えます</div><div class="who"><img src="../../assets/chars/sia_smile.webp" alt="インターンのシア"><b>インターンのシア</b>落ち着いて数字を読み上げます</div><div class="who"><img src="../../assets/chars/moa_smile.webp" alt="インターンのモア"><b>インターンのモア</b>ゆっくりでも丁寧に結果を確かめます</div></div>
+</section>
+
+<section id="why">
+  <h2>今日の課題</h2>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>第1回では「変わったブロック」を数えましたね。今日は一歩進んで、何がどこへ動いたかをルールで見つけます。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>変わった場所がそのまま動いた場所じゃないんですか?簡単ですね。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>照明が変わると画面全体が変わると言いましたよね。では画面全体が動いたことになるんですか?</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>セナ</b>今日は私が歩いている映像で試してみますね。</p></div>
+</div>
+</section>
+
+<section id="map">
+  <h2>全体の流れ — 今日積む順番</h2>
+  <div class="box soft"><p style="margin:0">① 変わったピクセルをしきい値で分ける → ② 背景を別に求めて引く → ③ 明るさが同じままだと仮定し、どこへ移ったかを矢印で求める(オプティカルフロー) → ④ 照明が変わると三つのルールすべてが崩れる。④の限界が、第3回でデータから学ぶ理由になります。</p></div>
+  <nav class="toc box soft" aria-label="段階の目次"><b>今日の段階</b><ol><li><a href="#s1">大きく変わったピクセルだけを動きとみなす</a></li><li><a href="#s2">背景を別に求めて引くと、物体が丸ごと残る</a></li><li><a href="#s3">明るさは同じで位置だけ移ったとみなすと、「どこへ」が出る</a></li><li><a href="#s4">照明がわずかに変わっただけで、画面全体が動きになる</a></li></ol>
+  <a href="#chars">→ 今日の映像設計</a> · <a href="#code">→ 実行コード</a> · <a href="#kg">→ 知識索引</a></nav>
+</section>
+
+<!-- ===== 단계 1 ===== -->
+<section class="step" id="s1">
+  <span class="badge tag">ステップ1</span><span class="badge">フレームの差</span>
+  <h2>大きく変わったピクセルだけを動きとみなす</h2>
+  <p>博士が尋ねます。「セナが歩く映像で、動いた場所だけを白く塗れるでしょうか?」第0回の差に<b>しきい値</b>を一つ加えればいいんです。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> 画面には常に小さなノイズがあるので、静止している場所でも差は0にはなりません。</p><p><b>そのままやると詰まるところ:</b> 差がわずかでもあれば動きとみなすと、画面全体がチラチラ動きとして捉えられてしまいます。</p><p><b>簡単に言うと:</b> 差がしきい値τより大きいときだけ動きとみなします。ノイズより大きく、本当の動きより小さいようにτを選びます。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">しきい値はどう決めるのですか?</p></div><p class="note" style="margin:0">学校の数学でいうと: 不等式</p><div class="eq">動き = |今の明るさ − 前の明るさ| > τ</div><table><tr><td>τ</td><td>しきい値。これより大きく変わったら動き。</td></tr><tr><td>ノイズ</td><td>静止している場所の揺らぎ。ここでは±10程度。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>τ = 25 に決めます。セナの頭が通ったピクセル: 120 → 160、差40 > 25 → <b>動き</b>。</p><p>壁のピクセルがノイズで揺れる: 200 → 210、差10 < 25 → <b>静止</b>。</p><p>ノイズが逆向きに揺れると(190 → 210)差は20。τを20より小さくすると、壁まで動きとして捉えてしまいます。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">ノイズの揺れ幅の二倍よりτが大きくなければいけないんですね。</p></div></div></div>
+  <div class="daily"><div><b>身近な例で言うと</b>、静かな部屋ではささやき声も聞こえますが、騒がしい部屋では一定以上の大きさだけを「話し声」として聞き取ります。</div><div><b>動画の作業では</b>生成動画の「動きが小さすぎる」という評価を数字で行うとき、しきい値を超えたピクセルの割合を使います。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>τをとても低く設定すると、どうなるでしょうか?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>小さな動きまで全部拾うのだから、より正確になるでしょう。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>ノイズまで拾ってしまうはずです。しきい値を下げて、背景がどれほど白くなるか見てみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>セナ</b>ノイズ6のとき、τを10に下げると、背景の20%以上が動きとして捉えられてしまいます。</p></div>
+</div>
+  <div class="panel" id="p1"><h4>実験 — しきい値とノイズ</h4><canvas id="c1" width="640" height="200"></canvas><div class="ctl"><label>しきい値 τ <input type="range" id="th1" min="2" max="80" step="1" value="25"><output for="th1"></output></label><label>ノイズの大きさ <input type="range" id="nz1" min="0" max="20" step="1" value="6"><output for="nz1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">左は前のシーン、中央は今のシーン(円が右へ移動)、右は動きとして捉えたピクセル(白)。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>τが低すぎるとノイズが動きとして捉えられ、高すぎると本当の動きを見逃します。</li><li>また、円の中央のように色が一様な場所は動いても差が生じず、輪郭だけが捉えられます。</li><li>だから「何が動いたか」を丸ごと知るには、背景を別に求める必要があります(ステップ2)。</li></ol>
+  
+  
+  
+  <p class="limit"><b>注意点:</b>ノイズは場面ごとに均等に広がると仮定しました。暗い場所はノイズが大きいため、一つのτで画面全体を扱うのは難しいです。</p>
+  <div class="quiz" data-ok="차이 25는 30보다 작으므로 정지로 봅니다." data-hint="차이를 구해 τ와 비교합니다."><div class="qq">確認クイズ — τ = 30のとき、明るさ90 → 115に変わったピクセルは?</div><div class="opts"><button data-ok="0">動き</button><button data-ok="1">止まる</button><button data-ok="0">わからない</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 2 ===== -->
+<section class="step" id="s2">
+  <span class="badge tag">ステップ2</span><span class="badge">背景の差し引き</span>
+  <h2>背景を別に求めて引くと、物体が丸ごと残る</h2>
+  <p>今回はカメラが固定されているとしましょう。人が通っていないときの<b>背景</b>がわかれば、今のシーンから背景を引いて、人の形を丸ごと取り出せます。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か:</b> ステップ1は前のシーンと比べるので、物体の輪郭しか捉えられません。</p><p><b>そのままやると詰まるところ:</b> 背景を一つのシーンで決めると、そのとき偶然通りかかった人まで背景に入ってしまいます。</p><p><b>簡単に言うと:</b> 複数のシーンで同じ位置の明るさを集め、その真ん中の値(中央値)を背景とします。一瞬だけ通り過ぎた物体は真ん中の値を変えられません。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">学校の数学で見ると：平均と中央値</p></div><p class="note" style="margin:0">平均ではなく、なぜ真ん中の値なのですか？</p><div class="eq">背景 = 同じ場所の明るさN個の中央値</div><table><tr><td>中央値</td><td>並べたときの真ん中の値。9個なら5番目。</td></tr><tr><td>平均</td><td>すべて足して個数で割った値。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>壁のピクセル9枚：[100, 101, 99, 100, 230, 231, 100, 98, 102]。5・6枚目でシアが通りました（230, 231）。</p><p>平均：合計1161 ÷ 9 = <b>129</b>。シアのせいで29も明るくなりました。</p><p>中央値：並べると98, 99, 100, 100, <b>100</b>, 101, 102, 230, 231 → 真ん中は<b>100</b>。本当の壁の明るさそのままです。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">外れ値が二つあっても、真ん中の値はびくともしませんね！</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>クラスの生徒の身長の平均は、バスケ選手が一人来ただけで上がりますが、真ん中の生徒の身長はほぼそのままです。</div><div><b>映像制作では</b>動画編集で、通りすぎる人を消して空いた道だけ残す機能が、まさにこの中央値背景です。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>シアが9枚中5枚のあいだ同じ場所に立っていたら、どうなるでしょう？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>中央値は丈夫だから、まだ壁が出てくるでしょうね。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>半分を超えると真ん中の値が変わりそうです。通りすぎたコマ数を増やしてみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>5枚目からは中央値が私の明るさに変わります。私が背景になってしまいました。</p></div>
+</div>
+  <div class="panel" id="p2"><h4>実験 — 平均背景と中央値背景</h4><canvas id="c2" width="640" height="210"></canvas><div class="ctl"><label>シアが留まったコマ数 <input type="range" id="ob2" min="0" max="9" step="1" value="2" data-unit="장"><output for="ob2"></output></label></div><div class="out" id="o2"></div><p class="note" style="margin:8px 0 0">同じ場所の壁のピクセル9枚。灰色の棒は壁（約100）、ピンクの棒はシア（約230）。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>物体が半分未満のシーンにしかなければ、中央値は背景を守ります。</li><li>平均は物体が一枚通っただけでも引っぱられます。</li><li>ただし長く留まる物体や、ゆっくり変わる照明は、中央値でも防げません。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_detect.mp4" poster="../../video/ep02_detect.jpg" controls muted loop playsinline preload="none"></video><div class="cap">左が元のシーン、中央がフレーム差分（ステップ1）、右が背景差分（ステップ2）。途中で照明が一瞬明るくなります。</div></div></div>
+  
+  
+  <p class="limit"><b>注意点：</b>カメラが動くと背景そのものがコマごとに変わるので、この方法はそのままでは使えません。</p>
+  <div class="quiz" data-ok="줄 세우면 49, 50, 51, 52, 200 → 가운데 51입니다." data-hint="크기순으로 줄 세웁니다."><div class="qq">確認クイズ — [50, 52, 200, 51, 49]の中央値は？</div><div class="opts"><button data-ok="0">50</button><button data-ok="1">51</button><button data-ok="0">80.4</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 3 ===== -->
+<section class="step" id="s3">
+  <span class="badge tag">ステップ3</span><span class="badge">オプティカルフロー</span>
+  <h2>明るさはそのままで、位置だけ移動したと見ると「どこへ」が分かる</h2>
+  <p>ショウジョウバエ研究員が尋ねます。「動いたのは分かりましたが、右に何ピクセル動いたんですか？」これを求める方法が<b>オプティカルフロー</b>です。ピクセルごとに動いた方向と距離を矢印で書きます。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か：</b>ステップ1・2は「動いた／動いていない」しか教えてくれません。中間のコマを作るには「どれだけ、どこへ」が必要です。</p><p><b>そのままでは詰まる点：</b>同じ色の点を一つずつ対応づけると、似た色が多い場所で対応を取り違えます。</p><p><b>簡単に言うと：</b>物体が動いても、その点の明るさは変わらないと仮定します。そうすると明るさが横にどれだけ傾いているかと、時間でどれだけ変わったかで、動いた距離を計算できます。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">明るさ二つで距離はどう出るんですか？</p></div><p class="note" style="margin:0">学校の数学で見ると：一次方程式</p><div class="eq">Iₓ × u + Iₜ = 0  →  u = −Iₜ ÷ Iₓ</div><table><tr><td>Iₓ</td><td>右へ1ピクセル進んだときに明るさが変わる量。</td></tr><tr><td>Iₜ</td><td>同じ場所で、コマが一つ進んだときに明るさが変わった量。</td></tr><tr><td>u</td><td>右へ動いた距離（ピクセル）。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>明るさが右へ行くほど1ピクセルごとに10ずつ暗くなる傾き（Iₓ = −10）があります。傾きはそのままで、位置だけ移動します。</p><p>一コマ後、同じ場所が20明るくなりました（Iₜ = +20）。より明るい側（左）の部分がこの場所まで来た、という意味です。</p><p>u = −Iₜ ÷ Iₓ = −20 ÷ (−10) = <b>2ピクセル</b>。傾きが右へ2ピクセル移動しました。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">明るさの傾きが急なほど、同じ動きでもIₜが大きくなるんですね。</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>暗い部屋で懐中電灯の光の端が壁の上でどれだけ移ったかを見れば、手がどれだけ動いたか分かります。</div><div><b>映像制作では</b>5回目の中間フレーム作成（RIFEなど）は、オプティカルフローに沿ってピクセルを動かして描きます。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>本当に6ピクセル動いたときも、この計算は合うのでしょうか？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>式があるから、何ピクセルでも合うでしょう。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>この式は「少しだけ」動くと仮定して作られたものです。動いた距離を増やしてみましょう。</p></div>
+<div class="line "><img src="../../assets/chars/moa_smile.webp" alt="モア"><p><b>モア</b>傾きの幅が4ピクセルのときは1ピクセルならほぼ合いますが、6ピクセルだと計算が実際より小さく出ます。</p></div>
+</div>
+  <div class="panel" id="p3"><h4>実験 — 明るさの傾きを動かして距離を計算する</h4><canvas id="c3" width="640" height="220"></canvas><div class="ctl"><label>実際に動いた距離 <input type="range" id="sh3" min="0" max="10" step="0.5" value="2" data-unit="픽셀"><output for="sh3"></output></label><label>傾きの幅 <input type="range" id="ew3" min="1" max="10" step="0.5" value="4" data-unit="픽셀"><output for="ew3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">灰色は前のシーン、水色は今のシーンの明るさ。窓の中のすべての点からuを求めました（Lucas-Kanadeの1次元版）。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>動きが傾きの幅より小さければ、計算は実際とほぼ同じになります。</li><li>動きが大きいと「少しだけ動いた」という仮定が崩れて、計算は間違います。だから実際の道具は、絵を小さく縮めて大きな動きを小さくしてから計算します。</li><li>色が一様な場所（Iₓ = 0）では、そもそも計算できません。白い壁の上の動きは見えないのです。</li></ol>
+  <div class="clips"><div class="clip"><video src="../../video/ep02_flow.mp4" poster="../../video/ep02_flow.jpg" controls muted loop playsinline preload="none"></video><div class="cap">ゆっくり回る模様の上にオプティカルフロー（オレンジの矢印）を描きました。中心はほとんど動かず、外側ほど矢印が長くなります。</div></div></div>
+  
+  
+  <p class="limit"><b>注意点：</b>明るさはそのままという仮定は、照明が変わったり影が通ったりすると崩れます（ステップ4）。実際の2次元では、Iᵧも一緒に解く必要があります。</p>
+  <div class="quiz" data-ok="u = −15 ÷ (−5) = 3픽셀입니다." data-hint="u = −Iₜ ÷ Iₓ."><div class="qq">確認クイズ — Iₓ = −5、Iₜ = +15のとき、uは？</div><div class="opts"><button data-ok="0">−3ピクセル</button><button data-ok="1">3ピクセル</button><button data-ok="0">75ピクセル</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+<!-- ===== 단계 4 ===== -->
+<section class="step" id="s4">
+  <span class="badge tag">ステップ4</span><span class="badge">ルールの限界</span>
+  <h2>照明がほんの少し変わるだけで、画面全体が動きになる</h2>
+  <p>モアが心配そうに言います。「雲が通って部屋が少し明るくなっただけなのに、画面全体が白く検出されます。」三つのルールはどれも「明るさの差 = 動き」と見なすからです。</p>
+  <div class="pair"><div class="why"><h4>なぜこう考えるのか</h4><p><b>何が問題か：</b>実際の映像では、照明・影・カメラの揺れが絶えず起こります。</p><p><b>そのままでは詰まる点：</b>τを上げると照明の変化は避けられますが、本当の動きも見逃します。</p><p><b>簡単に言うと：</b>人が場合ごとにルールを足す代わりに、たくさんの例を見せて「何が動きなのか」を自分で学ばせます（3回目）。</p></div><div class="mathq"><h4>数式が苦手な助手が代わりに尋ねます</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="ハル"><p style="margin:0">照明が何％明るくなると、背景全体が動きになりますか？</p></div><p class="note" style="margin:0">学校の数学で見ると：割合と不等式</p><div class="eq">背景の差 = 背景の明るさ × 明るくなった割合  >  τ ?</div><table><tr><td>背景の明るさ</td><td>ここでは200。</td></tr><tr><td>τ</td><td>ステップ1と同じ25。</td></tr></table><div class="calc"><p><b>数字で一度やってみる</b></p><p>12％明るくなる：200 × 0.12 = 24 < 25 → 겨우 정지로 남습니다.</p><p>15％明るくなる：200 × 0.15 = <b>30 > 25</b> → 背景全体が動きとして検出されます。</p><p>τ = 25を守るには、明るさ200の場所は12.5％を超えて明るくなってはいけません。25 ÷ 200 = 0.125。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="ハル"><p style="margin:0">明るい背景ほど照明に弱いんですね。</p></div></div></div>
+  <div class="daily"><div><b>日常でいえば</b>部屋の電気をつけた瞬間に、人感センサーの照明も一緒に点くのと同じです。</div><div><b>映像制作では</b>生成映像の「ちらつき」は、照明がコマごとに揺れることです。ルールベースの動き検査で見ると、画面全体が動きとして出てしまいます。</div></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>τを40に上げれば問題は解決するでしょうか？</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>それなら照明は検出されないから、解決ですね。</p></div>
+<div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="ショウジョウバエ研究員"><p><b>ショウジョウバエ研究員</b>本当の動きでも、差が40より小さいものは消えてしまいますよ。両方いっしょに見ましょう。</p></div>
+<div class="line "><img src="../../assets/chars/sia_smile.webp" alt="シア"><p><b>シア</b>τ 40なら20％の明るさ変化までは耐えますが、ステップ1のシアの頭（差40）も境界に引っかかります。</p></div>
+</div>
+  <div class="panel" id="p4"><h4>実験 — 照明の変化としきい値</h4><canvas id="c4" width="640" height="170"></canvas><div class="ctl"><label>照明の変化 <input type="range" id="li4" min="0" max="30" step="1" value="12" data-unit="%"><output for="li4"></output></label><label>しきい値 τ <input type="range" id="ta4" min="5" max="60" step="1" value="25"><output for="ta4"></output></label></div><div class="out" id="o4"></div><p class="note" style="margin:8px 0 0">明るさの違う三つの背景（80, 140, 200）と、動く物体（差40）を一緒に見ます。</p></div>
+  <h3>実験で読み取ること</h3>
+  <ol class="three"><li>明るい場所ほど、同じ割合の照明変化が大きな差を生みます。</li><li>どんなτを選んでも、「照明は無視、動きは捉える」をすべての場所で同時にこなすのは難しいのです。</li><li>この限界を越えるため、3回目では例のデータから「動きらしい形」を学びます。</li></ol>
+  
+  <div class="ai-judge"><h4>AIの結果、そのまま使ってもいい？ — 生成映像の動きスコア</h4><p>生成映像の「動きの大きさ」をフレーム差分で測ったら、とても高く出ました。動きが大きいと判断してよいでしょうか？</p><details><summary>答えを見る</summary><p style="margin:0">まだです。シーン全体がちらついたり照明が揺れたりしても、フレーム差分は大きくなります。画面の端（背景）の差分も一緒に見て、背景まで大きければまずちらつきを疑います。</p></details></div>
+  
+  <p class="limit"><b>注意点：</b>実際のカメラには明るさを自動で合わせる機能（露出補正）があるので、照明の変化はもっと複雑に現れます。</p>
+  <div class="quiz" data-ok="100 × 0.25 = 25이므로 25%를 넘으면 잡힙니다." data-hint="τ ÷ 배경 밝기."><div class="qq">確認クイズ — 背景の明るさ100、τ = 25のとき、背景が動きとして検出され始める照明変化は？</div><div class="opts"><button data-ok="0">12.5％を超えたとき</button><button data-ok="1">25％を超えたとき</button><button data-ok="0">50％を超えたとき</button></div><div class="fb" aria-live="polite"></div></div>
+</section>
+
+
+<section id="chars">
+  <h2>今日の映像設計 — ハル・シア・モア</h2>
+  <p>今日決めたのは、三人の動作の<b>動きの大きさの基準</b>です。同じ「手を振る」でも、ハルは大きく、モアは小さく動くように、しきい値（τ = 25）を超えたピクセルの割合で目標を書いておきます。</p>
+<div class="scroll"><table class="t"><tr><th>人物</th><th>動きのピクセル割合の目標（例示値）</th><th>意味</th></tr>
+<tr><td>ハル</td><td>12~18%</td><td>腕を大きく、体も一緒に揺らす</td></tr>
+<tr><td>シア</td><td>6~10%</td><td>必要なぶんだけ正確に</td></tr>
+<tr><td>モア</td><td>3~6%</td><td>小さく、やわらかく</td></tr></table></div>
+<p class="note">8回目に生成した映像を、この基準で検査する予定です。画面の端の動きの割合が2％を超えたら、まずちらつきを疑います（ステップ4）。記録：characters/motion_design.json。</p>
+</section>
+<section id="code">
+  <h2>実行コード — このページを自分で動かしてみる</h2>
+  <p>三つのルール（フレーム差分、背景差分、オプティカルフロー）をOpenCVで動かす核心部分です。</p>
+  <pre><code>g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+move1 = cv2.absdiff(g, prev) &gt; 25                 # ステップ1：フレーム差分 &gt; τ
+bg = np.median(frames, axis=0)                    # ステップ2：中央値背景
+move2 = cv2.absdiff(g, bg.astype(np.uint8)) &gt; 25
+flow = cv2.calcOpticalFlowFarneback(prev, g, None,
+          0.5, 3, 15, 3, 5, 1.2, 0)               # ステップ3：オプティカルフロー (dx, dy)</code></pre>
+  <p class="note">全コード: <a href="https://github.com/adminmrobo/movie_x_ai/blob/main/tools/make_videos.py">tools/make_videos.py</a> · Colabノートブックは準備中です（notebooks/README.md）。</p>
+</section>
+<section id="terms">
+  <h2>用語の整理</h2>
+  <div class="scroll"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td><b>しきい値 τ</b></td><td>これより大きく変わったら動きと見なす基準。</td></tr><tr><td><b>中央値</b></td><td>並べたときの真ん中の値。外れ値にあまり左右されません。</td></tr><tr><td><b>背景差分</b></td><td>物体がないときのシーンを求め、今のシーンから引く方法。</td></tr><tr><td><b>オプティカルフロー</b></td><td>ピクセルごとに動いた方向と距離を表す矢印の束。</td></tr><tr><td><b>明るさはそのままという仮定</b></td><td>物体が動いてもその点の明るさは変わらないとする、オプティカルフローの出発点。</td></tr></table></div>
+</section>
+<section id="analogy">
+  <h2>たとえのまとめ — そして、たとえが外れる点</h2>
+  <div class="scroll"><table class="t"><tr><th>比喩</th><th>ここで外れます</th></tr><tr><td>人感センサーの照明</td><td>実際のセンサーは熱（赤外線）も見るので、照明の変化にはあまりだまされません。</td></tr><tr><td>懐中電灯の端を追いかける</td><td>端のない一様な壁では、何も追いかけることができません。</td></tr></table></div>
+</section>
+<section id="summary">
+  <h2>まとめ — 次の話へ</h2>
+  <div class="scroll"><table class="t"><tr><th>段階</th><th>一言</th><th>式・規則</th></tr><tr><td>1</td><td>大きく変わったピクセルだけが動き</td><td>|Iₜ − Iₜ₋₁| > τ</td></tr><tr><td>2</td><td>中央値背景を引く</td><td>背景 = 中央値</td></tr><tr><td>3</td><td>明るさはそのままと仮定して距離を計算</td><td>u = −Iₜ ÷ Iₓ</td></tr><tr><td>4</td><td>照明の変化に崩れる</td><td>背景 × 割合 > τ</td></tr></table></div>
+  <div class="talk">
+<div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="博士"><p><b>博士</b>ルールを付け足し続ける代わりに、例をたくさん見せて、機械が自分で「動きらしい形」を見つけるようにしてみましょう。</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="アバボット"><p><b>アバボット</b>ついにニューラルネットワークの出番ですね！</p></div>
+</div>
+  <p><a href="../03_learning_to_see/index.html">3回目 · データで見る →</a></p>
+</section>
+<section id="refs">
+  <h2>著者紹介と参考文献</h2>
+  <p>安相善 — 経済学博士、(株)M-Robo 代表。人工知能分野の論文を書き、大学院で講義をしています。<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a></p>
+  <ol><li>Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.</li><li>Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.</li><li>Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.</li><li>motion_ai_series 5-1 CCTVごみの不法投棄 — <a href="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html">リンク</a></li></ol>
+  <p class="note">このページの数字は理解を助けるための<b>例示値</b>です。映像はすべて tools/make_videos.py がコードで作ったもので、人や他の作品の映像は使っていません。</p>
+</section>
+<section id="tip">
+  <h2>教育者のためのTIP</h2>
+  <h3>運営案</h3><ol><li>30分：ステップ1・2と映像一本。</li><li>60分：四つのステップすべて。ステップ4の判断ボックスを討論のテーマにします。</li><li>課題：窓際で撮った映像と室内の映像で、フレーム差分の割合を比べます。</li></ol>
+  <h3>よくある誤解</h3>
+  <div class="scroll"><table class="t"><tr><th>誤解</th><th>実際には</th></tr><tr><td>変わった場所 = 動いた場所</td><td>照明・影・ノイズも変わった場所を作ります。</td></tr><tr><td>平均背景で十分</td><td>ちょっと通りすぎた物体にも引っぱられます。中央値のほうが丈夫です。</td></tr><tr><td>オプティカルフローは大きな動きもよく測れる</td><td>少しだけ動くという仮定なので、大きな動きは絵を縮小するなどして別に扱う必要があります。</td></tr></table></div>
+  <h3>確認問題（解説は押して開く）</h3><details><summary>[10, 12, 11, 250, 9, 10, 11]の平均と中央値は？</summary><p style='margin:0'>合計313 ÷ 7 ≈ 44.7。中央値は並べると9, 10, 10, 11, 11, 12, 250で、真ん中は11。</p></details><details><summary>Iₓ = 8、Iₜ = −24のとき、uは？</summary><p style='margin:0'>u = −(−24) ÷ 8 = 3ピクセル。</p></details>
+</section>
+
+
+<section id="kg">
+  <h2>知識索引 — このページで探す</h2>
+  <p class="note">概念（Concept）・方法（Method）・応用（Application）・たとえ（Analogy）・開かれた問い（OpenQuestion）に分けました。</p>
+  <ul style="columns:2;list-style:none;padding:0"><li><span class="badge tag">Method</span> フレーム差分としきい値</li><li><span class="badge tag">Method</span> 中央値背景の差し引き</li><li><span class="badge tag">Method</span> Lucas-Kanadeオプティカルフロー</li><li><span class="badge tag">Concept</span> 明るさはそのままという仮定</li><li><span class="badge tag">Application</span> 生成映像のちらつき検査</li><li><span class="badge tag">Analogy</span> 人感センサーの照明</li><li><span class="badge tag">OpenQuestion</span> 照明の変化と動きをどう分けるか</li></ul>
+</section>
+<section id="export">
+  <h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+  <p>このページの概念と参考文献を、機械が読める形式でダウンロードできます。</p>
+  <p><button id="dl-json">JSON-LDをダウンロード</button> <button id="dl-bib">BibTeXをダウンロード</button></p>
+  <script type="application/json" id="kg-data">{"id": "movie_x_ai_ep02", "jsonld": {"@context": "https://schema.org", "@type": "LearningResource", "name": "人が作ったルールで見る", "isPartOf": {"@type": "CreativeWorkSeries", "name": "映像を見る機械、映像を作る機械"}, "author": {"@type": "Person", "name": "Ahn Sangsun"}, "inLanguage": "ko", "version": "v0.1(2026-12-19)", "teaches": [{"@type": "DefinedTerm", "name": "フレーム差分としきい値", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "中央値背景の差し引き", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "Lucas-Kanadeオプティカルフロー", "additionalType": "Method"}, {"@type": "DefinedTerm", "name": "明るさはそのままという仮定", "additionalType": "Concept"}, {"@type": "DefinedTerm", "name": "生成映像のちらつき検査", "additionalType": "Application"}, {"@type": "DefinedTerm", "name": "人感センサーの照明", "additionalType": "Analogy"}, {"@type": "DefinedTerm", "name": "照明の変化と動きをどう分けるか", "additionalType": "OpenQuestion"}], "citation": ["Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.", "Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.", "Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.", "motion_ai_series 5-1 CCTVごみの不法投棄"]}, "bib": "@misc{ref1,\n  note = {Horn, B. K. P., & Schunck, B. G. (1981). Determining optical flow. Artificial Intelligence, 17, 185–203.}\n}\n@misc{ref2,\n  note = {Lucas, B. D., & Kanade, T. (1981). An iterative image registration technique with an application to stereo vision. IJCAI.}\n}\n@misc{ref3,\n  note = {Farnebäck, G. (2003). Two-frame motion estimation based on polynomial expansion. SCIA.}\n}\n@misc{ref4,\n  note = {motion_ai_series 5-1 CCTVごみの不法投棄},\n  url = {https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html}\n}"}</script>
+</section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "episodes__02_rule_based_seeing__index", "nodes": [{"id": "lab:concept/mc-noise", "type": "Concept", "label": {"ko": "잡음", "en": "Monte Carlo noise", "ja": "ノイズ"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#p2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/turnaround", "type": "Method", "label": {"ko": "돌려 보기(턴어라운드)", "en": "Character turnaround"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#code", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다"}}, {"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art", "geom"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다."}}, {"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#o4", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["genai", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:topic/latent-diffusion", "type": "Topic", "label": {"ko": "잠재 확산", "en": "Latent diffusion"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/character-sheet", "type": "Topic", "label": {"ko": "캐릭터 시트와 일관성", "en": "Character sheets and consistency"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "episodes__02_rule_based_seeing__index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mc-noise", "p": "lab:broader", "o": "lab:topic/latent-diffusion", "anchor": "#p1", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#p2", "confidence": "medium"}, {"s": "lab:concept/turnaround", "p": "lab:broader", "o": "lab:topic/character-sheet", "anchor": "#code", "confidence": "medium"}, {"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#o4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)","schema:about":[{"@id":"lab:concept/mc-noise"},{"@id":"lab:concept/mean"},{"@id":"lab:concept/turnaround"},{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/multi-head"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mc-noise","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"잡음","@language":"ko"},{"@value":"Monte Carlo noise","@language":"en"}],"skos:definition":[{"@value":"광선이 적어 이웃 픽셀끼리 운이 달라 지글거리는 것. 광선 N배면 1/√N.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p1","lab:broader":[{"@id":"lab:topic/latent-diffusion"}],"skos:broader":[{"@id":"lab:topic/latent-diffusion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#p2","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/turnaround","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"돌려 보기(턴어라운드)","@language":"ko"},{"@value":"Character turnaround","@language":"en"}],"skos:definition":[{"@value":"앞·옆·뒤의 폭과 두께를 한 모형에서 맞춘다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#code","lab:broader":[{"@id":"lab:topic/character-sheet"}],"skos:broader":[{"@id":"lab:topic/character-sheet"}]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#s1","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#o4","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:topic/latent-diffusion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"잠재 확산","@language":"ko"},{"@value":"Latent diffusion","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/character-sheet","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터 시트와 일관성","@language":"ko"},{"@value":"Character sheets and consistency","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"episodes__02_rule_based_seeing__index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第2回 · ルールで見る — 動画を見る機械、動画を作る機械", "number": "03", "series": "動画を見る機械、動画を作る機械（movie_x_ai）", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mc-noise", "lab:concept/mean", "lab:concept/turnaround", "lab:concept/vector-2d", "lab:concept/multi-head"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/movie_x_ai/episodes/02_rule_based_seeing/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "title_ko": "2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계", "series_ko": "영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai)", "suggestedCitation_ko": "안상선 (2026). 2회차 · 사람이 짠 규칙으로 보기 — 영상을 보는 기계, 영상을 만드는 기계. 영상을 보는 기계, 영상을 만드는 기계 (movie_x_ai), v1.1.", "language": ["ja"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <p>映像を見る機械、映像を作る機械 · 2回目 · v0.1（2026-12-19） · 執筆 · アン・サンソン（(株)M-Robo 代表）</p>
+  <p>出典：Horn & Schunck (1981)、Lucas & Kanade (1981)、背景差分（中央値フィルタ）。数字は例示値で、tools/のスクリプトで計算し直せます。研究室のキャラクター画像 © アン・サンソン。</p>
+</footer>
+</div>
+<script src="../../assets/js/movie-kit.js"></script>
+<script src="ep02.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
