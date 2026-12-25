@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep04.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第 4 回 · 能认出任何视频的机器 — 会看视频的机器，会做视频的机器">
 <meta name="dc.title" content="第 4 回 · 能认出任何视频的机器 — 会看视频的机器，会做视频的机器">
@@ -103,7 +104,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- ===== 단계 1 ===== -->
 <section class="step" id="s1">
-  <span class="badge tag">步骤 1</span><span class="badge">切块</span>
+  <span class="badge tag">步骤1</span><span class="badge">切分</span>
   <h2>把视频切成立方体块，会有多少个？</h2>
   <p>博士问：“把 32 帧、224×224 的视频切成 2 帧 × 16 × 16 的块，会有多少个？”每个块就是 Transformer 处理的 <b>词元</b>。</p>
   <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题在哪：</b>Transformer 处理的是“排成一列的词元”。必须把视频变成词元的序列。</p><p><b>直接做会卡在哪：</b>如果把一个像素当作一个词元，数量会达到数百万，无法计算。</p><p><b>简单说：</b>沿宽、高、时间切成小块，把一块当作一个词元。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">块数怎么计算？</p></div><p class="note" style="margin:0">用学校数学来看：除法与乘法</p><div class="eq">块数 = (帧数 ÷ t) × (高 ÷ p) × (宽 ÷ p)</div><table><tr><td>t</td><td>一个块包含的帧数。</td></tr><tr><td>p</td><td>块的宽高大小（像素）。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>32 帧，224×224，块为 2 帧 × 16 × 16。</p><p>(32 ÷ 2) × (224 ÷ 16) × (224 ÷ 16) = 16 × 14 × 14 = <b>3,136 个</b>。</p><p>注意力会看所有配对：3,136 × 3,136 = <b>9,834,496 对（约 980 万）</b>。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">块数翻倍，配对就变四倍，所以提高分辨率很快就会变得很重啊。</p></div></div></div>
@@ -158,7 +159,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="果蝇研究员"><p><b>果蝇研究员</b>太简单的话，模型只会抄相邻的块。要同时看可见块数量与计算量。</p></div>
 <div class="line "><img src="../../assets/chars/asst_smile.webp" alt="哈鲁"><p><b>小明</b>50% 时可见 784 个，配对比例是 25%。计算变重 25 倍，但题目变简单了呀。</p></div>
 </div>
-  <div class="panel" id="p3"><h4>实验 — 改变遮住比例</h4><canvas id="c3" width="640" height="230"></canvas><div class="ctl"><label>遮住比例 <input type="range" id="mr3" min="0" max="95" step="5" value="90" data-unit="%"><output for="mr3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">展示了某一时刻的 14 × 14 块。灰色为被遮挡的块（整体在时间方向上为 8 组，共 1,568 个）。</p></div>
+  <div class="panel" id="p3"><h4>实验 — 改变遮住比例</h4><canvas id="c3" width="640" height="230"></canvas><div class="ctl"><label>遮住比例 <input type="range" id="mr3" min="0" max="95" step="5" value="90" data-unit="%"><output for="mr3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">展示了某一时刻的14 × 14个图块。灰色为被遮住的图块（整体沿时间方向分为8组，共1,568个）。</p></div>
   <h3>实验中要观察的</h3>
   <ol class="three"><li>即使遮住 90%，还可以从可见的 157 个块中推测运动的流向，因为视频的相邻部分非常相似。</li><li>无标签学习的网络，之后只需少量标签就能快速学会动作识别（第 3 回）之类的任务。</li><li>这种“遮住再补上”的想法会延伸到生成模型。</li></ol>
   <div class="clips"><div class="clip"><video src="../../video/ep04_mask.mp4" poster="../../video/ep04_mask.jpg" controls muted loop playsinline preload="none"></video><div class="cap">左边是遮住 75% 块的样子，右边是原始画面。即使只看到部分动作的博士与茉雅，也能推断出谁往哪里去。</div></div></div>

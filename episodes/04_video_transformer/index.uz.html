@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep04.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="4-mavzu · Har qanday videoni taniydigan mashina — videoni ko‘radigan mashina, videoni yaratadigan mashina">
 <meta name="dc.title" content="4-mavzu · Har qanday videoni taniydigan mashina — videoni ko‘radigan mashina, videoni yaratadigan mashina">
@@ -103,7 +104,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- ===== 단계 1 ===== -->
 <section class="step" id="s1">
-  <span class="badge tag">1-bosqich</span><span class="badge">Boʻlaklash</span>
+  <span class="badge tag">1-bosqich</span><span class="badge">Boʻlaklarga boʻlish</span>
   <h2>Videoni kub bo‘laklarga bo‘lsak nechta bo‘ladi</h2>
   <p>Doktor so‘raydi: “224×224 o‘lchamli 32 kadrli videoni 2 × 16 × 16 o‘lchamli bo‘laklarga bo‘lsak, nechta bo‘ladi?” Har bir bo‘lak transformer ishlaydigan <b>token</b>.</p>
   <div class="pair"><div class="why"><h4>Nega shunday qilamiz</h4><p><b>Muammo nimada:</b> transformer “ketma-ket joylashgan tokenlar” bilan ishlaydi. Videoni tokenlar qatoriga aylantirish kerak.</p><p><b>Oddiy yo‘l bilan qiyinchilik:</b> har bir pikselni bitta token qilsak, soni millionlab bo‘lib, hisoblab bo‘lmaydi.</p><p><b>Oddiy aytganda:</b> kenglik, balandlik va vaqt bo‘ylab kichik bo‘laklar kesiladi, har bir bo‘lak bitta token bo‘ladi.</p></div><div class="mathq"><h4>Formulalardan qo‘rqadigan yordamchi o‘rniga so‘raydi</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="Doktor"><p style="margin:0">Bo‘laklar sonini qanday hisoblaysiz?</p></div><p class="note" style="margin:0">Maktab matematikasi bilan: bo‘lish va ko‘paytirish</p><div class="eq">Bo‘laklar soni = (kadr soni ÷ t) × (balandlik ÷ p) × (kenglik ÷ p)</div><table><tr><td>t</td><td>Bitta bo‘lak qamrab oladigan kadrlar soni.</td></tr><tr><td>p</td><td>Bo‘lakning kenglik va balandligi (piksel).</td></tr></table><div class="calc"><p><b>Raqamlar bilan bir marta sinab ko‘ring</b></p><p>32 kadr, 224×224, bo‘lak 2 kadr × 16 × 16.</p><p>(32 ÷ 2) × (224 ÷ 16) × (224 ÷ 16) = 16 × 14 × 14 = <b>3,136 ta</b>.</p><p>E’tibor har bir juftlikni ko‘radi: 3,136 × 3,136 = <b>9,834,496 juftlik (taxminan 9.8 mln)</b>.</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="Doktor"><p style="margin:0">Bo‘laklar soni ikki baravar bo‘lsa, juftliklar to‘rt baravar — o‘lchamni oshirsak, tez og‘irlashadi-ku.</p></div></div></div>
@@ -158,7 +159,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi:</b> juda oson bo‘lsa, qo‘shni bo‘lakni ko‘chirib qo‘yadi. Ko‘ringan bo‘laklar va hisobni birga ko‘ramiz.</p></div>
 <div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Doktor"><p><b>Rus:</b> 50% da 784 ta ko‘rinadi, juftlik ulushi 25%. Hisob 25 barobar og‘irlashadi, lekin masala osonlashadi.</p></div>
 </div>
-  <div class="panel" id="p3"><h4>Tajriba — yashirilgan ulushni o‘zgartirish</h4><canvas id="c3" width="640" height="230"></canvas><div class="ctl"><label>yashirilgan ulush <input type="range" id="mr3" min="0" max="95" step="5" value="90" data-unit="%"><output for="mr3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Bir payt uchun 14 × 14 boʻlakni koʻrsatdik. Kulrang rang yashirilgan boʻlaklar (butunlay vaqt boʻylab 8 guruh, 1 568 ta).</p></div>
+  <div class="panel" id="p3"><h4>Tajriba — yashirilgan ulushni o‘zgartirish</h4><canvas id="c3" width="640" height="230"></canvas><div class="ctl"><label>yashirilgan ulush <input type="range" id="mr3" min="0" max="95" step="5" value="90" data-unit="%"><output for="mr3"></output></label></div><div class="out" id="o3"></div><p class="note" style="margin:8px 0 0">Bir vaqt nuqtasidagi 14 × 14 boʻlaklar koʻrsatilgan. Kulrang boʻlaklar yashirilgan (jami vaqt boʻyicha 8 guruh, 1,568 ta).</p></div>
   <h3>Tajribada nimani ko‘ramiz</h3>
   <ol class="three"><li>90% yashirilsa ham ko‘rinadigan 157 bo‘lakdan harakat oqimini taxmin qilish mumkin, chunki video qo‘shni qismlari juda o‘xshash.</li><li>Yorliqsiz o‘rgangan tarmoq keyinchalik oz yorliq bilan harakatni tanish (3-mavzu) kabi ishlarni tez o‘rganadi.</li><li>Yashirib to‘ldirish g‘oyasi yaratish modellariga olib boradi.</li></ol>
   <div class="clips"><div class="clip"><video src="../../video/ep04_mask.mp4" poster="../../video/ep04_mask.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Chapda bo‘laklarning 75% i yashirilgan ko‘rinish, o‘ngda asl sahna. Harakat qilayotgan Doktor yoki Moaning bir qismigina ko‘rinsa ham, nima qayerga borayotgani taxmin qilinadi.</div></div></div>

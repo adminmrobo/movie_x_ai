@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep08.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第 8 讲 · 从噪声到视频 —— 看视频的机器，做视频的机器">
 <meta name="dc.title" content="第 8 讲 · 从噪声到视频 —— 看视频的机器，做视频的机器">
@@ -127,7 +128,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="step" id="s2">
   <span class="badge tag">第2步</span><span class="badge">潜在视频</span>
   <h2>在缩小后的空间中擦除</h2>
-  <p>In round 1, the 8-second video was 531MB before compression. Erasing this in 1,000 steps would be too heavy. So first we move the video into a <b>compressed space (latent video)</b> using a VAE, erase there, and finally restore it.</p>
+  <p>在第1回的例子中，8秒视频压缩前为531MB。若每1000步都在这样的像素空间里去噪，计算量会过于庞大。因此先用VAE把视频<b>压缩到小得多的空间（潜在视频）</b>，在那里去噪，最后再还原。</p>
   <div class="pair"><div class="why"><h4>为什么要这样做</h4><p><b>问题所在：</b>如果直接以像素擦除，第4回的分块数量和注意力配对会大到无法承受。</p><p><b>直接做会卡在哪：</b>只降低分辨率，结果也会是低分辨率。</p><p><b>简单说：</b>用专门学过压缩与还原的VAE，保留看得见的信息，只缩小体积。时间方向压缩4倍，宽高各压缩16倍（Wan 2.2 5B）。</p></div><div class="mathq"><h4>不擅长公式的助手替你提问</h4><div class="q"><img src="../../assets/chars/asst_shock.webp" alt="哈鲁"><p style="margin:0">缩小到多少？</p></div><p class="note" style="margin:0">用学校数学来看：除法与乘法</p><div class="eq">潜在位置数 = (1 + (帧数 − 1) ÷ 4) × (高 ÷ 16) × (宽 ÷ 16)</div><table><tr><td>÷ 4</td><td>时间方向压缩。第一帧单独保留，其余每4帧合为一组（因此帧数是4的倍数加1）。</td></tr><tr><td>÷ 16</td><td>宽高方向压缩（Wan 2.2 VAE）。</td></tr></table><div class="calc"><p><b>用数字算一次</b></p><p>121帧、704×1280视频的像素位置数：121 × 704 × 1280 = <b>109,035,520</b>。</p><p>潜在位置数：(1 + 120 ÷ 4) × (704 ÷ 16) × (1280 ÷ 16) = 31 × 44 × 80 = <b>109,120</b>。</p><p>位置数约为原来的<b>1/999</b>。由于每个位置存放的数字个数（通道）会增加，总数字量的减少幅度要小于此。</p></div><div class="q" style="margin:10px 0 0"><img src="../../assets/chars/asst_proud.webp" alt="哈鲁"><p style="margin:0">所以帧数要取121、81这样4的倍数加1，原因就在这里！</p></div></div></div>
   <div class="daily"><div><b>用日常来比喻：</b>搬家时把行李放进真空压缩袋搬运，到新家再充气复原。</div><div><b>在视频工作中：</b>wan_local.py的默认长度121帧（5B）和81帧（14B）都是4的倍数加1，原因就在此。</div></div>
   <div class="talk">
@@ -266,7 +267,7 @@ betas = np.linspace(1e-4, 0.02, 1000); abar = np.cumprod(1 - betas)</code></pre>
 </section>
 <section id="tip">
   <h2>给教育者的 TIP</h2>
-  <h3>实施方案</h3><ol><li>30 min: Step 1 and 4 only. Video and clip count calculator.</li><li>60分钟：四个步骤 + 判断框讨论。</li><li>90分钟：用第2、3回的标准检验一个真实的本地Wan（或Veo）结果。</li></ol>
+  <h3>实施方案</h3><ol><li>30分钟：只讲步骤1、4。视频与片段数计算器。</li><li>60分钟：四个步骤 + 判断框讨论。</li><li>90分钟：用第2、3回的标准检验一个真实的本地Wan（或Veo）结果。</li></ol>
   <h3>常见误解</h3>
   <div class="scroll"><table class="t"><tr><th>误解</th><th>实际上</th></tr><tr><td>从噪声一次性生成出图画</td><td>要反向走非常小的许多步。</td></tr><tr><td>cfg越大越好</td><td>太大会让颜色烧坏、动作僵硬。</td></tr><tr><td>只要提示词写得好，人物就能保持不变</td><td>对于现实中不存在的角色，给出首帧（I2V）要可靠得多。</td></tr></table></div>
   <h3>练习题（点击可展开答案）</h3><details><summary>当ᾱ = 0.64时，原图权重和噪声权重分别是多少？</summary><p style='margin:0'>√0.64 = 0.8, √0.36 = 0.6.</p></details><details><summary>49帧、480×832，压缩为4 × 16 × 16时的潜在位置数是多少？</summary><p style='margin:0'>(1 + 48 ÷ 4) × (480 ÷ 16) × (832 ÷ 16) = 13 × 30 × 52 = 20,280.</p></details>

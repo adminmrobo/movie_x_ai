@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep08.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="8-dars · Shovqindan videoga — videoni ko‘radigan mashina, videoni yaratadigan mashina">
 <meta name="dc.title" content="8-dars · Shovqindan videoga — videoni ko‘radigan mashina, videoni yaratadigan mashina">
@@ -266,7 +267,7 @@ betas = np.linspace(1e-4, 0.02, 1000); abar = np.cumprod(1 - betas)</code></pre>
 </section>
 <section id="tip">
   <h2>O‘qituvchi uchun maslahat</h2>
-  <h3>Dastur rejasi</h3><ol><li>30 daqiqa: 1- va 4-bosqich. Video va klip soni hisoblagichi.</li><li>60 daqiqa: toʻrt bosqich + hukm qutisi muhokamasi.</li><li>90 daqiqa: haqiqiy mahalliy Wan (yoki Veo) natijasidan bittasini 2- va 3-davr mezonlari bilan tekshirib koʻring.</li></ol>
+  <h3>Dastur rejasi</h3><ol><li>30 daqiqa: faqat 1- va 4-bosqichlar. Video va klip sonini hisoblagich.</li><li>60 daqiqa: toʻrt bosqich + hukm qutisi muhokamasi.</li><li>90 daqiqa: haqiqiy mahalliy Wan (yoki Veo) natijasidan bittasini 2- va 3-davr mezonlari bilan tekshirib koʻring.</li></ol>
   <h3>Keng tarqalgan noto‘g‘ri tushunchalar</h3>
   <div class="scroll"><table class="t"><tr><th>Noto‘g‘ri tushuncha</th><th>Haqiqatda</th></tr><tr><td>Shovqindan bir zumda rasm chiqadi</td><td>Juda kichik qadamlarni koʻp marta teskari bosib boramiz.</td></tr><tr><td>cfg qanchalik katta boʻlsa, shunchalik yaxshi</td><td>Juda katta boʻlsa, ranglar kuyadi va harakat qotadi.</td></tr><tr><td>Faqat yaxshi matn yozsangiz, qahramon saqlanadi</td><td>Dunyoda yoʻq belgilar uchun birinchi surat (I2V) berish ancha ishonchli.</td></tr></table></div>
   <h3>Tekshirish savollari (javobni ochish uchun bosing)</h3><details><summary>ᾱ = 0.64 boʻlsa, asl surat va shovqin ogʻirligi qancha?</summary><p style='margin:0'>√0.64 = 0.8, √0.36 = 0.6.</p></details><details><summary>49 kadr, 480×832, 4 × 16 × 16 siqishda latent joylar soni qancha?</summary><p style='margin:0'>(1 + 48 ÷ 4) × (480 ÷ 16) × (832 ÷ 16) = 13 × 30 × 52 = 20,280.</p></details>

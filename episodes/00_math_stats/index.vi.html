@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep00.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Chương 0 · Toán và thống kê để đọc video — máy nhìn video, máy tạo video">
 <meta name="dc.title" content="Chương 0 · Toán và thống kê để đọc video — máy nhìn video, máy tạo video">
@@ -112,7 +113,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Nếu tăng t mỗi lần 0,25 giây, x thay đổi thế nào?</p></div>
 <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> Thời gian tăng đều thì x cũng giảm đều thôi.</p></div>
 <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu ruồi giấm</b> Thử kéo thanh trượt xem. Chỉ cần xem mức thay đổi ở gần tâm và gần đầu mút có bằng nhau không.</p></div>
-<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Haru"><p><b>Haru</b>: từ 0 đến 0.25 giây, 190 chỉ giảm 20.5 xuống 169.5, nhưng từ 0.25 đến 0.5 giây lại giảm tới 49.5!</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Haru"><p><b>Haru</b>Từ 0 đến 0,25 giây thì chỉ chuyển động từ 190 xuống 169.5, tức là 20.5, nhưng từ 0,25 đến 0,5 giây lại chuyển động tới 49.5!</p></div>
 </div>
   <div class="panel" id="p1"><h4>Thí nghiệm — đưa thời gian vào, ra vị trí</h4><canvas id="c1" width="640" height="240"></canvas><div class="ctl"><label>Thời gian t <input type="range" id="t1" min="0" max="4" step="0.05" value="0.5" data-unit="초"><output for="t1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Bên trái là Hạ trên vòng tròn, bên phải là x (xanh lơ) và y (cam) theo thời gian.</p></div>
   <h3>Điều cần đọc trong thí nghiệm</h3>
@@ -154,7 +155,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="daily"><div><b>Trong đời thường:</b> cân nặng đo mỗi ngày một lần thì nhảy lên xuống, còn trung bình cả tuần thì đều hơn nhiều.</div><div><b>Trong làm video:</b> công cụ giảm nhiễu video gom và lấy trung bình các khung liền kề. Đổi lại, chỗ chuyển động có thể bị nhòe.</div></div>
   <div class="talk">
 <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b> Lấy trung bình 16 khung của pixel có độ rung 20 thì còn lại bao nhiêu?</p></div>
-<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> còn 16 chỗ, nên chỉ còn 1/16, tức 1.25 thôi.</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>16 tấm thì chỉ còn 1/16 thôi, tức là 1.25.</p></div>
 <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Nhà nghiên cứu ruồi giấm"><p><b>Nhà nghiên cứu ruồi giấm</b> Có nghe nói về căn bậc hai. Thử đo độ lệch chuẩn bằng thí nghiệm nhé.</p></div>
 <div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b> Độ rung của trung bình 16 khung ra khoảng 5. Không phải 1,25 đâu.</p></div>
 </div>
@@ -240,7 +241,7 @@ mad = diff.mean()                        # sai khác tuyệt đối trung bình<
 </section>
 <section id="tip">
   <h2>Gợi ý cho người giảng dạy</h2>
-  <h3>Kế hoạch</h3><ol><li>30 phút: chỉ làm bước 1 và 2, rồi xem hai video cùng nhau.</li><li>60 phút: làm cả bốn bước và kết thúc bằng câu hỏi.</li><li>90 phút: thêm bài tập cho học sinh đo MAD giữa các khung liền kề của video trên điện thoại của mình.</li></ol>
+  <h3>Kế hoạch</h3><ol><li>30 phút: Chỉ làm bước 1 và 2, xem cả hai video cùng nhau.</li><li>60 phút: làm cả bốn bước và kết thúc bằng câu hỏi.</li><li>90 phút: thêm bài tập cho học sinh đo MAD giữa các khung liền kề của video trên điện thoại của mình.</li></ol>
   <h3>Hiểu lầm thường gặp</h3>
   <div class="scroll"><table class="t"><tr><th>Hiểu lầm</th><th>Thực tế là</th></tr><tr><td>Khoảng cách gấp ba thì khác biệt (MAD) cũng gấp ba</td><td>Nếu dịch chuyển nhiều hơn kích thước vật thì MAD không tăng thêm nữa.</td></tr><tr><td>Lấy trung bình thì nhiễu giảm đúng bằng số khung</td><td>Giảm theo √(số khung).</td></tr><tr><td>Chỉ cần bảng xác suất là video dài cũng tự nhiên</td><td>Vì chỉ nhìn phía trước nên không giữ được mạch dài.</td></tr></table></div>
   <h3>Bài tập kiểm tra (nhấn để mở lời giải)</h3><details><summary>Bán kính 50, một vòng 4 giây, tâm 100 thì x tại t = 1 giây là bao nhiêu?</summary><p style='margin:0'>cos(2π × 1/4) = cos(π/2) = 0 → x = 100.</p></details><details><summary>Muốn giảm độ rung 12 xuống 4 thì phải lấy trung bình bao nhiêu khung?</summary><p style='margin:0'>12 ÷ √k = 4 → √k = 3 → k = 9 khung.</p></details>

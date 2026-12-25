@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep01.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第1话 · 视频是数字 — 看视频的机器，造视频的机器">
 <meta name="dc.title" content="第1话 · 视频是数字 — 看视频的机器，造视频的机器">
@@ -186,7 +187,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="clips"><div class="clip"><video src="../../video/ep01_codec.mp4" poster="../../video/ep01_codec.jpg" controls muted loop playsinline preload="none"></video><div class="cap">左边是原始场景，右边只亮出与前一画面不同的块（橙色边框）。</div></div></div>
   
   
-  <p class="limit"><b>注意：</b>实际编解码器（如 H.264）并不会整块替换，而是还会记录“从哪里移动过来”（运动矢量），效率高得多。这里只展示了最简单的形式。</p>
+  <p class="limit"><b>注意：</b>实际的编解码器（如H.264等）并不会整块替换，而是连“从哪里搬过来的”（运动向量）也一并存储，效率要高得多。这里只展示了最简单的形式。</p>
   <div class="quiz" data-ok="4 + 188 × 0.2 = 4 + 37.6 = 41.6장 분량입니다." data-hint="188에 0.2를 곱해 4를 더합니다."><div class="qq">小测验 — 4 张关键帧，其余 188 张中 20% 变化，保存量是多少张的量？</div><div class="opts"><button data-ok="0">22.8 张</button><button data-ok="1">41.6 张</button><button data-ok="0">192 张</button></div><div class="fb" aria-live="polite"></div></div>
 </section>
 

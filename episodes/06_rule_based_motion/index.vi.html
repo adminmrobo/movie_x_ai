@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep06.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Chương 6 · Di chuyển theo quy tắc — Máy xem video, máy tạo video">
 <meta name="dc.title" content="Chương 6 · Di chuyển theo quy tắc — Máy xem video, máy tạo video">
@@ -222,7 +223,7 @@ x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # Haru
 </section>
 <section id="summary">
   <h2>Tổng kết — sang chương sau</h2>
-  <div class="scroll"><table class="t"><tr><th>Bước</th><th>Một dòng</th><th>Công thức·quy tắc</th></tr><tr><td>1</td><td>Lấp đầy khoảng giữa các khung chính</td><td>đầu + (cuối − đầu) × t ÷ T</td></tr><tr><td>2</td><td>Xuất phát và tới đích thì chậm</td><td>Đường cong easing như 4t³</td></tr><tr><td>3</td><td>Góc khớp xác định đầu ngón tay</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>Mỗi người có đường cong và thời gian riêng</td><td>Haru back 1,2 · Sia cubic 1,6 · Moa sine 2,4</td></tr></table></div>
+  <div class="scroll"><table class="t"><tr><th>Bước</th><th>Một dòng</th><th>Công thức·quy tắc</th></tr><tr><td>1</td><td>Lấp đầy khoảng giữa các khung chính</td><td>đầu + (cuối − đầu) × t ÷ T</td></tr><tr><td>2</td><td>Xuất phát và tới đích thì chậm</td><td>Đường cong easing như 4t³</td></tr><tr><td>3</td><td>Góc khớp xác định đầu ngón tay</td><td>x = L₁cos θ₁ + L₂cos(θ₁ + θ₂)</td></tr><tr><td>4</td><td>Mỗi người có đường cong và thời gian riêng</td><td>하루 back 1.2 · 시아 cubic 1.6 · 모아 sine 2.4</td></tr></table></div>
   <div class="talk">
 <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Tiến sĩ"><p><b>Tiến sĩ</b>Tự định khung chính và góc cho từng động tác thì rất tốn công. Chương sau ta sẽ học từ ví dụ bằng mạng nơ-ron.</p></div>
 <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>Lần này chắc máy sẽ tự làm được nhỉ?</p></div>
@@ -237,7 +238,7 @@ x = 20 + 360 * ease(&quot;back&quot;, t / 1.2)            # Haru
 </section>
 <section id="tip">
   <h2>Gợi ý cho người giảng dạy</h2>
-  <h3>Kế hoạch</h3><ol><li>30 phút: chỉ xem các bước 2 và 4, rồi xem video.</li><li>60 phút: bốn bước.</li><li>Bài tập: quay bước đi của ba người bạn, so sánh tốc độ lúc xuất phát và tới đích, rồi chọn đường cong gần nhất.</li></ol>
+  <h3>Kế hoạch</h3><ol><li>30 phút: Chỉ làm bước 2 và 4, rồi xem video.</li><li>60 phút: bốn bước.</li><li>Bài tập: quay bước đi của ba người bạn, so sánh tốc độ lúc xuất phát và tới đích, rồi chọn đường cong gần nhất.</li></ol>
   <h3>Hiểu lầm thường gặp</h3>
   <div class="scroll"><table class="t"><tr><th>Hiểu lầm</th><th>Thực tế là</th></tr><tr><td>Tốc độ đều là tự nhiên nhất</td><td>Người ta xuất phát và dừng chậm.</td></tr><tr><td>Dịch đầu ngón tay thì cánh tay cũng theo</td><td>Muốn độ dài không đổi thì phải định góc khớp.</td></tr><tr><td>Chỉ khác hình dạng thì là người khác</td><td>Nếu tính cách chuyển động giống nhau thì trông như cùng một người hoặc robot.</td></tr></table></div>
   <h3>Bài tập kiểm tra (nhấn để mở lời giải)</h3><details><summary>Easing sin tại t = 0,25 thì tiến độ là bao nhiêu?</summary><p style='margin:0'>(1 − cos 45°) ÷ 2 = (1 − 0.707) ÷ 2 ≈ 0.146.</p></details><details><summary>L₁ = 30, L₂ = 25, θ₁ = 90°, θ₂ = 0°: đầu ngón tay ở đâu?</summary><p style='margin:0'>(0, 55). Cả hai đều duỗi thẳng lên.</p></details>

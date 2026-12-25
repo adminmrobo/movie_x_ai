@@ -49,6 +49,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_ep00.jpg">
 <link rel="stylesheet" href="../../assets/css/movie.css">
 <style></style>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="0-dars · Videoni o‘qiydigan matematika va statistika — videoni ko‘radigan mashina, videoni yaratadigan mashina">
 <meta name="dc.title" content="0-dars · Videoni o‘qiydigan matematika va statistika — videoni ko‘radigan mashina, videoni yaratadigan mashina">
@@ -112,7 +113,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>t ni har 0,25 soniyaga oshirsak, x qanday o‘zgaradi?</p></div>
 <div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>vaqt bir tekis oshgani uchun x ham bir tekis kamayadi-da.</p></div>
 <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b>siljitgichni o‘zingiz harakatlantirib ko‘ring. Markaz yaqinida va chekkada o‘zgarish bir xilmi, shuni ko‘ring.</p></div>
-<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Doktor"><p><b>Haru</b>ning 0 dan 0,25 soniyagacha 190 dan 169,5 gacha faqat 20,5 harakatlanishi, 0,25 dan 0,5 soniyagacha esa 49,5 ga harakatlanishi bor!</p></div>
+<div class="line "><img src="../../assets/chars/asst_smile.webp" alt="Doktor"><p><b>Haru</b>0 dan 0.25 soniyagacha 190 dan 169.5 gacha atigi 20.5 ga harakatlanadi, 0.25 dan 0.5 soniyagacha esa 49.5 ga harakatlanadi!</p></div>
 </div>
   <div class="panel" id="p1"><h4>Tajriba — vaqtni kiritsak, o‘rin chiqadi</h4><canvas id="c1" width="640" height="240"></canvas><div class="ctl"><label>Vaqt t <input type="range" id="t1" min="0" max="4" step="0.05" value="0.5" data-unit="초"><output for="t1"></output></label></div><div class="out" id="o1"></div><p class="note" style="margin:8px 0 0">Chapda aylana ustidagi Haru, o‘ngda vaqt bo‘yicha x (ko‘k-yashil) va y (to‘q sariq).</p></div>
   <h3>Tajribada nimani ko‘ramiz</h3>
@@ -154,7 +155,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="daily"><div><b>Kundalik hayotda</b> vaznni har kuni bir marta o‘lchasangiz tebranib turadi, lekin haftalik o‘rtacha ancha barqaror chiqadi.</div><div><b>Video ishida</b> videoshovqinni kamaytiruvchi vositalar qo‘shni kadrlarni yig‘ib o‘rtachalaydi. Lekin harakatlanayotgan joylar xiralashishi mumkin.</div></div>
   <div class="talk">
 <div class="line doc"><img src="../../assets/chars/doc_front.webp" alt="Doktor"><p><b>Doktor</b>tebranishi 20 bo‘lgan piksel 16 kadr o‘rtachasida qancha qoladi?</p></div>
-<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b> 16 ta bo'lgani uchun, 16 dan 1 dan 1,25 gina qoladi, shunday emasmi?</p></div>
+<div class="line robo"><img src="../../assets/chars/robo_smile.webp" alt="AbaBot"><p><b>AbaBot</b>16 ta boʻlgani uchun 16 dan biri, ya’ni faqat 1.25 qoladi-da.</p></div>
 <div class="line fly"><img src="../../assets/chars/fly_clip.webp" alt="Meva pashshasi tadqiqotchisi"><p><b>Meva pashshasi tadqiqotchisi</b>kvadrat ildiz bor deyilgan edi. Tajribada standart og‘ishni o‘zimiz o‘lchab ko‘ramiz.</p></div>
 <div class="line "><img src="../../assets/chars/moa_smile.webp" alt="Moa"><p><b>Moa</b>16 kadr o‘rtachasining tebranishi 5 atrofida chiqyapti. 1,25 emas, 5 ekan.</p></div>
 </div>
@@ -240,7 +241,7 @@ mad = diff.mean()                        # o‘rtacha mutlaq farq</code></pre>
 </section>
 <section id="tip">
   <h2>O‘qituvchi uchun maslahat</h2>
-  <h3>Dastur rejasi</h3><ol><li>30 daqiqa: faqat 1- va 2-bosqichlarni ko'rib chiqing va ikkita videoni birga tomosha qiling.</li><li>60 daqiqa: to‘rt bosqichning hammasi o‘tiladi va test bilan yakunlanadi.</li><li>90 daqiqa: talabalar o‘z telefon videosining qo‘shni kadrlari MAD qiymatini o‘lchash vazifasini ham bajaradi.</li></ol>
+  <h3>Dastur rejasi</h3><ol><li>30 daqiqa: faqat 1- va 2-bosqichlarni koʻrib chiqamiz va ikkala videoni birga tomosha qilamiz.</li><li>60 daqiqa: to‘rt bosqichning hammasi o‘tiladi va test bilan yakunlanadi.</li><li>90 daqiqa: talabalar o‘z telefon videosining qo‘shni kadrlari MAD qiymatini o‘lchash vazifasini ham bajaradi.</li></ol>
   <h3>Keng tarqalgan noto‘g‘ri tushunchalar</h3>
   <div class="scroll"><table class="t"><tr><th>Noto‘g‘ri tushuncha</th><th>Haqiqatda</th></tr><tr><td>Masofa uch barobar bo‘lsa, farq (MAD) ham uch barobar bo‘ladi</td><td>Narsa kattaligidan ko‘p siljisa, MAD yana oshmaydi.</td></tr><tr><td>O‘rtacha olsak, shovqin kadrlar soni barobarida kamayadi</td><td>√(kadrlar soni) barobarida kamayadi.</td></tr><tr><td>Faqat ehtimollik jadvali bo‘lsa, uzun video ham tabiiy bo‘ladi</td><td>Faqat oldingi holatga qaraganligi uchun uzoq oqimni saqlay olmaydi.</td></tr></table></div>
   <h3>Tekshirish savollari (javobni ochish uchun bosing)</h3><details><summary>Radius 50, bir aylanish 4 soniya, markaz 100 bo‘lsa, t = 1 soniyada x nechaga teng?</summary><p style='margin:0'>cos(2π × 1/4) = cos(π/2) = 0 → x = 100.</p></details><details><summary>Tebranish 12 ni 4 ga tushirish uchun necha kadr o‘rtachasi kerak?</summary><p style='margin:0'>12 ÷ √k = 4 → √k = 3 → k = 9 kadr.</p></details>

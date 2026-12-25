@@ -41,12 +41,13 @@ function mount(){if(document.getElementById('i18nSel'))return;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)</title>
-<meta name="description" content="A nine-episode series explaining the principles of recognizing video with rule-based and deep learning methods, then reversing the arrows to follow video generation. The final goal is video of Haru, Sia and Moa in motion.">
+<meta name="description" content="Девятисерийный цикл о том, как машина распознаёт видео (через правила и глубокое обучение), и как перевернуть эту стрелку, чтобы создавать видео. Конечная цель — видео, где Харю, Сия и Моа двигаются.">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<meta property="og:title" content="A machine that sees video, a machine that makes video">
+<meta property="og:title" content="Видеть видео и создавать видео">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://adminmrobo.github.io/movie_x_ai/assets/og/cover_series.jpg">
 <link rel="stylesheet" href="assets/css/movie.css">
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)">
 <meta name="dc.title" content="Машина, которая смотрит видео, и машина, которая его создаёт (movie_x_ai)">
@@ -61,40 +62,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="crumb">ahnboat.xyz lab · Characters × AI video edition</div>
-  <h1>A machine that sees video, a machine that makes video</h1>
+  <div class="crumb">Лаборатория ahnboat.xyz · Персонажи × ИИ-видео</div>
+  <h1>Видеть видео и создавать видео</h1>
   <p class="sub">Если обратить процесс распознавания видео, можно создавать видео.</p>
-  <p class="by">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">author profile</a>) · M-Robo CEO · v0.1 (2026-12-19)</p>
+  <p class="by">Текст · Ахн Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">об авторе</a>) · генеральный директор M-Robo · v0.1 (2026-12-19)</p>
 </header>
 
 <section>
-  <figure style="margin:0 0 16px"><img src="assets/img/cover_series.webp" alt="A small film studio inside a bright lab. In front of a glowing screen Haru, Sia and Moa wave their hands; the Doctor holds a camera, the fruit-fly researcher the lighting, AbaBot a clapperboard — chibi cover (generated with GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
+  <figure style="margin:0 0 16px"><img src="assets/img/cover_series.webp" alt="В светлой лаборатории маленькая киностудия. Перед светящимся экраном Харю, Сия и Моа машут руками, Доктор держит камеру, Исследователь-дрозофила — свет, АбаБот — хлопушку (обложка в стиле чиби, создано GPT Image)" width="1600" height="900" style="width:100%;height:auto;border-radius:14px;display:block"></figure>
   <div class="box key">
     <h3>Для тех, кто пришёл впервые — три строки о сути</h3>
     <ol class="three">
-      <li><b>What:</b> first learn how a machine recognizes video (rule-based → deep learning), then reverse those arrows to follow how video is made (rule-based animation → GAN → diffusion model).</li>
-      <li><b>Why know it:</b> to know what to write in a video generation tool, and why results flicker or faces change, you need to understand these principles.</li>
-      <li><b>Where it's used:</b> the ultimate goal is to make video of the lab characters <b>Haru, Sia and Moa in motion</b> directly on a local computer (Wan 2.2).</li>
+      <li><b>Что:</b> сначала изучаем, как машина распознаёт видео (правила → глубокое обучение), затем переворачиваем эту стрелку и проходим путь создания видео (правила анимации → GAN → диффузионные модели).</li>
+      <li><b>Зачем знать:</b> чтобы понимать, что писать в инструментах генерации видео и почему результат мерцает или лицо меняется, нужно знать эти принципы.</li>
+      <li><b>Для чего:</b> конечная цель — создать видео с персонажами лаборатории <b>Харю, Сией и Моа</b> на локальном компьютере (Wan 2.2).</li>
     </ol>
   </div>
   <div class="box plan"><span class="badge plan">Планируется локальная генерация Wan</span>
-    <p style="margin:6px 0 0">Actual generated video in episodes 7 and 8 is planned to be made with local Wan 2.2 (RTX 5060 Ti 16GB). For now we publish the principle experiments and code-made videos first, and will add generation results to the same spots when they arrive. Tools: <a href="https://github.com/adminmrobo/movie_x_ai/tree/main/tools/wan">tools/wan</a></p></div>
+    <p style="margin:6px 0 0">Реальные видео 7–8 серий будут сделаны на локальном Wan 2.2 (RTX 5060 Ti 16 ГБ). Сейчас показываем эксперименты с принципами и видео, созданные кодом; когда появятся результаты генерации, добавим их сюда. Инструменты: <a href="https://github.com/adminmrobo/movie_x_ai/tree/main/tools/wan">tools/wan</a></p></div>
 </section>
 
 <section>
-  <h2>Overall flow — the order of episodes 0 to 8</h2>
+  <h2>Общий ход — порядок от 0-й до 8-й серии</h2>
   <div class="scroll"><table class="t">
-    <tr><th>Section</th><th>Эпизод</th><th>Why they connect</th></tr>
-    <tr><td>Preparation</td><td>0 · 1</td><td>The math for reading video as numbers, and what video actually is as numbers</td></tr>
-    <tr><td>Recognition</td><td>2 · 3 · 4</td><td>Rules made by people stalled at lighting and shadows, so we learn from data and use patches and attention to see more widely</td></tr>
-    <tr><td>Reversing the arrows</td><td>5</td><td>In-between frames and noise — the bridge linking recognition and generation</td></tr>
-    <tr><td>Generation</td><td>6 · 7 · 8</td><td>Rule-based animation took too much hand work, so neural networks, and diffusion models to reduce jitter</td></tr>
+    <tr><th>Section</th><th>Эпизод</th><th>Почему идём по порядку</th></tr>
+    <tr><td>Preparation</td><td>0 · 1</td><td>Математика, которая читает видео как числа, и что такое видео на самом деле</td></tr>
+    <tr><td>Recognition</td><td>2 · 3 · 4</td><td>Правила, написанные людьми, спотыкаются о свет и тени, поэтому учимся на данных; чтобы видеть шире, используем фрагменты и внимание</td></tr>
+    <tr><td>Переворачиваем стрелку</td><td>5</td><td>Промежуточные кадры и шум — мост между распознаванием и созданием</td></tr>
+    <tr><td>Generation</td><td>6 · 7 · 8</td><td>Правила для анимации требуют много ручной работы, поэтому переходим к нейросетям, а чтобы убрать дрожание, — к диффузионным моделям</td></tr>
   </table></div>
 </section>
 
 <section>
   <h2>Эпизод</h2>
-  <div class="ep-grid"><a class="card" href="episodes/00_math_stats/index.html"><span class="n">Episode 0 · Recognition</span><b>Math and statistics for reading video</b><span class="note">Position over time, differences, averages and jitter, probabilities of the next scene</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/01_video_is_numbers/index.html"><span class="n">Episode 1 · Recognition</span><b>Video is numbers</b><span class="note">Pixels and colors, fps, the size of one video, and codecs that store only what changed</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/02_rule_based_seeing/index.html"><span class="n">Episode 2 · Recognition</span><b>Seeing with rules made by people</b><span class="note">Frame differences, background subtraction, optical flow, the limits of rules</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/03_learning_to_see/index.html"><span class="n">Episode 3 · Recognition</span><b>Seeing with data</b><span class="note">Convolution, 3D convolution, action classification, how much data is needed</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/04_video_transformer/index.html"><span class="n">Episode 4 · Recognition</span><b>A machine that recognizes any video</b><span class="note">Splitting into patches, attention, mask-and-predict, linking text and video</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/05_noise_inbetween/index.html"><span class="n">Episode 5 · Generation</span><b>Noise and in-between frames</b><span class="note">Blending and ghosting, filling along motion, adding noise, the mixing ratio of noise</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/06_rule_based_motion/index.html"><span class="n">Episode 6 · Generation</span><b>Moving with rules</b><span class="note">Keyframes, easing, skeleton and joints, the motion character of the three people</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/07_neural_motion/index.html"><span class="n">Episode 7 · Generation</span><b>Moving with neural networks</b><span class="note">GAN, separating content and motion, walking through latent space · local Wan planned</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span><span class="badge plan">Local Wan production planned</span></p></a><a class="card" href="episodes/08_diffusion_video/index.html"><span class="n">Эпизод 8 · Генерация</span><b>От шума к видео</b><span class="note">Удаление шума, пошаговое удаление, управление текстом, старт с первого кадра · локальный Wan в планах</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span><span class="badge plan">Local Wan production planned</span></p></a></div>
+  <div class="ep-grid"><a class="card" href="episodes/00_math_stats/index.html"><span class="n">Серия 0 · распознавание</span><b>Математика и статистика для чтения видео</b><span class="note">Положение во времени, разность, среднее и дрожание, вероятность следующего кадра</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/01_video_is_numbers/index.html"><span class="n">Серия 1 · распознавание</span><b>Видео — это числа</b><span class="note">Пиксели и цвета, fps, размер видео, кодек, который хранит только изменения</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/02_rule_based_seeing/index.html"><span class="n">Серия 2 · распознавание</span><b>Видеть по правилам, которые написал человек</b><span class="note">Разница кадров, вычитание фона, оптический поток, ограничения правил</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/03_learning_to_see/index.html"><span class="n">Серия 3 · распознавание</span><b>Видеть через данные</b><span class="note">Свёртки, 3D-свёртки, классификация действий, объём данных</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/04_video_transformer/index.html"><span class="n">Серия 4 · распознавание</span><b>Машина, которая узнает любое видео</b><span class="note">Разбиение на фрагменты, внимание, закрыть и угадать, связь текста и видео</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/05_noise_inbetween/index.html"><span class="n">Серия 5 · создание</span><b>Шум и промежуточные кадры</b><span class="note">Смешивание и призраки, заполнение по движению, отмеривание шума, доли смеси шума</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/06_rule_based_motion/index.html"><span class="n">Серия 6 · создание</span><b>Движение по правилам</b><span class="note">Ключевые кадры, сглаживание, скелет и суставы, характер движения трёх героев</span><p style="margin:8px 0 0"><span class="badge live">Draft published</span></p></a><a class="card" href="episodes/07_neural_motion/index.html"><span class="n">Серия 7 · создание</span><b>Движение через нейросети</b><span class="note">GAN, разделение содержания и движения, прогулка по скрытому пространству · локальный Wan — планируется</span><p style="margin:8px 0 0"><span class="badge live">Черновик опубликован</span><span class="badge plan">Локальный Wan — планируется</span></p></a><a class="card" href="episodes/08_diffusion_video/index.html"><span class="n">Эпизод 8 · Генерация</span><b>От шума к видео</b><span class="note">Удаление шума, пошаговое удаление, управление текстом, старт с первого кадра · локальный Wan в планах</span><p style="margin:8px 0 0"><span class="badge live">Черновик опубликован</span><span class="badge plan">Локальный Wan — планируется</span></p></a></div>
 </section>
 
 <section>
